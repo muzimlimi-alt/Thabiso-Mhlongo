@@ -1853,12 +1853,15 @@ const BOOKING_TEXT_LIMITS = {
     venuePlaceId: 300,
     // Alternative/backup dates, content-suitability note, optional self-reported lead source —
     // all optional, no required-field check added for any of them.
-    alternative_dates: 300, content_notes: 500, heard_about: 200
+    alternative_dates: 300, content_notes: 500, heard_about: 200,
+    // Customer type fields (migration 126)
+    trading_name: 200, company_reg_number: 60, billing_address: 500
 };
 
 router.post('/api/public/bookings', ipRateLimiter, bookingRateLimiter, async (req, res) => {
     let {
         name, company, email, cell,
+        customer_type, trading_name, company_reg_number, billing_address,
         event_name, event_date, event_start_time, performance_slot, performance_duration,
         event_location, venue_address, city, country, venue_type,
         event_type, audience_size, audience_demographic, budget_range, travel_accommodation, message,
@@ -1871,6 +1874,11 @@ router.post('/api/public/bookings', ipRateLimiter, bookingRateLimiter, async (re
     // Normalize every free-text field once, up-front. Downstream code (validation, the INSERT
     // params, findOrCreateClient) then works on trimmed strings only.
     name = asBookingText(name);               company = asBookingText(company);
+    // customer type defaults to 'individual'; anything other than 'company' is treated as individual
+    customer_type = (asBookingText(customer_type) === 'company') ? 'company' : 'individual';
+    trading_name = asBookingText(trading_name);
+    company_reg_number = asBookingText(company_reg_number);
+    billing_address = asBookingText(billing_address);
     email = asBookingText(email);             cell = asBookingText(cell);
     event_name = asBookingText(event_name);   event_date = asBookingText(event_date);
     event_start_time = asBookingText(event_start_time);
@@ -2265,14 +2273,16 @@ router.post('/api/public/bookings', ipRateLimiter, bookingRateLimiter, async (re
                 // its quote_amount was calculated from.
                 const insert = await dbRun(`INSERT INTO bookings (
                             name, company, email, cell,
+                            customer_type, trading_name, company_reg_number, billing_address,
                             event_name, date, event_start_time, performance_slot, performance_duration,
                             event_location, venue_address, city, country, venue_type,
                             event_type, audience_size, audience_demographic, budget_range, travel_accommodation, message, status,
                             alternative_dates, content_notes, heard_about,
                             client_id, venue_id, quote_amount, total_amount, amount_outstanding, payment_status, popia_consent, consent_timestamp, vat_number, venue_place_id, quote_expiry_date, policy_version, source, referrer, consent_source
-                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "NEW", ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, CURRENT_TIMESTAMP, ?, ?, ?, ?, ?, ?, 'public_form')`,
+                        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, "NEW", ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, CURRENT_TIMESTAMP, ?, ?, ?, ?, ?, ?, 'public_form')`,
                     [
                         encodeUserHtml(name), encodeUserHtml(company) || null, email, cell,
+                        customer_type, encodeUserHtml(trading_name) || null, encodeUserHtml(company_reg_number) || null, encodeUserHtml(billing_address) || null,
                         encodeUserHtml(event_name) || null, event_date, event_start_time || null, encodeUserHtml(performance_slot) || null, encodeUserHtml(performance_duration) || null,
                         encodeUserHtml(event_location), encodeUserHtml(venue_address) || null, encodeUserHtml(city) || null, encodeUserHtml(country) || null, encodeUserHtml(venue_type) || null,
                         encodeUserHtml(event_type), encodeUserHtml(audience_size) || null, encodeUserHtml(audience_demographic) || null, encodeUserHtml(budget_range) || null, travel_accommodation ? 1 : 0, encodeUserHtml(message),

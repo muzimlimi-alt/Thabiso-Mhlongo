@@ -247,12 +247,21 @@ class PDFService {
         const eventBodyH  = rowHeights.reduce((a, b) => a + b, 0);
         const eventCardH  = labelBarH + topPad + eventBodyH + bottomPad;
 
-        // Bill-to card height (simple fixed rows)
-        let billBodyH = 14; // name
-        if (booking.company) billBodyH += 12;
-        if (clientVat)       billBodyH += 11;
+        // Bill-to card: for company bookings the billing entity is the registered company, not the
+        // individual. The contact person appears as "Attn:" below the company name.
+        const isCompanyBooking = booking.customer_type === 'company';
+        const billEntityName = isCompanyBooking ? (booking.company || booking.name) : booking.name;
         // The customer's postal address, when we hold one (a full tax invoice needs it). Never invented.
         const clientAddress = String(opts.clientAddress || '').split('\n').map(s => s.trim()).filter(Boolean).join(', ');
+
+        // Bill-to card height (simple fixed rows)
+        let billBodyH = 14; // primary billing name
+        if (isCompanyBooking) {
+            if (booking.trading_name) billBodyH += 11;      // trading name
+            if (booking.company_reg_number) billBodyH += 11; // reg number
+            billBodyH += 11;                                  // Attn: contact person
+        }
+        if (clientVat)       billBodyH += 11;
         const addrH = clientAddress ? doc.font('Helvetica').fontSize(8).heightOfString(clientAddress, { width: cardW - 16 }) + 2 : 0;
         billBodyH += addrH;
         billBodyH += 11 + 11; // email + cell
@@ -267,13 +276,27 @@ class PDFService {
            .text('BILL TO', leftX + 8, topY + 5, { characterSpacing: 1.5 });
 
         let ly = topY + labelBarH + topPad;
+        // Primary billing entity name (company or individual's full name)
         doc.fillColor(DARK).font('Helvetica-Bold').fontSize(10)
-           .text(booking.name, leftX + 8, ly);
+           .text(billEntityName, leftX + 8, ly);
         ly += 14;
-        if (booking.company) {
-            doc.font('Helvetica').fontSize(8.5).fillColor(GREY)
-               .text(booking.company, leftX + 8, ly);
-            ly += 12;
+        if (isCompanyBooking) {
+            if (booking.trading_name) {
+                doc.font('Helvetica').fontSize(8).fillColor(GREY)
+                   .text(`t/a ${booking.trading_name}`, leftX + 8, ly);
+                ly += 11;
+            }
+            if (booking.company_reg_number) {
+                doc.font('Helvetica').fontSize(7.5).fillColor(GREY)
+                   .text(`Reg No: ${booking.company_reg_number}`, leftX + 8, ly);
+                ly += 11;
+            }
+            // Contact person (the individual who made the booking)
+            if (booking.name && booking.name !== billEntityName) {
+                doc.font('Helvetica').fontSize(8).fillColor(GREY)
+                   .text(`Attn: ${booking.name}`, leftX + 8, ly);
+                ly += 11;
+            }
         }
         if (clientVat) {
             doc.font('Helvetica').fontSize(7.5).fillColor(GREY)

@@ -153,7 +153,10 @@
         <div class="atl-det-card">
           <h5 class="atl-det-title"><i class="fa-solid fa-users"></i>Parties</h5>
           <p class="atl-sub">Artist: ${artist.name || '-'} (${artist.email || '-'})</p>
-          <p class="atl-sub">Client: ${b.name || '-'}${b.company ? ' / ' + b.company : ''} (${b.email || '-'}${b.cell ? ' · ' + b.cell : ''})</p>
+          ${b.customer_type === 'company'
+            ? `<p class="atl-sub">Client (Billing): ${b.company || b.name}${b.trading_name ? ' t/a ' + b.trading_name : ''}${b.company_reg_number ? ' · Reg: ' + b.company_reg_number : ''}</p>
+               <p class="atl-sub">Contact: ${b.name || '-'} (${b.email || '-'}${b.cell ? ' · ' + b.cell : ''})</p>`
+            : `<p class="atl-sub">Client: ${b.name || '-'} (${b.email || '-'}${b.cell ? ' · ' + b.cell : ''})</p>`}
           ${b.vat_number ? `<p class="atl-sub">Client VAT No: ${b.vat_number}</p>` : ''}
           <div class="atl-callout"><i class="fa-solid fa-circle-info"></i>Sourced from the booking &amp; client record. Edit there, not here.</div>
         </div>

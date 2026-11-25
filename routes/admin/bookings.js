@@ -2157,11 +2157,11 @@ router.put('/api/admin/bookings/:id/contact', requireAdmin, requirePermission('b
     try {
         const bookingId = parseInt(req.params.id, 10);
         if (!Number.isInteger(bookingId)) return res.status(400).json({ success: false, message: 'Invalid booking id.' });
-        const existing = await dbGet('SELECT id, name, email, cell, company, vat_number, billing_address, client_id FROM bookings WHERE id = ?', [bookingId]);
+        const existing = await dbGet('SELECT id, name, email, cell, company, customer_type, trading_name, company_reg_number, vat_number, billing_address, client_id FROM bookings WHERE id = ?', [bookingId]);
         if (!existing) return res.status(404).json({ success: false, message: 'Booking not found.' });
 
         const body = req.body || {};
-        const FIELDS = ['name', 'email', 'cell', 'company', 'vat_number', 'billing_address'];
+        const FIELDS = ['name', 'email', 'cell', 'company', 'customer_type', 'trading_name', 'company_reg_number', 'vat_number', 'billing_address'];
         const present = FIELDS.filter((f) => Object.prototype.hasOwnProperty.call(body, f));
         if (!present.length) return res.status(400).json({ success: false, message: 'Nothing to update.' });
 
@@ -2182,10 +2182,23 @@ router.put('/api/admin/bookings/:id/contact', requireAdmin, requirePermission('b
             if (!PATTERNS.phone.test(v)) errors.cell = 'Enter a valid phone number.';
             else next.cell = v;
         }
+        if (present.includes('customer_type')) {
+            next.customer_type = asBookingText(body.customer_type) === 'company' ? 'company' : 'individual';
+        }
         if (present.includes('company')) {
             const v = asBookingText(body.company);
             if (v.length > 150) errors.company = 'Company name must be under 150 characters.';
-            else next.company = v || null;   // '' clears it — a client can stop being a company booking
+            else next.company = v || null;
+        }
+        if (present.includes('trading_name')) {
+            const v = asBookingText(body.trading_name);
+            if (v.length > 200) errors.trading_name = 'Trading name must be under 200 characters.';
+            else next.trading_name = v || null;
+        }
+        if (present.includes('company_reg_number')) {
+            const v = asBookingText(body.company_reg_number);
+            if (v.length > 60) errors.company_reg_number = 'Company reg number must be under 60 characters.';
+            else next.company_reg_number = v || null;
         }
         if (present.includes('vat_number')) {
             const cleanVat = normaliseClientVat(body.vat_number);
@@ -2194,7 +2207,7 @@ router.put('/api/admin/bookings/:id/contact', requireAdmin, requirePermission('b
         }
         if (present.includes('billing_address')) {
             const v = asBookingText(body.billing_address);
-            if (v.length > 300) errors.billing_address = 'Billing address must be under 300 characters.';
+            if (v.length > 500) errors.billing_address = 'Billing address must be under 500 characters.';
             else next.billing_address = v || null;
         }
         if (Object.keys(errors).length) return res.status(400).json({ success: false, message: 'Not saved: ' + Object.values(errors).join(' '), errors });

@@ -2923,7 +2923,9 @@ document.addEventListener("DOMContentLoaded", function() {
         $('#dedicatedBookingForm').on('reset', function() { setTimeout(bkSyncHeardAbout, 0); });
 
         var _bkDraftFields = ['bookEventName','bookType','bookDate','bookName','bookEmail','bookCell',
-            'bookCompany','bookLocation','bookAddress','bookCity',
+            'bookCompany','bookTradingName','bookCompanyReg','bookVatNumber','bookCoVatNumber',
+            'bookBillingStreet','bookBillingSuburb','bookBillingCity','bookBillingProvince','bookBillingPostal',
+            'bookLocation','bookAddress','bookCity',
             'bookCountry','bookAudience','bookDemographic','bookTravel','bookNotes',
             'bookBudget','bookAltDates','bookContentNotes','bookHeardAbout','bookHeardAboutOther',
             // Venue type, the selected Places id and the chosen slot/duration used to be dropped on close/reopen.
@@ -3242,10 +3244,31 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             else if (step === 2) {
-                // Full name — at least 3 chars
+                var isCompany = $('#bookCustomerType').val() === 'company';
+
+                // Company type: registered company name + reg number required
+                if (isCompany) {
+                    var coName = $('#bookCompany').val().trim();
+                    if (coName.length < 2) {
+                        ok = setFieldState('bookCompany', false, 'Please enter the registered company name.') && ok;
+                    } else {
+                        setFieldState('bookCompany', true);
+                    }
+
+                    var coReg = $('#bookCompanyReg').val().trim();
+                    if (!coReg) {
+                        ok = setFieldState('bookCompanyReg', false, 'Please enter the company registration number.') && ok;
+                    } else {
+                        setFieldState('bookCompanyReg', true);
+                    }
+                }
+
+                // Contact name — at least 3 chars (billing name for individual, contact person for company)
                 var nameVal = $('#bookName').val().trim();
+                var nameLbl = isCompany ? 'Please enter the contact person\'s full name (at least 3 characters).'
+                                        : 'Please enter your full name (first and last name, at least 3 characters).';
                 if (nameVal.length < 3) {
-                    ok = setFieldState('bookName', false, 'Please enter your full name (first and last name, at least 3 characters).') && ok;
+                    ok = setFieldState('bookName', false, nameLbl) && ok;
                 } else {
                     setFieldState('bookName', true);
                 }
@@ -3366,12 +3389,28 @@ document.addEventListener("DOMContentLoaded", function() {
                     ['City / Country',        [$('#bookCity').val(), $('#bookCountry').val()].filter(Boolean).join(', ')],
                     ['Performance Slot',      $('#bookSlot').val()]
                 ] },
-                { title: 'Your details', icon: 'fa-solid fa-user', step: 2, rows: [
-                    ['Full Name',             $('#bookName').val()],
-                    ['Company / Organization', $('#bookCompany').val()],
-                    ['Email',                 $('#bookEmail').val()],
-                    ['Phone',                 $('#bookCell').val()]
-                ] },
+                { title: 'Your details', icon: 'fa-solid fa-user', step: 2, rows: (function() {
+                    var isCo = $('#bookCustomerType').val() === 'company';
+                    var rows = [];
+                    rows.push(['Booking as', isCo ? 'Company' : 'Individual']);
+                    if (isCo) {
+                        rows.push(['Registered Company', $('#bookCompany').val()]);
+                        if ($('#bookTradingName').val()) rows.push(['Trading Name', $('#bookTradingName').val()]);
+                        rows.push(['Company Reg No.', $('#bookCompanyReg').val()]);
+                        if ($('#bookCoVatNumber').val()) rows.push(['Company VAT No.', $('#bookCoVatNumber').val()]);
+                        rows.push(['Contact Person', $('#bookName').val()]);
+                    } else {
+                        rows.push(['Full Name', $('#bookName').val()]);
+                        if ($('#bookVatNumber').val()) rows.push(['VAT Number', $('#bookVatNumber').val()]);
+                    }
+                    rows.push(['Email', $('#bookEmail').val()]);
+                    rows.push(['Phone', $('#bookCell').val()]);
+                    // Billing address summary
+                    var parts = [$('#bookBillingStreet').val(), $('#bookBillingSuburb').val(),
+                                 $('#bookBillingCity').val(), $('#bookBillingProvince').val(), $('#bookBillingPostal').val()].map(function(v) { return (v || '').trim(); }).filter(Boolean);
+                    if (parts.length) rows.push(['Billing Address', parts.join(', ')]);
+                    return rows;
+                }()) },
                 { title: 'Extra details', icon: 'fa-solid fa-sliders', step: 3, extras: true, rows: [
                     ['Notes / Requirements',  $('#bookNotes').val()],
                     ['Audience Size',         $('#bookAudience').val()],
@@ -3567,6 +3606,36 @@ document.addEventListener("DOMContentLoaded", function() {
                 $('#bookNext' + currentStep).trigger('click');
             }
         });
+        // Customer type toggle — switches between Individual and Company view in Step 2
+        function bkApplyCustomerType(type) {
+            $('#bookCustomerType').val(type);
+            $('.bk-ctype-btn').toggleClass('active', false).filter('[data-type="' + type + '"]').addClass('active');
+            if (type === 'company') {
+                $('#bkCompanySection').show();
+                $('#bkIndVatRow').hide();
+                $('#bookVatNumber').val('');   // clear the hidden one to avoid stale submission
+                $('#bkContactCardLabel').text('Contact person');
+                $('#bkNameLabel').html('Full Name <span class="bk-required" aria-hidden="true">*</span>');
+                $('#bookName').attr('placeholder', 'Contact person\'s full name');
+                $('#bkEmailLabel').text('Contact Email');
+            } else {
+                $('#bkCompanySection').hide();
+                $('#bkIndVatRow').show();
+                $('#bookCoVatNumber').val('');  // clear the hidden one to avoid stale submission
+                $('#bkContactCardLabel').text('Your details');
+                $('#bkNameLabel').html('Full Legal Name <span class="bk-required" aria-hidden="true">*</span>');
+                $('#bookName').attr('placeholder', 'Your full name');
+                $('#bkEmailLabel').text('Email Address');
+                // Clear company-only fields so they don't send stale data
+                $('#bookCompany, #bookTradingName, #bookCompanyReg').val('');
+                setFieldState('bookCompany', true);
+                setFieldState('bookCompanyReg', true);
+            }
+        }
+        $bookingForm.on('click', '.bk-ctype-btn', function() {
+            bkApplyCustomerType($(this).data('type'));
+        });
+
         $('#bookBack2').on('click', function() { updateProgress(1); });
         $('#bookBack3').on('click', function() { updateProgress(2); });
         $('#bookBack4').on('click', function() {
@@ -3711,9 +3780,22 @@ $bookingForm.on('blur', '#bookName', function() {
                 });
             });
 
+            var _isCo = $('#bookCustomerType').val() === 'company';
+            var _bkAddrParts = [
+                $('#bookBillingStreet').val().trim(),
+                $('#bookBillingSuburb').val().trim() ? $('#bookBillingSuburb').val().trim() : null,
+                [$('#bookBillingCity').val().trim(), $('#bookBillingProvince').val().trim()].filter(Boolean).join(', ') || null,
+                $('#bookBillingPostal').val().trim() ? $('#bookBillingPostal').val().trim() : null
+            ].filter(Boolean);
+            var _bkBillingAddr = _bkAddrParts.join('\n') || null;
             var submitData = {
                 name: $('#bookName').val().trim(),
-                company: $('#bookCompany').val().trim(),
+                company: _isCo ? $('#bookCompany').val().trim() : '',
+                customer_type: _isCo ? 'company' : 'individual',
+                trading_name: _isCo ? $('#bookTradingName').val().trim() : '',
+                company_reg_number: _isCo ? $('#bookCompanyReg').val().trim() : '',
+                vat_number: _isCo ? $('#bookCoVatNumber').val().trim() : $('#bookVatNumber').val().trim(),
+                billing_address: _bkBillingAddr,
                 email: $('#bookEmail').val().trim(),
                 cell: $('#bookCell').val().trim(),
                 event_name: $('#bookEventName').val().trim(),

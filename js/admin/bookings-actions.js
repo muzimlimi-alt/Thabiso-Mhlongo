@@ -333,15 +333,27 @@
         $card.find('.bk-client-edit-form').hide();
         $card.find('.bk-client-view').show();
     });
+    // Toggle company fields visibility when customer type selector changes inside the edit form
+    $(document).off('change.bkceCtype').on('change.bkceCtype', '.bk-client-edit-form .bk-ce-ctype', function() {
+        const $form = $(this).closest('.bk-client-edit-form');
+        const isCo = $(this).val() === 'company';
+        $form.find('.bk-ce-company-fields').toggle(isCo);
+        $form.find('.bk-ce-name-lbl').text(isCo ? 'Contact Person' : 'Full Name');
+        if (!isCo) $form.find('.bk-ce-company,.bk-ce-trading-name,.bk-ce-company-reg').val('');
+    });
     $(document).off('click.bkceSave').on('click.bkceSave', '.bk-client-edit-save', async function() {
         const id = $(this).data('id');
         const $form = $(this).closest('.bk-client-edit-form');
         const $err = $('#bk-client-edit-err-' + id).hide().text('');
+        const isCo = $form.find('.bk-ce-ctype').val() === 'company';
         const body = {
+            customer_type: isCo ? 'company' : 'individual',
             name: $form.find('.bk-ce-name').val().trim(),
             email: $form.find('.bk-ce-email').val().trim(),
             cell: $form.find('.bk-ce-cell').val().trim(),
-            company: $form.find('.bk-ce-company').val().trim(),
+            company: isCo ? $form.find('.bk-ce-company').val().trim() : '',
+            trading_name: isCo ? $form.find('.bk-ce-trading-name').val().trim() : '',
+            company_reg_number: isCo ? $form.find('.bk-ce-company-reg').val().trim() : '',
             vat_number: $form.find('.bk-ce-vat').val().trim(),
             billing_address: $form.find('.bk-ce-address').val().trim()
         };

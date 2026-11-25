@@ -3296,6 +3296,14 @@ function initializeDatabase() {
             });
         });
 
+        // Customer type (migration 126): distinguish individual vs company bookings.
+        // 'name' stays the contact/billing name for individuals, and the contact person's name for companies.
+        // 'company' stays the registered company name. New fields cover trading name and reg number.
+        db.run("ALTER TABLE bookings ADD COLUMN customer_type TEXT DEFAULT 'individual'", (err) => { if (err && !err.message.includes('duplicate column name')) console.log('Note:', err.message); });
+        db.run("ALTER TABLE bookings ADD COLUMN trading_name TEXT", (err) => { if (err && !err.message.includes('duplicate column name')) console.log('Note:', err.message); });
+        db.run("ALTER TABLE bookings ADD COLUMN company_reg_number TEXT", (err) => { if (err && !err.message.includes('duplicate column name')) console.log('Note:', err.message); });
+        db.run("INSERT OR IGNORE INTO schema_migrations (version, name) VALUES (126, 'booking_customer_type')");
+
         console.log('Database tables initialized successfully.');
     });
 }

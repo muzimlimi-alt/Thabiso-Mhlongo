@@ -631,15 +631,22 @@
                 : ''}
             </h5>
             <div class="bk-client-view">
-              <p class="atl-lead">
-                ${row.name}${row.company ? ` <span class="co">· ${row.company}</span>` : ''}
-              </p>
+              ${row.customer_type === 'company'
+                ? `<p class="atl-lead">${row.company || row.name}${row.trading_name ? ` <span class="co">t/a ${row.trading_name}</span>` : ''}</p>
+                   ${row.company_reg_number ? `<p class="atl-sub">Reg No: ${row.company_reg_number}</p>` : ''}
+                   <p class="atl-sub">Attn: ${row.name}</p>`
+                : `<p class="atl-lead">${row.name}</p>`}
               <p class="atl-sub">
                 <a href="mailto:${row.email}" class="atl-det-link">${row.email}</a>
                 ${row.cell ? ` · <a href="tel:${row.cell.replace(/\s/g,'')}" class="atl-det-link">${row.cell}</a>` : ''}
               </p>
               ${row.vat_number ? `<p class="atl-sub">VAT No: ${row.vat_number}</p>` : ''}
               ${row.billing_address ? `<p class="atl-sub" style="white-space:pre-line;">${row.billing_address}</p>` : ''}
+              <p class="atl-sub" style="margin-top:4px;">
+                <span class="atl-badge atl-badge--outline" style="font-size:10px;text-transform:capitalize;">
+                  <i class="fa-solid ${row.customer_type === 'company' ? 'fa-building' : 'fa-user'}" style="margin-right:4px;"></i>${row.customer_type === 'company' ? 'Company' : 'Individual'}
+                </span>
+              </p>
               ${renderSubmissionAgeLine(row)}
               <div class="atl-doc-actions-row" style="margin-top:8px;">
                 <button type="button" class="atl-btn atl-btn--ghost bk-view-client-history" data-email="${row.email}">
@@ -650,16 +657,29 @@
             <!-- Correcting what the CLIENT gave us (routes/admin/bookings.js PUT :id/contact) - a typo'd cell number, a changed e-mail, a
                  VAT number/billing address they forgot at booking time. Hidden until Edit is clicked (js/admin/bookings-actions.js). -->
             <form class="bk-client-edit-form" data-id="${row.id}" style="display:none;">
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-                <div><label class="atl-panel-label" style="display:block;margin-bottom:3px;">Name</label>
-                  <input type="text" class="atl-input bk-ce-name" value="${bkAttrEsc(row.name)}" style="width:100%;"></div>
-                <div><label class="atl-panel-label" style="display:block;margin-bottom:3px;">Company</label>
+              <div style="margin-bottom:10px;">
+                <label class="atl-panel-label" style="display:block;margin-bottom:3px;">Customer Type</label>
+                <select class="atl-input bk-ce-ctype" style="width:100%;">
+                  <option value="individual"${(row.customer_type || 'individual') === 'individual' ? ' selected' : ''}>Individual</option>
+                  <option value="company"${row.customer_type === 'company' ? ' selected' : ''}>Company</option>
+                </select>
+              </div>
+              <div class="bk-ce-company-fields" style="${row.customer_type === 'company' ? '' : 'display:none;'}display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+                <div style="grid-column:1/-1;"><label class="atl-panel-label" style="display:block;margin-bottom:3px;">Registered Company Name</label>
                   <input type="text" class="atl-input bk-ce-company" value="${bkAttrEsc(row.company || '')}" style="width:100%;"></div>
+                <div><label class="atl-panel-label" style="display:block;margin-bottom:3px;">Trading Name <span style="font-weight:400;color:var(--atl-text-muted)">(optional)</span></label>
+                  <input type="text" class="atl-input bk-ce-trading-name" value="${bkAttrEsc(row.trading_name || '')}" style="width:100%;"></div>
+                <div><label class="atl-panel-label" style="display:block;margin-bottom:3px;">Company Reg No.</label>
+                  <input type="text" class="atl-input bk-ce-company-reg" value="${bkAttrEsc(row.company_reg_number || '')}" style="width:100%;"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+                <div><label class="atl-panel-label" style="display:block;margin-bottom:3px;"><span class="bk-ce-name-lbl">${row.customer_type === 'company' ? 'Contact Person' : 'Full Name'}</span></label>
+                  <input type="text" class="atl-input bk-ce-name" value="${bkAttrEsc(row.name)}" style="width:100%;"></div>
                 <div><label class="atl-panel-label" style="display:block;margin-bottom:3px;">E-mail</label>
                   <input type="email" class="atl-input bk-ce-email" value="${bkAttrEsc(row.email)}" style="width:100%;"></div>
                 <div><label class="atl-panel-label" style="display:block;margin-bottom:3px;">Cell</label>
                   <input type="text" class="atl-input bk-ce-cell" value="${bkAttrEsc(row.cell || '')}" style="width:100%;"></div>
-                <div><label class="atl-panel-label" style="display:block;margin-bottom:3px;">VAT Number</label>
+                <div><label class="atl-panel-label" style="display:block;margin-bottom:3px;">VAT Number <span style="font-weight:400;color:var(--atl-text-muted)">(optional)</span></label>
                   <input type="text" class="atl-input bk-ce-vat" value="${bkAttrEsc(row.vat_number || '')}" placeholder="e.g. 4010123456" style="width:100%;"></div>
                 <div style="grid-column:1/-1;"><label class="atl-panel-label" style="display:block;margin-bottom:3px;">Billing Address</label>
                   <textarea class="atl-input bk-ce-address" rows="2" style="width:100%;resize:vertical;">${bkAttrEsc(row.billing_address || '')}</textarea></div>

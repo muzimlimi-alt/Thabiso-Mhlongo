@@ -1078,51 +1078,152 @@
 							<div class="bk-step-header">
 								<span class="bk-step-eyebrow">Step 2 of 4</span>
 								<h4 class="bk-step-title">Your Details</h4>
-								<p class="bk-step-desc">Who should we contact about this booking?</p>
-								<!--<p class="bk-step-hint" style="display:flex; gap:7px; align-items:flex-start; margin:8px 0 4px; font-size:12px; color:var(--text-secondary); line-height:1.5;">
-									 <i class="fa-solid fa-floppy-disk" style="margin-top:2px; color:var(--y-base); flex-shrink:0;"></i>
-									<span>We may save your progress so you can pick up where you left off &mdash; and, if you don't finish, email you a reminder with a link to complete your request. Your details are used only for this booking, and every reminder includes a one-click opt-out.</span>
-								</p> -->
+								<p class="bk-step-desc">Are you booking as an individual or on behalf of a company?</p>
 							</div>
-							<section class="bk-card" aria-labelledby="bkCardYouTitle">
-							<h5 class="bk-card__title" id="bkCardYouTitle"><i class="fa-solid fa-user" aria-hidden="true"></i>Your details</h5>
-							<div class="row">
-								<div class="col-md-4 form-group">
-									<label class="bk-label">Full Name <span class="bk-required" aria-hidden="true">*</span></label>
-									<div class="bk-field">
-										<i class="fa-solid fa-user bk-field-ico"></i>
-										<input type="text" id="bookName" class="bk-input form-control bk-ico-input" placeholder="Your full name" autocomplete="name">
-									</div>
-									<div class="bk-step-err" id="err-bookName"><i class="fa-solid fa-triangle-exclamation" style="margin-right:4px;"></i>Please enter your full name (first and last name, at least 3 characters).</div>
-								</div>
-								<div class="col-md-4 form-group">
-									<label class="bk-label">Contact Email <span class="bk-required" aria-hidden="true">*</span></label>
-									<div class="bk-field">
-										<i class="fa-solid fa-envelope bk-field-ico"></i>
-										<input type="email" id="bookEmail" class="bk-input form-control bk-ico-input" placeholder="you@example.com" autocomplete="email" inputmode="email">
-									</div>
-									<div class="bk-step-err" id="err-bookEmail"><i class="fa-solid fa-triangle-exclamation" style="margin-right:4px;"></i>Please enter a valid email address (e.g. name@company.com). This is where your quote and booking updates will be sent.</div>
-								</div>
-								<div class="col-md-4 form-group">
-									<label class="bk-label">Phone Number <span class="bk-required" aria-hidden="true">*</span></label>
-									<div class="bk-field">
-										<i class="fa-solid fa-phone bk-field-ico"></i>
-										<input type="tel" id="bookCell" class="bk-input form-control bk-ico-input" placeholder="+27 ..." autocomplete="tel" inputmode="tel">
-									</div>
-									<div class="bk-step-err" id="err-bookCell"><i class="fa-solid fa-triangle-exclamation" style="margin-right:4px;"></i>Please enter a valid phone number (9–15 digits). Include your country code if outside South Africa.</div>
-								<small class="bk-step-hint">e.g 082 123 4567 or +27 82 123 4567</small>
+
+							<!-- Customer type toggle -->
+							<input type="hidden" id="bookCustomerType" value="individual">
+							<div class="bk-ctype-wrap">
+								<div class="bk-ctype-toggle" role="group" aria-label="Booking as">
+									<button type="button" class="bk-ctype-btn active" data-type="individual">
+										<i class="fa-solid fa-user" aria-hidden="true"></i> Individual
+									</button>
+									<button type="button" class="bk-ctype-btn" data-type="company">
+										<i class="fa-solid fa-building" aria-hidden="true"></i> Company
+									</button>
 								</div>
 							</div>
-							<div class="row">
-								<div class="col-md-12 form-group">
-									<label class="bk-label">Company / Organization</label>
-									<div class="bk-field">
-										<i class="fa-solid fa-building bk-field-ico"></i>
-										<input type="text" id="bookCompany" class="bk-input form-control bk-ico-input" placeholder="Legal company name (Optional)" autocomplete="organization">
+
+							<!-- COMPANY ENTITY DETAILS (shown for company only) -->
+							<section class="bk-card" id="bkCompanySection" style="display:none;" aria-labelledby="bkCardCoTitle">
+								<h5 class="bk-card__title" id="bkCardCoTitle"><i class="fa-solid fa-building" aria-hidden="true"></i>Company details</h5>
+								<div class="row">
+									<div class="col-md-6 form-group">
+										<label class="bk-label">Registered Company Name <span class="bk-required" aria-hidden="true">*</span></label>
+										<div class="bk-field">
+											<i class="fa-solid fa-building bk-field-ico"></i>
+											<input type="text" id="bookCompany" class="bk-input form-control bk-ico-input" placeholder="e.g. Acme (Pty) Ltd" autocomplete="organization">
+										</div>
+										<div class="bk-step-err" id="err-bookCompany"><i class="fa-solid fa-triangle-exclamation" style="margin-right:4px;"></i>Please enter the registered company name.</div>
+									</div>
+									<div class="col-md-6 form-group">
+										<label class="bk-label">Trading / DBA Name <small class="bk-label-opt">(if different)</small></label>
+										<div class="bk-field">
+											<i class="fa-solid fa-store bk-field-ico"></i>
+											<input type="text" id="bookTradingName" class="bk-input form-control bk-ico-input" placeholder="Trading name (optional)">
+										</div>
 									</div>
 								</div>
-							</div>
+								<div class="row">
+									<div class="col-md-6 form-group">
+										<label class="bk-label">Company Registration Number <span class="bk-required" aria-hidden="true">*</span></label>
+										<div class="bk-field">
+											<i class="fa-solid fa-id-card bk-field-ico"></i>
+											<input type="text" id="bookCompanyReg" class="bk-input form-control bk-ico-input" placeholder="e.g. 2010/123456/07">
+										</div>
+										<div class="bk-step-err" id="err-bookCompanyReg"><i class="fa-solid fa-triangle-exclamation" style="margin-right:4px;"></i>Please enter the company registration number.</div>
+									</div>
+									<div class="col-md-6 form-group">
+										<label class="bk-label">Company VAT Number <small class="bk-label-opt">(optional)</small></label>
+										<div class="bk-field">
+											<i class="fa-solid fa-hashtag bk-field-ico"></i>
+											<input type="text" id="bookCoVatNumber" class="bk-input form-control bk-ico-input" placeholder="e.g. 4010123456" inputmode="numeric">
+										</div>
+										<small class="bk-step-hint">South African VAT number, 10 digits</small>
+									</div>
+								</div>
 							</section>
+
+							<!-- CONTACT PERSON / INDIVIDUAL DETAILS (always visible, labels change per type) -->
+							<section class="bk-card" aria-labelledby="bkCardContactTitle">
+								<h5 class="bk-card__title" id="bkCardContactTitle">
+									<i class="fa-solid fa-user" aria-hidden="true"></i>
+									<span id="bkContactCardLabel">Your details</span>
+								</h5>
+								<div class="row">
+									<div class="col-md-4 form-group">
+										<label class="bk-label" id="bkNameLabel">Full Legal Name <span class="bk-required" aria-hidden="true">*</span></label>
+										<div class="bk-field">
+											<i class="fa-solid fa-user bk-field-ico"></i>
+											<input type="text" id="bookName" class="bk-input form-control bk-ico-input" placeholder="Your full name" autocomplete="name">
+										</div>
+										<div class="bk-step-err" id="err-bookName"><i class="fa-solid fa-triangle-exclamation" style="margin-right:4px;"></i><span id="bkNameErr">Please enter your full name (first and last name, at least 3 characters).</span></div>
+									</div>
+									<div class="col-md-4 form-group">
+										<label class="bk-label"><span id="bkEmailLabel">Email Address</span> <span class="bk-required" aria-hidden="true">*</span></label>
+										<div class="bk-field">
+											<i class="fa-solid fa-envelope bk-field-ico"></i>
+											<input type="email" id="bookEmail" class="bk-input form-control bk-ico-input" placeholder="you@example.com" autocomplete="email" inputmode="email">
+										</div>
+										<div class="bk-step-err" id="err-bookEmail"><i class="fa-solid fa-triangle-exclamation" style="margin-right:4px;"></i>Please enter a valid email address. This is where your quote and booking updates will be sent.</div>
+									</div>
+									<div class="col-md-4 form-group">
+										<label class="bk-label">Phone Number <span class="bk-required" aria-hidden="true">*</span></label>
+										<div class="bk-field">
+											<i class="fa-solid fa-phone bk-field-ico"></i>
+											<input type="tel" id="bookCell" class="bk-input form-control bk-ico-input" placeholder="+27 ..." autocomplete="tel" inputmode="tel">
+										</div>
+										<div class="bk-step-err" id="err-bookCell"><i class="fa-solid fa-triangle-exclamation" style="margin-right:4px;"></i>Please enter a valid phone number (9–15 digits). Include your country code if outside South Africa.</div>
+										<small class="bk-step-hint">e.g 082 123 4567 or +27 82 123 4567</small>
+									</div>
+								</div>
+								<!-- VAT for individual (company VAT lives in the company section) -->
+								<div class="row" id="bkIndVatRow">
+									<div class="col-md-6 form-group">
+										<label class="bk-label">VAT Number <small class="bk-label-opt">(optional)</small></label>
+										<div class="bk-field">
+											<i class="fa-solid fa-hashtag bk-field-ico"></i>
+											<input type="text" id="bookVatNumber" class="bk-input form-control bk-ico-input" placeholder="e.g. 4010123456" inputmode="numeric">
+										</div>
+										<small class="bk-step-hint">South African VAT number, 10 digits</small>
+									</div>
+								</div>
+							</section>
+
+							<!-- BILLING ADDRESS (both types) -->
+							<section class="bk-card" id="bkBillingSection" aria-labelledby="bkCardBillTitle">
+								<h5 class="bk-card__title" id="bkCardBillTitle"><i class="fa-solid fa-map-pin" aria-hidden="true"></i>Billing Address <small style="font-weight:400;font-size:12px;color:var(--text-secondary);margin-left:6px;">Optional &mdash; required for formal tax invoices</small></h5>
+								<div class="row">
+									<div class="col-md-8 form-group">
+										<label class="bk-label">Street Address</label>
+										<div class="bk-field">
+											<i class="fa-solid fa-road bk-field-ico"></i>
+											<input type="text" id="bookBillingStreet" class="bk-input form-control bk-ico-input" placeholder="e.g. 123 Main Street" autocomplete="street-address">
+										</div>
+									</div>
+									<div class="col-md-4 form-group">
+										<label class="bk-label">Suburb</label>
+										<div class="bk-field">
+											<i class="fa-solid fa-map bk-field-ico"></i>
+											<input type="text" id="bookBillingSuburb" class="bk-input form-control bk-ico-input" placeholder="Suburb" autocomplete="address-level3">
+										</div>
+									</div>
+								</div>
+								<div class="row">
+									<div class="col-md-4 form-group">
+										<label class="bk-label">City</label>
+										<div class="bk-field">
+											<i class="fa-solid fa-city bk-field-ico"></i>
+											<input type="text" id="bookBillingCity" class="bk-input form-control bk-ico-input" placeholder="City" autocomplete="address-level2">
+										</div>
+									</div>
+									<div class="col-md-4 form-group">
+										<label class="bk-label">Province / State</label>
+										<div class="bk-field">
+											<i class="fa-solid fa-location-dot bk-field-ico"></i>
+											<input type="text" id="bookBillingProvince" class="bk-input form-control bk-ico-input" placeholder="e.g. Gauteng" autocomplete="address-level1">
+										</div>
+									</div>
+									<div class="col-md-4 form-group">
+										<label class="bk-label">Postal Code</label>
+										<div class="bk-field">
+											<i class="fa-solid fa-hashtag bk-field-ico"></i>
+											<input type="text" id="bookBillingPostal" class="bk-input form-control bk-ico-input" placeholder="e.g. 2000" autocomplete="postal-code" inputmode="numeric">
+										</div>
+									</div>
+								</div>
+							</section>
+
 							<div class="bk-nav-row">
 								<button type="button" class="btn-bk-nav btn-bk-back" id="bookBack2"><i class="fa-solid fa-arrow-left"></i> Back</button>
 								<button type="button" class="btn-bk-nav btn-bk-next" id="bookNext2">Venue Details <i class="fa-solid fa-arrow-right"></i></button>

@@ -3993,6 +3993,41 @@ select.tm-nl-input option{ background-color:#0c0c0c !important; color:#fff !impo
 }
 #bookingDrawer .bk-review-edit:focus-visible{ outline:2px solid var(--y-base); outline-offset:2px; }
 
+/* Customer type toggle (Individual / Company) */
+#bookingDrawer .bk-ctype-wrap{
+  margin:0 0 16px;
+}
+#bookingDrawer .bk-ctype-toggle{
+  display:inline-flex;
+  background:var(--bg-elevated);
+  border:1px solid color-mix(in srgb, var(--y-base) 45%, transparent);
+  border-radius:var(--r-lg);
+  overflow:hidden;
+}
+#bookingDrawer .bk-ctype-btn{
+  padding:9px 20px;
+  font:inherit;
+  font-size:.8125rem;
+  font-weight:600;
+  color:var(--text-secondary);
+  background:transparent;
+  border:0;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  transition:background .15s, color .15s;
+  white-space:nowrap;
+}
+#bookingDrawer .bk-ctype-btn i{ font-size:.75rem; }
+#bookingDrawer .bk-ctype-btn:hover{ background:var(--bg-surface); color:var(--text-primary); }
+#bookingDrawer .bk-ctype-btn.active{
+  background:color-mix(in srgb, var(--y-base) 15%, transparent);
+  color:var(--y-base);
+}
+/* Optional label text in bk-label (e.g. "(optional)") */
+#bookingDrawer .bk-label-opt{ font-weight:400; color:var(--text-secondary); font-size:.8em; }
+
 /* The success card, in the same style */
 #bookingDrawer .bk-success__card{
   background:var(--bg-elevated);
