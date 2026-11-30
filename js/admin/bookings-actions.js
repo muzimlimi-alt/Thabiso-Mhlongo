@@ -337,7 +337,7 @@
     $(document).off('change.bkceCtype').on('change.bkceCtype', '.bk-client-edit-form .bk-ce-ctype', function() {
         const $form = $(this).closest('.bk-client-edit-form');
         const isCo = $(this).val() === 'company';
-        $form.find('.bk-ce-company-fields').toggle(isCo);
+        $form.find('.bk-ce-company-fields').css('display', isCo ? 'grid' : 'none');
         $form.find('.bk-ce-name-lbl').text(isCo ? 'Contact Person' : 'Full Name');
         if (!isCo) $form.find('.bk-ce-company,.bk-ce-trading-name,.bk-ce-company-reg').val('');
     });

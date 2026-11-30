@@ -664,7 +664,7 @@
                   <option value="company"${row.customer_type === 'company' ? ' selected' : ''}>Company</option>
                 </select>
               </div>
-              <div class="bk-ce-company-fields" style="${row.customer_type === 'company' ? '' : 'display:none;'}display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+              <div class="bk-ce-company-fields" style="${row.customer_type === 'company' ? 'display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;' : 'display:none;'}">
                 <div style="grid-column:1/-1;"><label class="atl-panel-label" style="display:block;margin-bottom:3px;">Registered Company Name</label>
                   <input type="text" class="atl-input bk-ce-company" value="${bkAttrEsc(row.company || '')}" style="width:100%;"></div>
                 <div><label class="atl-panel-label" style="display:block;margin-bottom:3px;">Trading Name <span style="font-weight:400;color:var(--atl-text-muted)">(optional)</span></label>
