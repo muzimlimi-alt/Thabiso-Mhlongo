@@ -1759,6 +1759,9 @@
                             <p class="atl-section-sub">End-to-end lifecycle manager for all artist engagements.</p>
                         </div>
                         <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-left:auto;">
+                            <button id="btnCopyBookingLink" class="atl-btn atl-btn--ghost" title="Copy public booking link to clipboard">
+                                <i class="fa-solid fa-share-nodes"></i> <span class="atl-btn-label">Share Link</span>
+                            </button>
                             <button id="btnRefreshBookings" class="atl-btn atl-btn--ghost" title="Refresh Bookings">
                                 <i class="fa-solid fa-arrows-rotate"></i> Refresh
                             </button>
@@ -13750,6 +13753,25 @@
                 btn.disabled = false;
                 btn.innerHTML = originalHtml;
             }
+        });
+    }
+
+    // Copy Booking Link (admin)
+    const btnCopyBookingLink = document.getElementById('btnCopyBookingLink');
+    if (btnCopyBookingLink) {
+        btnCopyBookingLink.addEventListener('click', function() {
+            const publicUrl = window.location.origin + '/?book';
+            navigator.clipboard.writeText(publicUrl).then(function() {
+                const lbl = btnCopyBookingLink.querySelector('.atl-btn-label');
+                if (lbl) { lbl.textContent = 'Copied!'; }
+                btnCopyBookingLink.querySelector('i').className = 'fa-solid fa-check';
+                setTimeout(function() {
+                    if (lbl) { lbl.textContent = 'Share Link'; }
+                    btnCopyBookingLink.querySelector('i').className = 'fa-solid fa-share-nodes';
+                }, 2000);
+            }).catch(function() {
+                window.notificationService && window.notificationService.showError('Could not copy link — check browser permissions.');
+            });
         });
     }
 

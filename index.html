@@ -871,7 +871,10 @@
 	<div class="atl-drawer" id="bookingDrawer" role="dialog" aria-modal="true" data-atl-modal data-atl-return-focus=".tm-burger" inert aria-labelledby="bookingModalLabel">
 			<div class="atl-drawer__header">
 					<h3 class="atl-drawer__title" id="bookingModalLabel">Book Thabiso Mhlongo</h3>
-					<button type="button" class="atl-drawer__close" onclick="closeAtlDrawer('bookingDrawer')" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+					<div style="display:flex;align-items:center;gap:8px;margin-left:auto;">
+						<button type="button" class="bk-share-btn" id="bkShareLink" aria-label="Share booking link" title="Share booking link"><i class="fa-solid fa-share-nodes"></i></button>
+						<button type="button" class="atl-drawer__close" onclick="closeAtlDrawer('bookingDrawer')" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+					</div>
 				</div>
 				<div class="atl-drawer__body">
 
@@ -4823,8 +4826,29 @@ $(document).ready(function() {
         if (window.openAtlDrawer) openAtlDrawer(id);
     });
 
-    // Auto-open if ?track=ID in URL
+    // Auto-open if ?book in URL (direct booking link)
     var urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.has('book')) {
+        if (window.openAtlDrawer) openAtlDrawer('bookingDrawer');
+    }
+
+    // Share booking link (public drawer)
+    $('#bkShareLink').on('click', function() {
+        var url = window.location.origin + window.location.pathname + '?book';
+        var $btn = $(this);
+        if (navigator.share) {
+            navigator.share({ title: 'Book Thabiso Mhlongo', url: url }).catch(function(){});
+        } else {
+            navigator.clipboard.writeText(url).then(function() {
+                $btn.addClass('is-copied').find('i').removeClass('fa-share-nodes').addClass('fa-check');
+                setTimeout(function() {
+                    $btn.removeClass('is-copied').find('i').removeClass('fa-check').addClass('fa-share-nodes');
+                }, 2000);
+            });
+        }
+    });
+
+    // Auto-open if ?track=ID in URL
     if (urlParams.get('track')) {
         $('#trackId').val(urlParams.get('track'));
         var cachedEmail = localStorage.getItem('trkEmailCache');
