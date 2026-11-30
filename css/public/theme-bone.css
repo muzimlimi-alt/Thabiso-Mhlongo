@@ -338,3 +338,121 @@
 :root[data-site-theme="bone"] :focus-visible {
   outline-color: var(--y-base) !important;
 }
+
+/* =====================================================================
+   AUDIT-PASS OVERRIDES
+   redesign.css carries hardcoded white/dark values from the original
+   dark theme. These selectors are not covered above and only become
+   visible once the page renders on bone — invisible borders, white
+   icons on light ground, white text in calendar hover/selected states.
+   ===================================================================== */
+
+/* ---------- SOCIAL ICONS (#dynamicSocialIcons) ---------- */
+:root[data-site-theme="bone"] #dynamicSocialIcons a,
+:root[data-site-theme="bone"] #dynamicSocialIcons .social-icon-wrapper {
+  border-color: rgba(138, 110, 47, 0.32);
+  color: var(--text-secondary);
+}
+:root[data-site-theme="bone"] #dynamicSocialIcons a i,
+:root[data-site-theme="bone"] #dynamicSocialIcons .social-icon-wrapper i {
+  color: var(--text-secondary) !important;
+}
+
+/* ---------- BOOKING WIZARD (step indicators) ---------- */
+:root[data-site-theme="bone"] .bk-wz-conn {
+  background: rgba(26, 24, 22, 0.1);
+}
+:root[data-site-theme="bone"] .bk-wz-circle {
+  border-color: rgba(26, 24, 22, 0.14);
+}
+:root[data-site-theme="bone"] .bk-step-num {
+  color: rgba(26, 24, 22, 0.35);
+}
+:root[data-site-theme="bone"] .bk-wz-meta strong {
+  color: rgba(26, 24, 22, 0.4);
+}
+:root[data-site-theme="bone"] .bk-wz-meta small {
+  color: rgba(26, 24, 22, 0.28);
+}
+
+/* ---------- BOOKING MISC (disabled inputs, disclaimer, date status) ---------- */
+:root[data-site-theme="bone"] .bk-input:disabled,
+:root[data-site-theme="bone"] .bk-input.bk-input--disabled,
+:root[data-site-theme="bone"] #bookingDrawer .form-control:disabled,
+:root[data-site-theme="bone"] #bookingDrawer .form-control.bk-input--disabled {
+  border-color: rgba(26, 24, 22, 0.1) !important;
+}
+:root[data-site-theme="bone"] .bk-disclaimer {
+  background: rgba(26, 24, 22, 0.02);
+  border-color: rgba(26, 24, 22, 0.08);
+  border-left-color: rgba(138, 110, 47, 0.4);
+}
+:root[data-site-theme="bone"] .bk-date-status[data-state="none"] {
+  background: rgba(26, 24, 22, 0.02);
+}
+:root[data-site-theme="bone"] .bk-step-hint {
+  color: var(--text-muted);
+}
+
+/* ---------- AVAILABILITY CALENDAR ---------- */
+:root[data-site-theme="bone"] .tm-avail-cal__widget {
+  border-color: rgba(26, 24, 22, 0.1);
+}
+:root[data-site-theme="bone"] .tm-cal-cell {
+  --cal-fill-strong: rgba(26, 24, 22, 0.08);
+  color: var(--text-muted);
+}
+:root[data-site-theme="bone"] .tm-cal-cell--clickable {
+  color: var(--text-primary);
+}
+:root[data-site-theme="bone"] .tm-cal-cell--held,
+:root[data-site-theme="bone"] .tm-cal-cell--full {
+  color: var(--text-muted);
+}
+:root[data-site-theme="bone"] .tm-cal-cell--past,
+:root[data-site-theme="bone"] .tm-cal-cell--nonworking,
+:root[data-site-theme="bone"] .tm-cal-cell--soon {
+  color: var(--text-muted);
+  background: rgba(26, 24, 22, 0.02);
+}
+:root[data-site-theme="bone"] .tm-cal-cell--clickable:hover {
+  color: var(--text-primary);
+}
+:root[data-site-theme="bone"] .tm-cal-cell--selected {
+  color: var(--text-primary);
+}
+:root[data-site-theme="bone"] .tm-cal-dot--selected {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+}
+
+/* ---------- ACCOLADES NAV FOCUS OUTLINE ---------- */
+:root[data-site-theme="bone"] .acc-tl__nav:focus-visible {
+  outline-color: var(--y-base);
+}
+
+/* ---------- TESTIMONIAL FILE ZONE ---------- */
+:root[data-site-theme="bone"] .ts-file-zone {
+  border-color: var(--border-default);
+  background: var(--bg-elevated);
+}
+
+/* ---------- MILESTONES PANEL WASH (collapsed/inactive) ---------- */
+:root[data-site-theme="bone"] .ms-option__wash {
+  background: rgba(26, 24, 22, 0.55);
+}
+
+/* ---------- HERO CAROUSEL FALLBACK ---------- */
+:root[data-site-theme="bone"] #featured.carousel {
+  background: var(--bg-section);
+}
+
+/* ---------- CONTACT FORM FOCUS (minor) ---------- */
+:root[data-site-theme="bone"] #contactForm .form-control:focus {
+  background: var(--bg-page) !important;
+}
+
+/* ---------- INTL-TEL-INPUT FLAG BG (minor) ---------- */
+:root[data-site-theme="bone"] .iti--separate-dial-code .iti__selected-flag {
+  background: rgba(26, 24, 22, 0.04) !important;
+}

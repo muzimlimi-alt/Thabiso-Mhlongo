@@ -1061,6 +1061,23 @@ header .navbar {
   color:var(--text-primary); font-weight:500;
 }
 
+/* CMS rich-text sanitisation: the Quill editor samples colours from the admin
+   panel's dark theme and writes them as inline styles (background-color, color).
+   On the Bone (light) public theme these produce dark rectangles and low-contrast
+   text. Override them here so the CSS cascade controls appearance.
+   Add any future CMS-rendered containers to these selectors. */
+.about-text-card [style*="background"],
+.tm-hero__subtitle [style*="background"],
+.tm-announce-marquee [style*="background"]{
+  background-color:transparent!important;
+  background:transparent!important;
+}
+.about-text-card :not(a)[style*="color"],
+.tm-hero__subtitle :not(a)[style*="color"],
+.tm-announce-marquee :not(a)[style*="color"]{
+  color:inherit!important;
+}
+
 /* ---------- CAREER (timeline accordion) ---------- */
 .tm-milestones{ background:var(--bg-section); }
 

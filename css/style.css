@@ -575,13 +575,13 @@ footer .navbar-nav > li a {
 }
 
 .about-text-card a {
-  color: #D4AF38 !important;
+  color: var(--y-base, #D4AF38) !important;
   text-decoration: underline;
   transition: color 0.2s ease;
 }
 
 .about-text-card a:hover {
-  color: #fff !important;
+  color: var(--text-primary, #fff) !important;
   text-decoration: underline;
 }
 
