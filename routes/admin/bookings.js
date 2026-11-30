@@ -1300,7 +1300,7 @@ router.post('/api/admin/bookings/:id/quote', requireAdmin, requirePermission('bo
             // Ensure client_id is resolved and updated in booking record if missing
             let clientId = booking.client_id;
             if (!clientId) {
-                clientId = await findOrCreateClient(booking.name, booking.email, booking.cell, booking.company, booking.vat_number);
+                clientId = await findOrCreateClient(booking.name, booking.email, booking.cell, booking.company, booking.vat_number, { customer_type: booking.customer_type, trading_name: booking.trading_name, company_reg_number: booking.company_reg_number });
                 await new Promise((resolve, reject) => {
                     setBookingClientId(clientId, bookingId, err => err ? reject(err) : resolve());
                 });
@@ -1717,7 +1717,8 @@ router.get('/api/admin/bookings/full', requireAdmin, requirePermission('bookings
 
 // Admin: manually create a booking (bypasses public rate limiter + POPIA form)
 router.post('/api/admin/bookings', requireAdmin, requirePermission('bookings.create'), async (req, res) => {
-    const { name, email, cell, company, event_date, event_start_time,
+    const { name, email, cell, company, customer_type, trading_name, company_reg_number,
+            event_date, event_start_time,
             event_name, event_type, event_location, status, budget_range, message,
             venue_place_id, city, venue_address, country, services, override_conflict,
             override_duplicate, override_working_hours, popia_consent, source_inquiry_id,
@@ -1856,7 +1857,7 @@ router.post('/api/admin/bookings', requireAdmin, requirePermission('bookings.cre
             });
         }
 
-        const clientId = await findOrCreateClient(name, email, cell, company, null);
+        const clientId = await findOrCreateClient(name, email, cell, company, null, { customer_type, trading_name, company_reg_number });
         const venueId = await findOrCreateVenueFromPlace({
             name: event_location, address: venue_address || null, city: city || null, country: country || null, placeId: venue_place_id || null,
             state: venue_state || null, postalCode: venue_postal_code || null, latitude: venue_latitude || null, longitude: venue_longitude || null
@@ -1914,7 +1915,9 @@ router.post('/api/admin/bookings', requireAdmin, requirePermission('bookings.cre
                 const sourceInquiryId = source_inquiry_id ? parseInt(source_inquiry_id) : null;
 
                 const ins = await insertAdminBooking([
-                    name, company || null, email, cell, event_name, event_date,
+                    name, company || null, email, cell,
+                    (customer_type === 'company' ? 'company' : 'individual'), trading_name || null, company_reg_number || null,
+                    event_name, event_date,
                     event_start_time || null, event_start_time || null,
                     perfEndTime, String(durationMins),
                     event_type, event_location,
@@ -2225,7 +2228,7 @@ router.put('/api/admin/bookings/:id/contact', requireAdmin, requirePermission('b
         // renaming whoever currently holds the old e-mail.
         let clientId = existing.client_id;
         try {
-            clientId = await findOrCreateClient(merged.name, merged.email, merged.cell, merged.company, merged.vat_number);
+            clientId = await findOrCreateClient(merged.name, merged.email, merged.cell, merged.company, merged.vat_number, { customer_type: merged.customer_type, trading_name: merged.trading_name, company_reg_number: merged.company_reg_number });
             if (clientId !== existing.client_id) await dbRun('UPDATE bookings SET client_id = ? WHERE id = ?', [clientId, bookingId]);
             // billing_address and phone aren't part of findOrCreateClient's own contract (other callers don't supply them) — mirrored
             // here directly so the client's own record stays in step for whichever OTHER booking reads it next.

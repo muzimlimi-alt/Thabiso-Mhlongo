@@ -3304,6 +3304,13 @@ function initializeDatabase() {
         db.run("ALTER TABLE bookings ADD COLUMN company_reg_number TEXT", (err) => { if (err && !err.message.includes('duplicate column name')) console.log('Note:', err.message); });
         db.run("INSERT OR IGNORE INTO schema_migrations (version, name) VALUES (126, 'booking_customer_type')");
 
+        // Migration 127: mirror customer_type / trading_name / company_reg_number on the clients table
+        // so a returning company client's details carry across bookings.
+        db.run("ALTER TABLE clients ADD COLUMN customer_type TEXT DEFAULT 'individual'", (err) => { if (err && !err.message.includes('duplicate column name')) console.log('Note:', err.message); });
+        db.run("ALTER TABLE clients ADD COLUMN trading_name TEXT", (err) => { if (err && !err.message.includes('duplicate column name')) console.log('Note:', err.message); });
+        db.run("ALTER TABLE clients ADD COLUMN company_reg_number TEXT", (err) => { if (err && !err.message.includes('duplicate column name')) console.log('Note:', err.message); });
+        db.run("INSERT OR IGNORE INTO schema_migrations (version, name) VALUES (127, 'client_customer_type')");
+
         console.log('Database tables initialized successfully.');
     });
 }

@@ -1287,7 +1287,7 @@ router.post('/api/public/bookings/:id/contact', mutateRateLimiter, ipRateLimiter
 
         // The same client-record refresh the admin correction does (identity by e-mail, which this route never changes).
         try {
-            const clientId = await findOrCreateClient(current.name, current.email, current.cell, current.company, current.vat_number);
+            const clientId = await findOrCreateClient(current.name, current.email, current.cell, current.company, current.vat_number, { customer_type: current.customer_type, trading_name: current.trading_name, company_reg_number: current.company_reg_number });
             if (clientId !== row.client_id) await dbRun('UPDATE bookings SET client_id = ? WHERE id = ?', [clientId, row.id]);
             await dbRun('UPDATE clients SET phone = ? WHERE id = ?', [current.cell, clientId]);
         } catch (e) {
@@ -2190,7 +2190,7 @@ router.post('/api/public/bookings', ipRateLimiter, bookingRateLimiter, async (re
         }
 
         // 8. NORMALIZE RELATIONAL CORE ENTITIES — the first writes in this handler.
-        const clientId = await findOrCreateClient(name, email, cell, company, vat_number);
+        const clientId = await findOrCreateClient(name, email, cell, company, vat_number, { customer_type, trading_name, company_reg_number });
         const venueId = await findOrCreateVenueFromPlace({
             name: event_location, address: venue_address, city, country, placeId: venuePlaceId,
             state: venue_state, postalCode: venue_postal_code, latitude: venue_latitude, longitude: venue_longitude

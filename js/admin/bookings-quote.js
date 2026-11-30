@@ -163,7 +163,8 @@
         $('#quoteDrawer').data('contract-signed', !!booking.contract_signed_by_client_at || booking.contract_status === 'signed');
 
         // Populate Client/Event info
-        $('#qbClientName').text(booking.name);
+        var isCompanyBooking = booking.customer_type === 'company' && booking.company;
+        $('#qbClientName').text(isCompanyBooking ? booking.company + ' (attn: ' + (booking.name || '') + ')' : booking.name);
         $('#qbClientEmail').text(booking.email);
         $('#qbEventName').text(booking.event_name || booking.event_type);
         $('#qbEventDate').text(booking.date);
@@ -261,7 +262,7 @@
         window.qbBookingServices = booking.services || [];
         // What's on file for this client — the tax-invoice advisory below checks these the moment "Apply VAT" would make them matter
         // (lib/business-profile-core.js taxInvoiceAdvice(), never required to send the quote).
-        window.qbClientInfo = { name: booking.name || '', company: booking.company || '', vatNumber: booking.vat_number || '', billingAddress: booking.billing_address || '' };
+        window.qbClientInfo = { name: booking.name || '', company: booking.company || '', customerType: booking.customer_type || 'individual', tradingName: booking.trading_name || '', companyRegNumber: booking.company_reg_number || '', vatNumber: booking.vat_number || '', billingAddress: booking.billing_address || '' };
 
         // Load services catalogue (properly awaited so servicesCache is populated)
         await fetchServicesForQuote();
@@ -392,7 +393,7 @@
         if (window.qbVatActive && $('#qbApplyVat').is(':checked') && (parseFloat(total) || 0) > (window.qbFullTaxInvoiceOver || 5000)) {
             if (!c.name) out.push('A full tax invoice needs the customer’s name.');
             if (!c.billingAddress) out.push('A full tax invoice (over R' + (window.qbFullTaxInvoiceOver || 5000).toLocaleString('en-ZA') + ') needs the customer’s address, but none is on record.');
-            if (c.company && !c.vatNumber) out.push('The customer is a company with no VAT number on record. If it is a VAT vendor its VAT number must appear on this tax invoice.');
+            if ((c.customerType === 'company' || c.company) && !c.vatNumber) out.push('The customer is a company with no VAT number on record. If it is a VAT vendor its VAT number must appear on this tax invoice.');
         }
         if (!out.length) { $box.hide(); return; }
         $box.html('<i class="fa-solid fa-triangle-exclamation" style="margin-right:6px;"></i>Before sending this as a tax invoice: ' + out.join(' ')).show();

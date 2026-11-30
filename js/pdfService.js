@@ -805,7 +805,10 @@ class PDFService {
                 const depositPct = parseFloat(policies.deposit_percentage) || 50;
                 const depositAmt = Math.round(fee * depositPct) / 100;
                 const balanceAmt = Math.max(0, fee - depositAmt);
-                const clientLine = `${booking.name || ''}${booking.company ? ' / ' + booking.company : ''}`;
+                const isCompanyContract = booking.customer_type === 'company' && booking.company;
+                const clientLine = isCompanyContract
+                    ? `${booking.company}${booking.trading_name ? ' t/a ' + booking.trading_name : ''} (attn: ${booking.name || 'N/A'})`
+                    : `${booking.name || ''}${booking.company ? ' / ' + booking.company : ''}`;
 
                 // Header (reused)
                 const issuer = opts.issuer || legacyIssuer();

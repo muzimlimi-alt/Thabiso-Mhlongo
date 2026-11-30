@@ -272,12 +272,13 @@ function getActiveDuplicateBookingForEmailDateAsync(email, date) {
 function insertAdminBooking(values) {
     return promised(
         `INSERT INTO bookings
-            (name, company, email, cell, event_name, date, event_start_time, performance_start_time,
+            (name, company, email, cell, customer_type, trading_name, company_reg_number,
+             event_name, date, event_start_time, performance_start_time,
              performance_end_time, performance_duration,
              event_type, event_location, city, venue_place_id, budget_range, message, status,
              popia_consent, consent_timestamp, client_id, venue_id,
              quote_amount, total_amount, amount_outstanding, payment_status, quote_expiry_date, policy_version, source, consent_source, source_inquiry_id)
-         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP,?,?,?,?,?,?,?,?,?, 'admin_recorded', ?)`,
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP,?,?,?,?,?,?,?,?,?, 'admin_recorded', ?)`,
         values);
 }
 

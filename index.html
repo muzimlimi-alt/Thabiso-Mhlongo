@@ -3674,23 +3674,24 @@ $(document).ready(function() {
                         $('#revisionRequestForm').hide();
                         $('#btnRequestRevision').show();
                         // Show VAT field for company bookings; pre-fill if already stored
-                        if (b.company) {
+                        var isCompanyBooking = b.customer_type === 'company' || !!b.company;
+                        if (isCompanyBooking) {
                             $('#vatFieldGroup').show();
                             if (b.vat_number) { $('#acceptVatNumber').val(b.vat_number).prop('readonly', true); }
                             else { $('#acceptVatNumber').val('').prop('readonly', false); }
                         } else {
                             $('#vatFieldGroup').hide();
                         }
-                        // Billing address: shown for the same company bookings — a full tax invoice over R5,000 needs it (VAT Act
+                        // Billing address: shown for company bookings — a full tax invoice over R5,000 needs it (VAT Act
                         // s20); asked for here so it is usually already on file by the time that applies, never required to accept.
-                        if (b.company) {
+                        if (isCompanyBooking) {
                             $('#billingAddressFieldGroup').show();
                             if (b.billing_address) { $('#acceptBillingAddress').val(b.billing_address).prop('readonly', true); }
                             else { $('#acceptBillingAddress').val('').prop('readonly', false); }
                         } else {
                             $('#billingAddressFieldGroup').hide();
                         }
-                        $('#acceptCompanyDetails').toggle(!!b.company);
+                        $('#acceptCompanyDetails').toggle(isCompanyBooking);
                         $('#acceptQuoteSection').show();
                     } else {
                         destroyAcceptPlan();
@@ -4240,6 +4241,8 @@ $(document).ready(function() {
         trkDetailRow($c, 'Email', b.email);
         trkDetailRow($c, 'Phone', b.cell);
         trkDetailRow($c, 'Company', b.company);
+        trkDetailRow($c, 'Trading As', b.trading_name);
+        trkDetailRow($c, 'Reg. Number', b.company_reg_number);
         var $e = $('#trkEventList').empty();
         trkDetailRow($e, 'Event', b.event_name);
         trkDetailRow($e, 'Type', b.event_type);

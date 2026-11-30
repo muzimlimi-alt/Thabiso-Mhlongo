@@ -2836,6 +2836,111 @@ document.addEventListener("DOMContentLoaded", function() {
         // Wire up immediately
         initAutocomplete();
 
+        // --- BILLING ADDRESS AUTOCOMPLETE (reuses the same Places endpoints as venue search) ---
+        (function() {
+            var _billCache = {};
+            var _billReqSeq = 0;
+            var _billXhr = null;
+            var _billDebounce = null;
+            var _billSession = (window.TMPlaces && window.TMPlaces.newSessionToken) ? window.TMPlaces.newSessionToken() : '';
+            var _billInited = false;
+
+            function billClose() { $('#billAddrDropdown').empty().hide(); $('#bookBillingStreet').attr('aria-expanded', 'false'); }
+
+            function billChoose(p) {
+                var session = _billSession;
+                if (window.TMPlaces && window.TMPlaces.newSessionToken) _billSession = window.TMPlaces.newSessionToken();
+                billClose();
+                $.ajax({
+                    url: '/api/public/places/details',
+                    bypassInterceptor: true,
+                    data: session ? { place_id: p.place_id, sessionToken: session } : { place_id: p.place_id },
+                    success: function(d) {
+                        if (!d || !d.result) return;
+                        var place = d.result;
+                        var parsed = window.TMLocation ? window.TMLocation.parseAddressComponents(place.address_components) : {};
+                        var comps = place.address_components || [];
+                        var streetNum = '', route = '', suburb = '';
+                        comps.forEach(function(c) {
+                            var t = c.types || [];
+                            if (t.indexOf('street_number') !== -1) streetNum = c.long_name;
+                            if (t.indexOf('route') !== -1) route = c.long_name;
+                            if (t.indexOf('sublocality') !== -1 || t.indexOf('sublocality_level_1') !== -1) suburb = c.long_name;
+                        });
+                        var street = streetNum ? streetNum + ' ' + route : (route || place.formatted_address || p.description || '');
+                        $('#bookBillingStreet').val(street.trim());
+                        $('#bookBillingSuburb').val(suburb);
+                        $('#bookBillingCity').val(parsed.city || '');
+                        $('#bookBillingProvince').val(parsed.state || '');
+                        $('#bookBillingPostal').val(parsed.postalCode || '');
+                    }
+                });
+            }
+
+            function initBillingAutocomplete() {
+                if (_billInited) return;
+                _billInited = true;
+
+                var $input = $('#bookBillingStreet');
+                // Inject dropdown container right after the input's parent .bk-field
+                if (!$('#billAddrDropdown').length) {
+                    $input.closest('.form-group').css('position', 'relative');
+                    $input.closest('.bk-field').after('<div id="billAddrDropdown" class="venue-dropdown" role="listbox" style="display:none;"></div>');
+                }
+
+                $input.off('input.billAC').on('input.billAC', function() {
+                    var q = $(this).val().trim();
+                    clearTimeout(_billDebounce);
+                    if (_billXhr) { _billXhr.abort(); _billXhr = null; }
+                    var seq = ++_billReqSeq;
+                    billClose();
+                    if (q.length < 3) return;
+
+                    var cached = _billCache[q.toLowerCase()];
+                    if (cached) { billRender(cached); return; }
+
+                    _billDebounce = setTimeout(function() {
+                        _billXhr = $.ajax({
+                            url: '/api/public/places/autocomplete',
+                            bypassInterceptor: true,
+                            data: _billSession ? { input: q, types: 'address', sessionToken: _billSession } : { input: q, types: 'address' },
+                            success: function(resp) {
+                                _billXhr = null;
+                                if (seq !== _billReqSeq) return;
+                                var predictions = (resp && resp.predictions) || [];
+                                _billCache[q.toLowerCase()] = predictions;
+                                billRender(predictions);
+                            },
+                            error: function() { _billXhr = null; }
+                        });
+                    }, 350);
+                });
+
+                $input.off('blur.billAC').on('blur.billAC', function() { setTimeout(billClose, 200); });
+
+                $(document).off('click.billAC').on('click.billAC', function(ev) {
+                    if (!$(ev.target).closest('#bookBillingStreet, #billAddrDropdown').length) billClose();
+                });
+            }
+
+            function billRender(predictions) {
+                var $dd = $('#billAddrDropdown').empty();
+                if (!predictions.length) { $dd.hide(); return; }
+                predictions.slice(0, 5).forEach(function(p) {
+                    var main = p.main_text || p.description || '';
+                    var sec  = p.secondary_text || '';
+                    $('<div class="vdd-item" role="option">').html(
+                        '<span class="vdd-main">' + bkEsc(main) + '</span>' +
+                        (sec ? '<span class="vdd-sec">' + bkEsc(sec) + '</span>' : '')
+                    ).on('mousedown', function(e) { e.preventDefault(); billChoose(p); }).appendTo($dd);
+                });
+                $dd.show();
+                $('#bookBillingStreet').attr('aria-expanded', 'true');
+            }
+
+            initBillingAutocomplete();
+        })();
+
         // --- BOOKING ATTACHMENT STATE ---
         var bookingFiles = [];
 
