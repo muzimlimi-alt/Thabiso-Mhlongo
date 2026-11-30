@@ -44,6 +44,36 @@
     /* ================================================================
        TAB SWITCHING
     ================================================================ */
+    function _tabBarFade(bar) {
+        if (!bar) return;
+        var sl = bar.scrollLeft, sw = bar.scrollWidth, cw = bar.clientWidth;
+        bar.classList.toggle('has-fade-l', sl > 4);
+        bar.classList.toggle('has-fade-r', sl + cw < sw - 4);
+    }
+    window._tabBarFade = _tabBarFade;
+
+    function _scrollTabIntoView(btn) {
+        var bar = btn.closest('.atl-tab-bar') || btn.closest('.bnr-view-bar');
+        if (!bar || bar.scrollWidth <= bar.clientWidth) return;
+        var bl = bar.getBoundingClientRect().left;
+        var bw = bar.clientWidth;
+        var tl = btn.getBoundingClientRect().left - bl;
+        var tw = btn.offsetWidth;
+        if (tl < 28) bar.scrollLeft += tl - 28;
+        else if (tl + tw > bw - 28) bar.scrollLeft += (tl + tw) - (bw - 28);
+        _tabBarFade(bar);
+    }
+    window._scrollTabIntoView = _scrollTabIntoView;
+
+    function initTabScroll() {
+        qsa('.atl-tab-bar, .bnr-view-bar').forEach(function(bar) {
+            _tabBarFade(bar);
+            bar.addEventListener('scroll', function() { _tabBarFade(bar); }, { passive: true });
+            var active = bar.querySelector('.active');
+            if (active) setTimeout(function() { _scrollTabIntoView(active); }, 60);
+        });
+    }
+
     function initTabs() {
         qsa('.atl-tab-btn').forEach(function(btn) {
             btn.addEventListener('click', function() {
@@ -61,6 +91,8 @@
                 var panel = qs('#' + target);
                 if (panel) panel.classList.add('active');
 
+                _scrollTabIntoView(this);
+
                 // Lazy-load users on first open
                 if (target === 'umPanelUsers' && !moduleLoaded) {
                     loadAllUsers();
@@ -73,6 +105,7 @@
                 }
             });
         });
+        initTabScroll();
     }
 
     /* ================================================================

@@ -322,6 +322,32 @@ code {
 .atl-tab-btn.active { color: var(--atl-amber); border-bottom-color: var(--atl-amber); }
 .atl-tab-btn:focus-visible { outline: 3px solid var(--atl-focus); outline-offset: 2px; }
 
+/* ── Mobile: single-row horizontal scroll with edge fades ── */
+@media (max-width: 767px) {
+    .atl-tab-bar {
+        position: relative;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        scroll-behavior: smooth;
+        gap: 0;
+        padding-bottom: 0;
+        mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%);
+    }
+    .atl-tab-bar::-webkit-scrollbar { display: none; }
+    .atl-tab-bar.has-fade-l { --fade-l: 28px; }
+    .atl-tab-bar.has-fade-r { --fade-r: 28px; }
+    .atl-tab-btn {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 10px 14px;
+    }
+}
+
 /* Banner Management Centre's inner Library/Preview/About toggle (Prompt 6) — visually cloned
    from .atl-tab-bar/.atl-tab-btn under distinct class names on purpose: initTabs() sweeps ALL
    descendant .um-panel elements on any .atl-tab-btn click (not scoped to direct children), so
@@ -336,6 +362,19 @@ code {
 .bnr-view-btn:hover { color: var(--atl-ink); }
 .bnr-view-btn.active { color: var(--atl-amber); border-bottom-color: var(--atl-amber); }
 .bnr-view-btn:focus-visible { outline: 3px solid var(--atl-focus); outline-offset: 2px; }
+@media (max-width: 767px) {
+    .bnr-view-bar {
+        flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
+        -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-behavior: smooth;
+        gap: 0;
+        mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%);
+    }
+    .bnr-view-bar::-webkit-scrollbar { display: none; }
+    .bnr-view-bar.has-fade-l { --fade-l: 28px; }
+    .bnr-view-bar.has-fade-r { --fade-r: 28px; }
+    .bnr-view-btn { flex: 0 0 auto; white-space: nowrap; font-size: 12px; padding: 10px 14px; }
+}
 
 /* Empty/Loading states */
 .atl-empty-state { text-align: center; padding: 80px 40px; }

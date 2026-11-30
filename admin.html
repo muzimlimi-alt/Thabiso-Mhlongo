@@ -13364,6 +13364,12 @@
         var target = qs('#' + sectionId);
         if (target) {
             target.style.display = 'block';
+            // Recalculate tab-bar scroll fades now that the section is visible
+            target.querySelectorAll('.atl-tab-bar, .bnr-view-bar').forEach(function(bar) {
+                if (typeof window._tabBarFade === 'function') window._tabBarFade(bar);
+                var act = bar.querySelector('.active');
+                if (act && typeof window._scrollTabIntoView === 'function') window._scrollTabIntoView(act);
+            });
         }
 
         // Scroll the content container to top — works even with scroll-behavior:smooth on html
