@@ -1,0 +1,31 @@
+{
+  "built_at": "2026-11-30T22:42:41.422404",
+  "scan_root": "C:\\Users\\muzim\\OneDrive\\Muzi's Office\\Dev-Beast\\Thabiso Mhlongo Official Website\\Thabiso Mhlongo Offcial Website",
+  "flags": {
+    "directed": false,
+    "force": false,
+    "deep_mode": false
+  },
+  "stats": {
+    "code_files": 295,
+    "doc_files": 36,
+    "ast_nodes": 3953,
+    "ast_edges": 12819,
+    "semantic_nodes": 406,
+    "semantic_edges": 418,
+    "semantic_hyperedges": 15,
+    "graph_nodes": 4397,
+    "graph_edges": 11352,
+    "communities": 213,
+    "deduped_nodes": 5
+  },
+  "outputs": [
+    "graph.json",
+    "graph.html",
+    "GRAPH_REPORT.md",
+    ".graphify_ast.json",
+    ".graphify_semantic.json",
+    ".graphify_detect.json",
+    ".graphify_communities.json"
+  ]
+}

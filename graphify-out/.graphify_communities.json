@@ -1,0 +1,3178 @@
+{
+  "0": {
+    "label": "newsletter.repository.js",
+    "size": 102,
+    "cohesion": 0.041,
+    "members": [
+      "database_repositories_newsletter_repository",
+      "database_repositories_newsletter_repository_bulkconfirmpendingsubscribers",
+      "database_repositories_newsletter_repository_bulkdeletecampaigns",
+      "database_repositories_newsletter_repository_bulkdeletescheduled",
+      "database_repositories_newsletter_repository_bulkdeletesubscribers",
+      "database_repositories_newsletter_repository_bulkupdatesubscriberstatus",
+      "database_repositories_newsletter_repository_cancelschedulednewsletter",
+      "database_repositories_newsletter_repository_claimschedulednewsletterforsending",
+      "database_repositories_newsletter_repository_confirmsubscriber",
+      "database_repositories_newsletter_repository_countsubscribers"
+    ]
+  },
+  "1": {
+    "label": "calendar.repository.js",
+    "size": 101,
+    "cohesion": 0.043,
+    "members": [
+      "database_repositories_bookings_repository_clearbookingeventidwhereeventid",
+      "database_repositories_bookings_repository_getbookingbyidsafeasync",
+      "database_repositories_bookings_repository_getbookingsondateforavailability",
+      "database_repositories_bookings_repository_getbookingsondateforcalendarconflict",
+      "database_repositories_bookings_repository_getbookingsondateforeventconflict",
+      "database_repositories_bookings_repository_getbookingsondateforholdconflict",
+      "database_repositories_bookings_repository_getbookingswithgoogleeventidasync",
+      "database_repositories_bookings_repository_getfulldaybookingdatesformonth",
+      "database_repositories_bookings_repository_insertplaceholderbookingforevent",
+      "database_repositories_bookings_repository_setbookingdateandstarttimefromevent"
+    ]
+  },
+  "2": {
+    "label": "lib/calendar-m365.js",
+    "size": 93,
+    "cohesion": 0.059,
+    "members": [
+      "lib_calendar_m365",
+      "lib_calendar_m365_applyexternalschedule",
+      "lib_calendar_m365_backoff_ms",
+      "lib_calendar_m365_chunks",
+      "lib_calendar_m365_createremote",
+      "lib_calendar_m365_crypto",
+      "lib_calendar_m365_currentwindow",
+      "lib_calendar_m365_dball",
+      "lib_calendar_m365_dbget",
+      "lib_calendar_m365_dbrun"
+    ]
+  },
+  "3": {
+    "label": "business-profile-core.js",
+    "size": 79,
+    "cohesion": 0.052,
+    "members": [
+      "database_initializedatabase",
+      "js_pdfservice",
+      "js_pdfservice_fs",
+      "js_pdfservice_moment",
+      "js_pdfservice_path",
+      "js_pdfservice_pdfdocument",
+      "js_pdfservice_pdfservice",
+      "js_pdfservice_pdfservice_chosenexpiry",
+      "js_pdfservice_pdfservice_drawfooter",
+      "js_pdfservice_pdfservice_drawheader"
+    ]
+  },
+  "4": {
+    "label": "lib/inbox-sync.js",
+    "size": 70,
+    "cohesion": 0.059,
+    "members": [
+      "lib_contact_validation_idfromreference",
+      "lib_inbox_sync",
+      "lib_inbox_sync_addr",
+      "lib_inbox_sync_classify",
+      "lib_inbox_sync_clip",
+      "lib_inbox_sync_dball",
+      "lib_inbox_sync_dbget",
+      "lib_inbox_sync_dbrun",
+      "lib_inbox_sync_failrun",
+      "lib_inbox_sync_getstate"
+    ]
+  },
+  "5": {
+    "label": "admin/bookings.js",
+    "size": 69,
+    "cohesion": 0.055,
+    "members": [
+      "database_repositories_bookings_repository",
+      "database_repositories_bookings_repository_cancelbookingasync",
+      "database_repositories_bookings_repository_cancelbookingforerasureasync",
+      "database_repositories_bookings_repository_clearbookinggoogleeventidasync",
+      "database_repositories_bookings_repository_clearbookingpublicandeventidasync",
+      "database_repositories_bookings_repository_clearbookingpublicticketlink",
+      "database_repositories_bookings_repository_clearbookingpublicwithevent",
+      "database_repositories_bookings_repository_consumeaccesscodebyid",
+      "database_repositories_bookings_repository_consumeunconsumedaccesscodes",
+      "database_repositories_bookings_repository_countbookingnotesforids"
+    ]
+  },
+  "6": {
+    "label": "dbRun",
+    "size": 66,
+    "cohesion": 0.108,
+    "members": [
+      "lib_db_helpers_dbrun",
+      "lib_ticketing",
+      "lib_ticketing_assertallocationfits",
+      "lib_ticketing_attendees",
+      "lib_ticketing_capacitywarning",
+      "lib_ticketing_checkin",
+      "lib_ticketing_claimeventnotice",
+      "lib_ticketing_closesalesforevent",
+      "lib_ticketing_core_istokenshape",
+      "lib_ticketing_core_randomtoken"
+    ]
+  },
+  "7": {
+    "label": "database.js",
+    "size": 65,
+    "cohesion": 0.055,
+    "members": [
+      "database",
+      "database_bcrypt",
+      "database_crypto",
+      "database_db",
+      "database_path",
+      "database_repairencodedrichtext",
+      "database_sqlite3",
+      "docref_rfc_5322",
+      "js_bannerregistry",
+      "js_bannerregistry_cache"
+    ]
+  },
+  "8": {
+    "label": "booking-notifications.js",
+    "size": 65,
+    "cohesion": 0.119,
+    "members": [
+      "database_repositories_finance_repository_getpaymentschedulesfordocument",
+      "database_repositories_invoices_quotations_repository_getinvoiceforpaidreceipt",
+      "database_repositories_invoices_quotations_repository_getinvoicetaxamountforbooking",
+      "database_repositories_invoices_quotations_repository_getquotetaxamountforbooking",
+      "js_bannerregistry_resolvebanner",
+      "js_emailcomponents_renderpremiumemail",
+      "js_emailservice_sendemail",
+      "lib_abandoned_booking_email_sendabandonedbookingreminderemail",
+      "lib_booking_cancellation_email",
+      "lib_booking_cancellation_email_sendcancellationemail"
+    ]
+  },
+  "9": {
+    "label": "lib/eft.js",
+    "size": 64,
+    "cohesion": 0.064,
+    "members": [
+      "lib_business_profile_bankingsummary",
+      "lib_eft",
+      "lib_eft_bookingoutstanding",
+      "lib_eft_bookingtotal",
+      "lib_eft_clientview",
+      "lib_eft_core",
+      "lib_eft_core_account_type_aliases",
+      "lib_eft_core_account_types",
+      "lib_eft_core_adddays",
+      "lib_eft_core_auditviewofbankdetails"
+    ]
+  },
+  "10": {
+    "label": "jsQR-1.4.0.js",
+    "size": 62,
+    "cohesion": 0.053,
+    "members": [
+      "js_vendor_jsqr_1_4_0",
+      "js_vendor_jsqr_1_4_0_addorsubtractgf",
+      "js_vendor_jsqr_1_4_0_binarize",
+      "js_vendor_jsqr_1_4_0_bitmatrix",
+      "js_vendor_jsqr_1_4_0_bitmatrix_get",
+      "js_vendor_jsqr_1_4_0_bitmatrix_set",
+      "js_vendor_jsqr_1_4_0_bitmatrix_setregion",
+      "js_vendor_jsqr_1_4_0_bitstream",
+      "js_vendor_jsqr_1_4_0_bitstream_available",
+      "js_vendor_jsqr_1_4_0_bitstream_readbits"
+    ]
+  },
+  "11": {
+    "label": "emailService.js",
+    "size": 61,
+    "cohesion": 0.064,
+    "members": [
+      "database_repositories_settings_repository",
+      "database_repositories_settings_repository_getallsettings",
+      "database_repositories_settings_repository_getminbookinggapsetting",
+      "database_repositories_settings_repository_getsettingval",
+      "database_repositories_settings_repository_gettypebufferssetting",
+      "database_repositories_settings_repository_saveminbookinggapminutes",
+      "database_repositories_settings_repository_savetypebuffers",
+      "database_repositories_settings_repository_upsertsetting",
+      "js_emailservice",
+      "js_emailservice_applymessageidentity"
+    ]
+  },
+  "12": {
+    "label": "app.js",
+    "size": 57,
+    "cohesion": 0.049,
+    "members": [
+      "app",
+      "app_app",
+      "app_bcrypt",
+      "app_cors",
+      "app_crypto",
+      "app_deepescapebody",
+      "app_escapehtml",
+      "app_express",
+      "app_favicon_file",
+      "app_fs"
+    ]
+  },
+  "13": {
+    "label": "js/admin/accolades.js",
+    "size": 56,
+    "cohesion": 0.092,
+    "members": [
+      "js_admin_accolades",
+      "js_admin_accolades_applytoeditor",
+      "js_admin_accolades_byid",
+      "js_admin_accolades_canmove",
+      "js_admin_accolades_cardhtml",
+      "js_admin_accolades_catof",
+      "js_admin_accolades_checkfile",
+      "js_admin_accolades_clearerrors",
+      "js_admin_accolades_closemenu",
+      "js_admin_accolades_collect"
+    ]
+  },
+  "14": {
+    "label": "js/admin/business-profile.js",
+    "size": 55,
+    "cohesion": 0.087,
+    "members": [
+      "js_admin_business_profile",
+      "js_admin_business_profile_apply",
+      "js_admin_business_profile_applyeditable",
+      "js_admin_business_profile_applysection",
+      "js_admin_business_profile_bar",
+      "js_admin_business_profile_build",
+      "js_admin_business_profile_call",
+      "js_admin_business_profile_card",
+      "js_admin_business_profile_check",
+      "js_admin_business_profile_clearerrors"
+    ]
+  },
+  "15": {
+    "label": "auth-users.repository.js",
+    "size": 52,
+    "cohesion": 0.068,
+    "members": [
+      "database_repositories_auth_users_repository",
+      "database_repositories_auth_users_repository_countalladmins",
+      "database_repositories_auth_users_repository_deleteadminuser",
+      "database_repositories_auth_users_repository_deletepasswordresettokenbyid",
+      "database_repositories_auth_users_repository_deletepasswordresettokensforadmin",
+      "database_repositories_auth_users_repository_finalizeadminloginlogonlogout",
+      "database_repositories_auth_users_repository_getactiveadministratorcountexcluding",
+      "database_repositories_auth_users_repository_getadminbyemailfull",
+      "database_repositories_auth_users_repository_getadminemailbyid",
+      "database_repositories_auth_users_repository_getadminforeditbyid"
+    ]
+  },
+  "16": {
+    "label": "public/misc.js",
+    "size": 52,
+    "cohesion": 0.051,
+    "members": [
+      "database_repositories_bookings_repository_getbookingaccesstokenbyhash",
+      "database_repositories_bookings_repository_touchbookingaccesstoken",
+      "database_repositories_calendar_repository_getactivedateholdsforicsfeed",
+      "database_repositories_calendar_repository_geteventsforsitemap",
+      "database_repositories_inquiries_repository_getinquiriesforemail",
+      "lib_booking_tracking",
+      "lib_booking_tracking_asbookingtext",
+      "lib_booking_tracking_crypto",
+      "lib_booking_tracking_generateotpcode",
+      "lib_booking_tracking_hashaccesstoken"
+    ]
+  },
+  "17": {
+    "label": "finance.repository.js",
+    "size": 52,
+    "cohesion": 0.06,
+    "members": [
+      "database_repositories_finance_repository",
+      "database_repositories_finance_repository_cancelpendingpaymentschedulesasync",
+      "database_repositories_finance_repository_countcancellationsforids",
+      "database_repositories_finance_repository_countpaymentlogsforids",
+      "database_repositories_finance_repository_counttransactionsforids",
+      "database_repositories_finance_repository_deletebankstatementbatch",
+      "database_repositories_finance_repository_deletebankstatementline",
+      "database_repositories_finance_repository_getalreadyrefundedamount",
+      "database_repositories_finance_repository_getbankstatementimportbatches",
+      "database_repositories_finance_repository_getcancellationdetailforbooking"
+    ]
+  },
+  "18": {
+    "label": "cleanup-test-data.js",
+    "size": 52,
+    "cohesion": 0.086,
+    "members": [
+      "scripts_cleanup_test_data",
+      "scripts_cleanup_test_data_ack_tokens",
+      "scripts_cleanup_test_data_all",
+      "scripts_cleanup_test_data_applyplan",
+      "scripts_cleanup_test_data_assertsafeoutdir",
+      "scripts_cleanup_test_data_assertsqlitefile",
+      "scripts_cleanup_test_data_backupto",
+      "scripts_cleanup_test_data_bindfor",
+      "scripts_cleanup_test_data_buildplan",
+      "scripts_cleanup_test_data_buildsets"
+    ]
+  },
+  "19": {
+    "label": "dbGet",
+    "size": 50,
+    "cohesion": 0.104,
+    "members": [
+      "lib_compliance_monitor",
+      "lib_compliance_monitor_checkitem",
+      "lib_compliance_monitor_daysbetween",
+      "lib_compliance_monitor_kinds",
+      "lib_compliance_monitor_listitems",
+      "lib_compliance_monitor_registercompliancemonitor",
+      "lib_compliance_monitor_runcompliancecheck",
+      "lib_compliance_monitor_stagefor",
+      "lib_compliance_monitor_stages",
+      "lib_compliance_monitor_todaysast"
+    ]
+  },
+  "20": {
+    "label": "docs-internal/admin-nav-map.md",
+    "size": 49,
+    "cohesion": 0.043,
+    "members": [
+      "_agents_rules_global_guide_brand_section",
+      "_agents_rules_global_guide_doc",
+      "_agents_rules_global_guide_project_constitution",
+      "_agents_rules_global_guide_tbc_rule",
+      "_agents_rules_global_guide_wcag_section",
+      "admin_guide_booking_engine",
+      "admin_guide_business_profile",
+      "admin_guide_client_payment_plans",
+      "admin_guide_doc",
+      "checkin_html_doc"
+    ]
+  },
+  "21": {
+    "label": "js/admin/inquiries.js",
+    "size": 49,
+    "cohesion": 0.088,
+    "members": [
+      "formats",
+      "js_admin_inquiries",
+      "js_admin_inquiries_addrecipientchip",
+      "js_admin_inquiries_allinquiriescache",
+      "js_admin_inquiries_applyinqtemplate",
+      "js_admin_inquiries_autosaveinqdraft",
+      "js_admin_inquiries_getselectedinqids",
+      "js_admin_inquiries_handleinqfiles",
+      "js_admin_inquiries_initinqattachmentupload",
+      "js_admin_inquiries_initinqcomposequill"
+    ]
+  },
+  "22": {
+    "label": "js/admin/notifications.js",
+    "size": 49,
+    "cohesion": 0.136,
+    "members": [
+      "js_admin_notifications",
+      "js_admin_notifications_ago",
+      "js_admin_notifications_bellopen",
+      "js_admin_notifications_bindactivity",
+      "js_admin_notifications_bindtoolbar",
+      "js_admin_notifications_call",
+      "js_admin_notifications_canopen",
+      "js_admin_notifications_closebell",
+      "js_admin_notifications_esc",
+      "js_admin_notifications_expiryform"
+    ]
+  },
+  "23": {
+    "label": "public/bookings.js",
+    "size": 48,
+    "cohesion": 0.066,
+    "members": [
+      "database_repositories_bookings_repository_getbookingemailfortracking",
+      "database_repositories_finance_repository_getcancellationsummaryfortracking",
+      "database_repositories_finance_repository_getnextpayableschedulerow",
+      "database_repositories_finance_repository_getpaymentschedulesforpayfastinit",
+      "database_repositories_finance_repository_getpaymentschedulesfortracking",
+      "lib_booking_tracking_access_token_ttl_minutes",
+      "lib_booking_tracking_booking_id_format_message",
+      "lib_business_profile_core_client_vat_message",
+      "lib_payment_plan",
+      "lib_payment_plan_buildplancontext"
+    ]
+  },
+  "24": {
+    "label": "routes/admin/notifications.js",
+    "size": 47,
+    "cohesion": 0.085,
+    "members": [
+      "lib_notify_events",
+      "lib_notify_events_admin",
+      "lib_notify_events_all",
+      "lib_notify_events_audienceof",
+      "lib_notify_events_bookingentity",
+      "lib_notify_events_bookinglink",
+      "lib_notify_events_categories",
+      "lib_notify_events_categoriesfor",
+      "lib_notify_events_categoryof",
+      "lib_notify_events_events"
+    ]
+  },
+  "25": {
+    "label": "emailComponents.js",
+    "size": 46,
+    "cohesion": 0.087,
+    "members": [
+      "database_repositories_finance_repository_getexpensesforbookingemail",
+      "database_repositories_settings_repository_getnotificationemail",
+      "js_emailcomponents",
+      "js_emailcomponents_alertstrip",
+      "js_emailcomponents_bannerslot",
+      "js_emailcomponents_baselayout",
+      "js_emailcomponents_contentblock",
+      "js_emailcomponents_ctabutton",
+      "js_emailcomponents_divider",
+      "js_emailcomponents_esc"
+    ]
+  },
+  "26": {
+    "label": "decodeStoredText",
+    "size": 45,
+    "cohesion": 0.099,
+    "members": [
+      "database_repositories_bookings_repository_insertlegacybookingfromcontactform",
+      "lib_business_profile_loadissuer",
+      "lib_contact_intake",
+      "lib_contact_intake_adminnotification",
+      "lib_contact_intake_dbget",
+      "lib_contact_intake_inflight",
+      "lib_contact_intake_per_address_limit",
+      "lib_contact_intake_persistandnotify",
+      "lib_contact_intake_resolvereceiver",
+      "lib_contact_intake_submitcontact"
+    ]
+  },
+  "27": {
+    "label": "user-management.js",
+    "size": 45,
+    "cohesion": 0.124,
+    "members": [
+      "js_admin_user_management",
+      "js_admin_user_management_bootstrap",
+      "js_admin_user_management_deleteusers",
+      "js_admin_user_management_eligibleidsonpage",
+      "js_admin_user_management_esc",
+      "js_admin_user_management_fmtdate",
+      "js_admin_user_management_formatdatetimelocal",
+      "js_admin_user_management_formatduration",
+      "js_admin_user_management_formatuseragent",
+      "js_admin_user_management_getlogsview"
+    ]
+  },
+  "28": {
+    "label": "lib/popia.js",
+    "size": 44,
+    "cohesion": 0.092,
+    "members": [
+      "database_repositories_bookings_repository_anonymizebookingsforerasure",
+      "database_repositories_bookings_repository_deletebookingaccesscodesforerasure",
+      "database_repositories_bookings_repository_deletebookingaccesstokensforerasure",
+      "database_repositories_bookings_repository_getbookingidsforemail",
+      "database_repositories_bookings_repository_getbookingsbyids",
+      "database_repositories_bookings_repository_promisedall",
+      "database_repositories_bookings_repository_redactbookingnotesforerasure",
+      "database_repositories_calendar_repository_cleareventgooglecalendaridasync",
+      "database_repositories_calendar_repository_demoteeventforcancelledbookingasync",
+      "database_repositories_calendar_repository_demoteeventforcancelledbookingbybookingidasync"
+    ]
+  },
+  "29": {
+    "label": "payment.js",
+    "size": 44,
+    "cohesion": 0.107,
+    "members": [
+      "database_repositories_bookings_repository_markbookingpaymentfailedifunpaid",
+      "lib_ozow",
+      "lib_ozow_buildozowpaymentrequest",
+      "lib_ozow_crypto",
+      "lib_ozow_generatenotificationhash",
+      "lib_ozow_generaterequesthash",
+      "lib_ozow_isozowcancelled",
+      "lib_ozow_isozowcomplete",
+      "lib_ozow_isozowerror",
+      "lib_ozow_isozowpending"
+    ]
+  },
+  "30": {
+    "label": "bookings-pipeline.js",
+    "size": 44,
+    "cohesion": 0.087,
+    "members": [
+      "js_admin_bookings_pipeline",
+      "js_admin_bookings_pipeline_advfield",
+      "js_admin_bookings_pipeline_allbookingscache",
+      "js_admin_bookings_pipeline_applyarchivefilter",
+      "js_admin_bookings_pipeline_applybookingfilter",
+      "js_admin_bookings_pipeline_archived_statuses",
+      "js_admin_bookings_pipeline_attachmenticon",
+      "js_admin_bookings_pipeline_bkamountagreed",
+      "js_admin_bookings_pipeline_bkattresc",
+      "js_admin_bookings_pipeline_bkeventdatevalue"
+    ]
+  },
+  "31": {
+    "label": "invoices-quotations.repository.js",
+    "size": 43,
+    "cohesion": 0.069,
+    "members": [
+      "database_repositories_finance_repository_flagoverduepaymentschedules",
+      "database_repositories_invoices_quotations_repository",
+      "database_repositories_invoices_quotations_repository_archivepreviousquotations",
+      "database_repositories_invoices_quotations_repository_countquotationsforclientids",
+      "database_repositories_invoices_quotations_repository_countquotationsforids",
+      "database_repositories_invoices_quotations_repository_flagoverdueinvoices",
+      "database_repositories_invoices_quotations_repository_getactivequotestatusforinvoiceguard",
+      "database_repositories_invoices_quotations_repository_getinvoicebyid",
+      "database_repositories_invoices_quotations_repository_getinvoicefileforadmindownload",
+      "database_repositories_invoices_quotations_repository_getinvoiceforbookingfinancials"
+    ]
+  },
+  "32": {
+    "label": "invoicing.js",
+    "size": 43,
+    "cohesion": 0.097,
+    "members": [
+      "database_repositories_finance_repository_getlivepaymentschedulecount",
+      "database_repositories_finance_repository_getpaidpaymentschedulesum",
+      "database_repositories_finance_repository_getstandingadjustmentrows",
+      "database_repositories_finance_repository_insertpaymentschedulemilestone",
+      "database_repositories_invoices_quotations_repository_getactivequoteforcontractfeedata",
+      "database_repositories_invoices_quotations_repository_getactivequoteforinvoicegen",
+      "database_repositories_invoices_quotations_repository_getinvoiceforpaidcheck",
+      "database_repositories_invoices_quotations_repository_getinvoicenumbercollisioncount",
+      "database_repositories_invoices_quotations_repository_getquotelineitems",
+      "database_repositories_invoices_quotations_repository_insertinvoice"
+    ]
+  },
+  "33": {
+    "label": "payment-plan-rules.js",
+    "size": 43,
+    "cohesion": 0.106,
+    "members": [
+      "js_shared_payment_plan_rules",
+      "js_shared_payment_plan_rules_adddays",
+      "js_shared_payment_plan_rules_amountmessage",
+      "js_shared_payment_plan_rules_buildcontext",
+      "js_shared_payment_plan_rules_buildcontext_publicrow",
+      "js_shared_payment_plan_rules_buildpreset",
+      "js_shared_payment_plan_rules_clampymd",
+      "js_shared_payment_plan_rules_classifyamount",
+      "js_shared_payment_plan_rules_compareids",
+      "js_shared_payment_plan_rules_countchar"
+    ]
+  },
+  "34": {
+    "label": "tickets-drawer.js",
+    "size": 43,
+    "cohesion": 0.166,
+    "members": [
+      "js_tickets_drawer",
+      "js_tickets_drawer_body",
+      "js_tickets_drawer_call",
+      "js_tickets_drawer_confirming",
+      "js_tickets_drawer_countdownhtml",
+      "js_tickets_drawer_esc",
+      "js_tickets_drawer_eventhead",
+      "js_tickets_drawer_fetchorder",
+      "js_tickets_drawer_field",
+      "js_tickets_drawer_focusfirst"
+    ]
+  },
+  "35": {
+    "label": "advancing.js",
+    "size": 42,
+    "cohesion": 0.062,
+    "members": [
+      "database_repositories_finance_repository_getactiveexpensebyid",
+      "database_repositories_finance_repository_insertexpense",
+      "database_repositories_finance_repository_softdeleteexpense",
+      "database_repositories_finance_repository_updateexpense",
+      "lib_runtime_paths",
+      "lib_runtime_paths_docswritedir",
+      "lib_runtime_paths_ensuredir",
+      "lib_runtime_paths_fs",
+      "lib_runtime_paths_legacy_docs_dir",
+      "lib_runtime_paths_path"
+    ]
+  },
+  "36": {
+    "label": "package.json",
+    "size": 42,
+    "cohesion": 0.065,
+    "members": [
+      "package",
+      "package_author",
+      "package_dependencies",
+      "package_dependencies_connect_sqlite3",
+      "package_dependencies_cors",
+      "package_dependencies_dotenv",
+      "package_dependencies_express",
+      "package_dependencies_express_rate_limit",
+      "package_dependencies_express_session",
+      "package_dependencies_geoip_lite"
+    ]
+  },
+  "37": {
+    "label": "js/admin/ticketing.js",
+    "size": 41,
+    "cohesion": 0.146,
+    "members": [
+      "js_admin_ticketing",
+      "js_admin_ticketing_ask",
+      "js_admin_ticketing_call",
+      "js_admin_ticketing_canmanage",
+      "js_admin_ticketing_capdirty",
+      "js_admin_ticketing_capinput",
+      "js_admin_ticketing_categorycard",
+      "js_admin_ticketing_categorytable",
+      "js_admin_ticketing_d_max",
+      "js_admin_ticketing_decoratecards"
+    ]
+  },
+  "38": {
+    "label": "myscript.js",
+    "size": 41,
+    "cohesion": 0.073,
+    "members": [
+      "js_myscript",
+      "js_myscript_addfiles",
+      "js_myscript_applysectionvisibility",
+      "js_myscript_bkapplycustomertype",
+      "js_myscript_bkbusytext",
+      "js_myscript_bkemailvalid",
+      "js_myscript_bkextrashasproblem",
+      "js_myscript_bkhasdraftprogress",
+      "js_myscript_bkplacedraftline",
+      "js_myscript_bkprefillclientinfo"
+    ]
+  },
+  "39": {
+    "label": "accolades-view.js",
+    "size": 40,
+    "cohesion": 0.118,
+    "members": [
+      "js_accolades_view",
+      "js_accolades_view_buildcta",
+      "js_accolades_view_buildentry",
+      "js_accolades_view_buildfeatured",
+      "js_accolades_view_buildtimelinecaption",
+      "js_accolades_view_buildtimelinerows",
+      "js_accolades_view_catof",
+      "js_accolades_view_countbycategory",
+      "js_accolades_view_formatdate",
+      "js_accolades_view_hasdetails"
+    ]
+  },
+  "40": {
+    "label": "object-storage.js",
+    "size": 39,
+    "cohesion": 0.065,
+    "members": [
+      "app_servefromobjectstorage",
+      "js_bannerregistry_invalidatecache",
+      "lib_accolades_mediafileexists",
+      "lib_object_storage",
+      "lib_object_storage_deleteobject",
+      "lib_object_storage_diskpathforkey",
+      "lib_object_storage_enabled",
+      "lib_object_storage_fs",
+      "lib_object_storage_getobject",
+      "lib_object_storage_ismissing"
+    ]
+  },
+  "41": {
+    "label": "lib/accolades.js",
+    "size": 38,
+    "cohesion": 0.075,
+    "members": [
+      "lib_accolades",
+      "lib_accolades_auditsnapshot",
+      "lib_accolades_categories",
+      "lib_accolades_category_labels",
+      "lib_accolades_cleaninput",
+      "lib_accolades_field_labels",
+      "lib_accolades_findduplicate",
+      "lib_accolades_fs",
+      "lib_accolades_getadminaccoladesview",
+      "lib_accolades_image_exts"
+    ]
+  },
+  "42": {
+    "label": "ticketing-core.js",
+    "size": 37,
+    "cohesion": 0.099,
+    "members": [
+      "lib_ticketing_core",
+      "lib_ticketing_core_crypto",
+      "lib_ticketing_core_csvcell",
+      "lib_ticketing_core_csvrow",
+      "lib_ticketing_core_eventblockreason",
+      "lib_ticketing_core_eventsummary",
+      "lib_ticketing_core_formatsast",
+      "lib_ticketing_core_gate_text",
+      "lib_ticketing_core_isholdkey",
+      "lib_ticketing_core_isotolocalinput"
+    ]
+  },
+  "43": {
+    "label": "background-clerk.js",
+    "size": 35,
+    "cohesion": 0.103,
+    "members": [
+      "database_repositories_bookings_repository_clearbookinggoogleeventid",
+      "database_repositories_bookings_repository_expirependingbooking",
+      "database_repositories_bookings_repository_expirequotedbooking",
+      "database_repositories_bookings_repository_getconfirmedpaidpastevents",
+      "database_repositories_bookings_repository_getoverduequotedbookings",
+      "database_repositories_bookings_repository_getpendingenquiriesnearingexpiry",
+      "database_repositories_bookings_repository_getquotesexpiringtomorrow",
+      "database_repositories_bookings_repository_getstalenewbookings",
+      "database_repositories_bookings_repository_getstalependingbookings",
+      "database_repositories_bookings_repository_markbookingautocompleted"
+    ]
+  },
+  "44": {
+    "label": "dashboard-insights.js",
+    "size": 34,
+    "cohesion": 0.187,
+    "members": [
+      "js_admin_dashboard_insights",
+      "js_admin_dashboard_insights_accents",
+      "js_admin_dashboard_insights_apexbase",
+      "js_admin_dashboard_insights_bucketlabel",
+      "js_admin_dashboard_insights_bytes",
+      "js_admin_dashboard_insights_card",
+      "js_admin_dashboard_insights_cfchange",
+      "js_admin_dashboard_insights_changepill",
+      "js_admin_dashboard_insights_chart",
+      "js_admin_dashboard_insights_count"
+    ]
+  },
+  "45": {
+    "label": "routes/admin/inquiries.js",
+    "size": 33,
+    "cohesion": 0.095,
+    "members": [
+      "database_repositories_auth_users_repository_checkadminactivebyid",
+      "database_repositories_auth_users_repository_getadmindisplaynamebyid",
+      "database_repositories_auth_users_repository_getassignableadmins",
+      "database_repositories_inquiries_repository",
+      "database_repositories_inquiries_repository_assigninquiry",
+      "database_repositories_inquiries_repository_bulkdeleteinquiries",
+      "database_repositories_inquiries_repository_bulkupdateinquirystatus",
+      "database_repositories_inquiries_repository_countinquiries",
+      "database_repositories_inquiries_repository_countinquiriesbystatus",
+      "database_repositories_inquiries_repository_countinquirynotesforids"
+    ]
+  },
+  "46": {
+    "label": "ref_path",
+    "size": 33,
+    "cohesion": 0.066,
+    "members": [
+      "js_emailassets",
+      "js_emailassets_assets",
+      "js_emailassets_base_dir",
+      "js_emailassets_cids",
+      "js_emailassets_fs",
+      "js_emailassets_getbrandattachments",
+      "js_emailassets_getbrandcids",
+      "js_emailassets_path",
+      "js_emailtemplates",
+      "js_emailtemplates_createemailwrapper"
+    ]
+  },
+  "47": {
+    "label": "jquery-2.1.1.min.js",
+    "size": 33,
+    "cohesion": 0.104,
+    "members": [
+      "js_jquery_2_1_1_min",
+      "js_jquery_2_1_1_min_bc",
+      "js_jquery_2_1_1_min_d",
+      "js_jquery_2_1_1_min_fb",
+      "js_jquery_2_1_1_min_gb",
+      "js_jquery_2_1_1_min_gb_b",
+      "js_jquery_2_1_1_min_hb",
+      "js_jquery_2_1_1_min_i",
+      "js_jquery_2_1_1_min_ib",
+      "js_jquery_2_1_1_min_jb"
+    ]
+  },
+  "48": {
+    "label": "admin/newsletter.js",
+    "size": 32,
+    "cohesion": 0.081,
+    "members": [
+      "js_admin_newsletter",
+      "js_admin_newsletter_audiencelabel",
+      "js_admin_newsletter_campaignsdata",
+      "js_admin_newsletter_campaignstable",
+      "js_admin_newsletter_collectbirthdayformdata",
+      "js_admin_newsletter_exportsubscriberscsv",
+      "js_admin_newsletter_getcheckedids",
+      "js_admin_newsletter_getselectedaudience",
+      "js_admin_newsletter_initbirthdaybodyquill",
+      "js_admin_newsletter_injectsubscribers"
+    ]
+  },
+  "49": {
+    "label": "eft-approval.js",
+    "size": 30,
+    "cohesion": 0.154,
+    "members": [
+      "database_repositories_bookings_repository_applypayfastpaymenttobooking",
+      "database_repositories_bookings_repository_getbookingbyidasync",
+      "database_repositories_bookings_repository_setbookingeventid",
+      "database_repositories_calendar_repository_insertautocreatedevent",
+      "database_repositories_finance_repository_getozowtransactionbyreference",
+      "database_repositories_finance_repository_insertozowtransaction",
+      "database_repositories_finance_repository_markpaymentintentfulfilled",
+      "database_repositories_invoices_quotations_repository_markinvoicepaidifopenasync",
+      "lib_audit_log",
+      "lib_audit_log_logaudit"
+    ]
+  },
+  "50": {
+    "label": "js/admin/dashboard.js",
+    "size": 30,
+    "cohesion": 0.175,
+    "members": [
+      "js_admin_dashboard",
+      "js_admin_dashboard_applydashboardsocialvisibility",
+      "js_admin_dashboard_dbaccentcolor",
+      "js_admin_dashboard_dbaccentshades",
+      "js_admin_dashboard_dbapexbase",
+      "js_admin_dashboard_dbcolormix",
+      "js_admin_dashboard_dbcountryflag",
+      "js_admin_dashboard_dbcountryname",
+      "js_admin_dashboard_dbesc",
+      "js_admin_dashboard_dbfmtduration"
+    ]
+  },
+  "51": {
+    "label": "PlanBuilder",
+    "size": 30,
+    "cohesion": 0.168,
+    "members": [
+      "js_public_payment_plan_builder_amountcents",
+      "js_public_payment_plan_builder_closestcard",
+      "js_public_payment_plan_builder_parseamounttext",
+      "js_public_payment_plan_builder_planbuilder",
+      "js_public_payment_plan_builder_planbuilder_addrow",
+      "js_public_payment_plan_builder_planbuilder_amountstats",
+      "js_public_payment_plan_builder_planbuilder_applyfix",
+      "js_public_payment_plan_builder_planbuilder_applypreset",
+      "js_public_payment_plan_builder_planbuilder_cardfor",
+      "js_public_payment_plan_builder_planbuilder_destroy"
+    ]
+  },
+  "52": {
+    "label": "payment-processing.js",
+    "size": 29,
+    "cohesion": 0.138,
+    "members": [
+      "database_repositories_bookings_repository_applymanualpaymenttobooking",
+      "database_repositories_bookings_repository_applymanualtransactionpaymenttobooking",
+      "database_repositories_bookings_repository_getbookingamountpaid",
+      "database_repositories_bookings_repository_getbookingbyid",
+      "database_repositories_bookings_repository_getbookingforautoeventonpayment",
+      "database_repositories_bookings_repository_updatebookingledgerafteradjustment",
+      "database_repositories_bookings_repository_updatebookingledgeraftermanualrefund",
+      "database_repositories_finance_repository_getactivepaymentschedules",
+      "database_repositories_finance_repository_getactiveschedulerowsforalignment",
+      "database_repositories_finance_repository_insertloggedpaymenttransaction"
+    ]
+  },
+  "53": {
+    "label": "#tmAdminSidebar (atl-nav section registry)",
+    "size": 28,
+    "cohesion": 0.071,
+    "members": [
+      "admin_aboutadmin",
+      "admin_aboutdrawer",
+      "admin_accoladesadmin",
+      "admin_accoladesdrawer",
+      "admin_businessadmin",
+      "admin_careeradmin",
+      "admin_careerdrawer",
+      "admin_contactadmin",
+      "admin_dashboardadmin",
+      "admin_dbtabs"
+    ]
+  },
+  "54": {
+    "label": "express",
+    "size": 28,
+    "cohesion": 0.106,
+    "members": [
+      "database_repositories_bookings_repository_getallbookingsformigration",
+      "database_repositories_bookings_repository_updatebookingclientvenue",
+      "lib_homepage_content",
+      "lib_homepage_content_getaboutme",
+      "lib_homepage_content_getcontactinfo",
+      "lib_homepage_content_getmanager",
+      "lib_homepage_content_getsitecontent",
+      "lib_homepage_content_preloader_fields",
+      "lib_homepage_content_preloader_styles",
+      "lib_homepage_content_public_themes"
+    ]
+  },
+  "55": {
+    "label": "admin/calendar-m365.js",
+    "size": 28,
+    "cohesion": 0.177,
+    "members": [
+      "js_admin_calendar_m365",
+      "js_admin_calendar_m365_actionbtn",
+      "js_admin_calendar_m365_addbadge",
+      "js_admin_calendar_m365_ago",
+      "js_admin_calendar_m365_applysyncfilter",
+      "js_admin_calendar_m365_attentioncount",
+      "js_admin_calendar_m365_call",
+      "js_admin_calendar_m365_canmanage",
+      "js_admin_calendar_m365_closepopup",
+      "js_admin_calendar_m365_daylabel"
+    ]
+  },
+  "56": {
+    "label": "js/admin/eft.js",
+    "size": 28,
+    "cohesion": 0.196,
+    "members": [
+      "js_admin_eft",
+      "js_admin_eft_approve",
+      "js_admin_eft_askreason",
+      "js_admin_eft_call",
+      "js_admin_eft_clearfielderrors",
+      "js_admin_eft_day",
+      "js_admin_eft_dkcard",
+      "js_admin_eft_dkmoney",
+      "js_admin_eft_dknotice",
+      "js_admin_eft_dkrow"
+    ]
+  },
+  "57": {
+    "label": "lib/payfast-reconcile.js",
+    "size": 28,
+    "cohesion": 0.153,
+    "members": [
+      "lib_notify_emit",
+      "lib_payfast_reconcile",
+      "lib_payfast_reconcile_alreadysettledreason",
+      "lib_payfast_reconcile_config",
+      "lib_payfast_reconcile_esc",
+      "lib_payfast_reconcile_getstate",
+      "lib_payfast_reconcile_getstatus",
+      "lib_payfast_reconcile_insertfinding",
+      "lib_payfast_reconcile_lastforbooking",
+      "lib_payfast_reconcile_listfindings"
+    ]
+  },
+  "58": {
+    "label": "middleware_rbac_requirepermission",
+    "size": 28,
+    "cohesion": 0.164,
+    "members": [
+      "lib_places",
+      "lib_places_classifylegacyerror",
+      "lib_places_classifynewerror",
+      "lib_places_createplacesservice",
+      "lib_places_createplacesservice_autocomplete",
+      "lib_places_createplacesservice_details",
+      "lib_places_createplacesservice_diagnose",
+      "lib_places_createplacesservice_legacyautocomplete",
+      "lib_places_createplacesservice_legacydetails",
+      "lib_places_createplacesservice_logfailure"
+    ]
+  },
+  "59": {
+    "label": "checkin.js",
+    "size": 27,
+    "cohesion": 0.168,
+    "members": [
+      "js_checkin",
+      "js_checkin_buzz",
+      "js_checkin_call",
+      "js_checkin_checkinbutton",
+      "js_checkin_esc",
+      "js_checkin_forgetattempt",
+      "js_checkin_found",
+      "js_checkin_loaddoorevent",
+      "js_checkin_loadevents",
+      "js_checkin_lookup"
+    ]
+  },
+  "60": {
+    "label": "google-config.js",
+    "size": 27,
+    "cohesion": 0.217,
+    "members": [
+      "lib_google_config",
+      "lib_google_config_beginauthorization",
+      "lib_google_config_blankkind",
+      "lib_google_config_calendarprobe",
+      "lib_google_config_classify",
+      "lib_google_config_coded",
+      "lib_google_config_completeauthorization",
+      "lib_google_config_crypto",
+      "lib_google_config_diagnose",
+      "lib_google_config_disconnect"
+    ]
+  },
+  "61": {
+    "label": "homepage-render.js",
+    "size": 26,
+    "cohesion": 0.145,
+    "members": [
+      "lib_homepage_render",
+      "lib_homepage_render_addclass",
+      "lib_homepage_render_addstyle",
+      "lib_homepage_render_applyedits",
+      "lib_homepage_render_cache",
+      "lib_homepage_render_esc",
+      "lib_homepage_render_fill",
+      "lib_homepage_render_filled",
+      "lib_homepage_render_findall",
+      "lib_homepage_render_fs"
+    ]
+  },
+  "62": {
+    "label": "routes/admin/financials.js",
+    "size": 25,
+    "cohesion": 0.113,
+    "members": [
+      "database_repositories_bookings_repository_getbookingstatuscounts",
+      "database_repositories_bookings_repository_getoutstandingtotal",
+      "database_repositories_finance_repository_getexpensesbyperiod",
+      "database_repositories_finance_repository_getexpensetrend",
+      "database_repositories_finance_repository_getperiodexpenses",
+      "database_repositories_finance_repository_getperiodrevenue",
+      "database_repositories_finance_repository_gettotaltransactioncount",
+      "database_repositories_finance_repository_gettransactionrevenuebyperiod",
+      "database_repositories_finance_repository_gettransactionrevenuetrend",
+      "database_repositories_invoices_quotations_repository_getduesooninvoicessummary"
+    ]
+  },
+  "63": {
+    "label": "js/admin/google-calendar.js",
+    "size": 25,
+    "cohesion": 0.193,
+    "members": [
+      "js_admin_google_calendar",
+      "js_admin_google_calendar_ago",
+      "js_admin_google_calendar_applygooglefilter",
+      "js_admin_google_calendar_call",
+      "js_admin_google_calendar_cansync",
+      "js_admin_google_calendar_fallbackcopy",
+      "js_admin_google_calendar_fielderror",
+      "js_admin_google_calendar_handlereturn",
+      "js_admin_google_calendar_isadmin",
+      "js_admin_google_calendar_loadstrip"
+    ]
+  },
+  "64": {
+    "label": "admin.html (Admin Portal root)",
+    "size": 24,
+    "cohesion": 0.087,
+    "members": [
+      "admin_adminhtml",
+      "admin_appearancepop",
+      "admin_controlbar",
+      "admin_dashboardsection",
+      "admin_emaillogsadmin",
+      "admin_script_about",
+      "admin_script_appearance",
+      "admin_script_businessprofile",
+      "admin_script_dashboard",
+      "admin_script_dashboardinsights"
+    ]
+  },
+  "65": {
+    "label": "security-audit.js",
+    "size": 24,
+    "cohesion": 0.149,
+    "members": [
+      "js_admin_security_audit",
+      "js_admin_security_audit_audit_table_labels",
+      "js_admin_security_audit_auditlogstable",
+      "js_admin_security_audit_auditsectionlabel",
+      "js_admin_security_audit_auditstate",
+      "js_admin_security_audit_buildauditdiffhtml",
+      "js_admin_security_audit_formatauditfieldvalue",
+      "js_admin_security_audit_openpopiarequestdrawer",
+      "js_admin_security_audit_popia_reason_labels",
+      "js_admin_security_audit_popia_status_badge"
+    ]
+  },
+  "66": {
+    "label": "js/admin/calendar.js",
+    "size": 23,
+    "cohesion": 0.158,
+    "members": [
+      "js_admin_calendar",
+      "js_admin_calendar_applycalfilter",
+      "js_admin_calendar_btnrefreshcalendar",
+      "js_admin_calendar_calchip",
+      "js_admin_calendar_calclock",
+      "js_admin_calendar_calclosepopup",
+      "js_admin_calendar_calday",
+      "js_admin_calendar_caldetails",
+      "js_admin_calendar_calmoney",
+      "js_admin_calendar_calopenbooking"
+    ]
+  },
+  "67": {
+    "label": "booking-status.js",
+    "size": 22,
+    "cohesion": 0.177,
+    "members": [
+      "database_repositories_auth_users_repository_getadminnamerolebyid",
+      "database_repositories_bookings_repository_clearbookingpublicandeventid",
+      "database_repositories_bookings_repository_getbookingoutstandingforcompleteguard",
+      "database_repositories_bookings_repository_setbookingcancellationattribution",
+      "database_repositories_bookings_repository_updatebookingstatuscore",
+      "database_repositories_calendar_repository_advanceeventtocompleted",
+      "database_repositories_calendar_repository_cleareventgooglecalendarid",
+      "database_repositories_calendar_repository_demoteeventforcancelledbooking",
+      "database_repositories_calendar_repository_geteventgooglecalendarid",
+      "database_repositories_calendar_repository_releasedateholdsforbooking"
+    ]
+  },
+  "68": {
+    "label": "quote-follow-up-job.js",
+    "size": 22,
+    "cohesion": 0.195,
+    "members": [
+      "database_repositories_bookings_repository_getbookingsforquotefollowup",
+      "database_repositories_bookings_repository_markquotefollowupsent",
+      "js_shared_document_totals",
+      "js_shared_document_totals_computedocumenttotals",
+      "lib_approved_quote",
+      "lib_approved_quote_approvedquotebasis",
+      "lib_approved_quote_sameservice",
+      "lib_approved_quote_storedvatrate",
+      "lib_document_totals",
+      "lib_document_totals_getvatrate"
+    ]
+  },
+  "69": {
+    "label": "index.html (Public Website)",
+    "size": 22,
+    "cohesion": 0.108,
+    "members": [
+      "index_about",
+      "index_accolade_drawer",
+      "index_accolades",
+      "index_announcement_bar",
+      "index_career",
+      "index_cookie_modal",
+      "index_event_details_modal",
+      "index_events",
+      "index_faq",
+      "index_features"
+    ]
+  },
+  "70": {
+    "label": "notify.js",
+    "size": 22,
+    "cohesion": 0.147,
+    "members": [
+      "lib_notify",
+      "lib_notify_actorof",
+      "lib_notify_build",
+      "lib_notify_crypto",
+      "lib_notify_drop_from_details",
+      "lib_notify_emitasync",
+      "lib_notify_events_get",
+      "lib_notify_fingerprint",
+      "lib_notify_json",
+      "lib_notify_markemail"
+    ]
+  },
+  "71": {
+    "label": "service-pricing.js",
+    "size": 22,
+    "cohesion": 0.186,
+    "members": [
+      "lib_service_pricing",
+      "lib_service_pricing_catalogueunitprice",
+      "lib_service_pricing_checkquotelinepricing",
+      "lib_service_pricing_describeprice",
+      "lib_service_pricing_effectiveunit",
+      "lib_service_pricing_formatrand",
+      "lib_service_pricing_group_order",
+      "lib_service_pricing_isfixedprice",
+      "lib_service_pricing_ispositive",
+      "lib_service_pricing_needsindividualquote"
+    ]
+  },
+  "72": {
+    "label": "moment-timezone",
+    "size": 21,
+    "cohesion": 0.119,
+    "members": [
+      "database_repositories_bookings_repository_getbookingstrend",
+      "database_repositories_calendar_repository_getactivedateholdsbetween",
+      "lib_insights_range",
+      "lib_insights_range_financialyear",
+      "lib_insights_range_granularityfor",
+      "lib_insights_range_moment",
+      "lib_insights_range_months",
+      "lib_insights_range_presets",
+      "lib_insights_range_resolverange",
+      "ref_moment_timezone"
+    ]
+  },
+  "73": {
+    "label": "Admin Calendar <-> M365 integration",
+    "size": 21,
+    "cohesion": 0.095,
+    "members": [
+      "docs_internal_calendar_m365_date_holds",
+      "docs_internal_calendar_m365_doc",
+      "docs_internal_calendar_m365_engine",
+      "docs_internal_calendar_m365_google_sync",
+      "docs_internal_calendar_m365_links",
+      "docs_internal_calendar_m365_m365_graph",
+      "docs_internal_contact_inquiries_m365_contact_intake",
+      "docs_internal_contact_inquiries_m365_doc",
+      "docs_internal_contact_inquiries_m365_inbox_sync",
+      "docs_internal_contact_inquiries_m365_inquiry_messages"
+    ]
+  },
+  "74": {
+    "label": "system-settings.js",
+    "size": 21,
+    "cohesion": 0.124,
+    "members": [
+      "js_admin_system_settings",
+      "js_admin_system_settings_fetchsettings",
+      "js_admin_system_settings_fillozow",
+      "js_admin_system_settings_fillpayfast",
+      "js_admin_system_settings_loadsectionvisibility",
+      "js_admin_system_settings_renderinboxsync",
+      "js_admin_system_settings_rendersectionsui",
+      "js_admin_system_settings_savesectionvisibility",
+      "js_admin_system_settings_secesc",
+      "js_admin_system_settings_secfilter"
+    ]
+  },
+  "75": {
+    "label": "public/ticketing.js",
+    "size": 21,
+    "cohesion": 0.133,
+    "members": [
+      "lib_booking_policy",
+      "lib_ticketing_orderdetail",
+      "lib_ticketing_orderitems",
+      "lib_ticketing_publicevent",
+      "lib_turnstile",
+      "lib_turnstile_config",
+      "lib_turnstile_requireturnstile",
+      "lib_turnstile_verify",
+      "lib_turnstile_verify_url",
+      "middleware_rate_limiters_ticketlookupratelimiter"
+    ]
+  },
+  "76": {
+    "label": "routes/admin/faq.js",
+    "size": 21,
+    "cohesion": 0.129,
+    "members": [
+      "lib_faq",
+      "lib_faq_auditsnapshot",
+      "lib_faq_categories",
+      "lib_faq_category_labels",
+      "lib_faq_findduplicate",
+      "lib_faq_getadminfaqview",
+      "lib_faq_limits",
+      "lib_faq_listpublicfaqs",
+      "lib_faq_nextorder",
+      "lib_faq_preparefaq"
+    ]
+  },
+  "77": {
+    "label": "home-social.js",
+    "size": 21,
+    "cohesion": 0.167,
+    "members": [
+      "lib_runtime_paths_project_root",
+      "lib_social_stats",
+      "lib_social_stats_disabled",
+      "lib_social_stats_enrichembeds",
+      "lib_social_stats_fetchvimeostats",
+      "lib_social_stats_fetchyoutubestats",
+      "lib_social_stats_gettext",
+      "lib_social_stats_inflight",
+      "lib_social_stats_isstale",
+      "lib_social_stats_jsonunescape"
+    ]
+  },
+  "78": {
+    "label": "css-parity.js",
+    "size": 21,
+    "cohesion": 0.129,
+    "members": [
+      "scripts_css_parity",
+      "scripts_css_parity_all_admin_sections",
+      "scripts_css_parity_all_viewports",
+      "scripts_css_parity_capture",
+      "scripts_css_parity_chrome",
+      "scripts_css_parity_cmd_rest",
+      "scripts_css_parity_compare",
+      "scripts_css_parity_crypto",
+      "scripts_css_parity_fitadminviewport",
+      "scripts_css_parity_fs"
+    ]
+  },
+  "79": {
+    "label": "lib/team.js",
+    "size": 20,
+    "cohesion": 0.158,
+    "members": [
+      "database_repositories_settings_repository_getsettingsbykeys",
+      "lib_section_visibility",
+      "lib_section_visibility_ispublicsectionvisible",
+      "lib_team",
+      "lib_team_all",
+      "lib_team_cleantext",
+      "lib_team_getadminteamview",
+      "lib_team_ispubliclyvisible",
+      "lib_team_isteamsectionvisible",
+      "lib_team_link_fields"
+    ]
+  },
+  "80": {
+    "label": "NotificationService",
+    "size": 20,
+    "cohesion": 0.195,
+    "members": [
+      "js_notificationservice",
+      "js_notificationservice_notificationservice",
+      "js_notificationservice_notificationservice_announce",
+      "js_notificationservice_notificationservice_apifetch",
+      "js_notificationservice_notificationservice_constructor",
+      "js_notificationservice_notificationservice_dismisstoast",
+      "js_notificationservice_notificationservice_dispatchtoast",
+      "js_notificationservice_notificationservice_escape",
+      "js_notificationservice_notificationservice_initialize",
+      "js_notificationservice_notificationservice_setupglobalinterceptors"
+    ]
+  },
+  "81": {
+    "label": "optimize-images.js",
+    "size": 20,
+    "cohesion": 0.158,
+    "members": [
+      "lib_image_optimize",
+      "lib_image_optimize_formatforname",
+      "lib_image_optimize_formats",
+      "lib_image_optimize_optimizeimagebuffer",
+      "lib_image_optimize_sharp",
+      "package_dependencies_aws_sdk_client_s3",
+      "ref_aws_sdk_client_s3",
+      "scripts_optimize_images",
+      "scripts_optimize_images_apply",
+      "scripts_optimize_images_args"
+    ]
+  },
+  "82": {
+    "label": "roles.js",
+    "size": 20,
+    "cohesion": 0.142,
+    "members": [
+      "lib_rbac_engine",
+      "lib_rbac_engine_cache",
+      "lib_rbac_engine_geteffectivepermissions",
+      "lib_rbac_engine_invalidatepermissionscache",
+      "lib_rbac_engine_requirepermission",
+      "lib_rbac_engine_resolvebaserole",
+      "lib_rbac_engine_system_roles",
+      "lib_rbac_registry",
+      "lib_rbac_registry_allpermissionkeys",
+      "lib_rbac_registry_allpermissionsforrole"
+    ]
+  },
+  "83": {
+    "label": "finance-tickets.js",
+    "size": 19,
+    "cohesion": 0.251,
+    "members": [
+      "js_admin_finance_tickets",
+      "js_admin_finance_tickets_badge",
+      "js_admin_finance_tickets_cssvar",
+      "js_admin_finance_tickets_day",
+      "js_admin_finance_tickets_drawcharts",
+      "js_admin_finance_tickets_esc",
+      "js_admin_finance_tickets_fetchdata",
+      "js_admin_finance_tickets_kpi",
+      "js_admin_finance_tickets_monthlabel",
+      "js_admin_finance_tickets_openorderonly"
+    ]
+  },
+  "84": {
+    "label": "payment-plan-builder.js",
+    "size": 19,
+    "cohesion": 0.175,
+    "members": [
+      "js_public_payment_plan_builder",
+      "js_public_payment_plan_builder_centstoinput",
+      "js_public_payment_plan_builder_icon",
+      "js_public_payment_plan_builder_money",
+      "js_public_payment_plan_builder_pad2",
+      "js_public_payment_plan_builder_plaintext",
+      "js_public_payment_plan_builder_planbuilder_build",
+      "js_public_payment_plan_builder_planbuilder_cannotsplit",
+      "js_public_payment_plan_builder_planbuilder_cardnumber",
+      "js_public_payment_plan_builder_planbuilder_describeplan"
+    ]
+  },
+  "85": {
+    "label": "middleware/auth.js",
+    "size": 18,
+    "cohesion": 0.131,
+    "members": [
+      "database_repositories_auth_users_repository_getadminactivestatus",
+      "lib_google_config_getsyncstatus",
+      "lib_google_config_later",
+      "middleware_auth",
+      "middleware_auth_requireadmin",
+      "middleware_rate_limiters_adminratelimiter",
+      "routes_admin_google_calendar",
+      "routes_admin_google_calendar_adminonly",
+      "routes_admin_google_calendar_announce",
+      "routes_admin_google_calendar_audit"
+    ]
+  },
+  "86": {
+    "label": "js/admin/faq.js",
+    "size": 18,
+    "cohesion": 0.242,
+    "members": [
+      "js_admin_faq",
+      "js_admin_faq_ago",
+      "js_admin_faq_apply",
+      "js_admin_faq_call",
+      "js_admin_faq_closeeditor",
+      "js_admin_faq_counts",
+      "js_admin_faq_fillcategoryselects",
+      "js_admin_faq_filtered",
+      "js_admin_faq_livepreview",
+      "js_admin_faq_load"
+    ]
+  },
+  "87": {
+    "label": "payfast-api.js",
+    "size": 17,
+    "cohesion": 0.191,
+    "members": [
+      "docref_rfc_4180",
+      "lib_payfast_api",
+      "lib_payfast_api_apisignature",
+      "lib_payfast_api_apitimestamp",
+      "lib_payfast_api_crypto",
+      "lib_payfast_api_fetchhistory",
+      "lib_payfast_api_intenttime",
+      "lib_payfast_api_money",
+      "lib_payfast_api_parsecsv",
+      "lib_payfast_api_parsehistorycsv"
+    ]
+  },
+  "88": {
+    "label": "Rate card 2026",
+    "size": 17,
+    "cohesion": 0.132,
+    "members": [
+      "docs_internal_business_profile_2026_bank_details",
+      "docs_internal_business_profile_2026_core_lib",
+      "docs_internal_business_profile_2026_customer_vat",
+      "docs_internal_business_profile_2026_doc",
+      "docs_internal_business_profile_2026_mtv_creatives",
+      "docs_internal_business_profile_2026_pdf_service",
+      "docs_internal_business_profile_2026_table",
+      "docs_internal_business_profile_2026_vat_gate",
+      "docs_internal_rate_card_2026_adjustment_lib",
+      "docs_internal_rate_card_2026_approved_quote"
+    ]
+  },
+  "89": {
+    "label": "social.js",
+    "size": 17,
+    "cohesion": 0.191,
+    "members": [
+      "js_admin_social",
+      "js_admin_social_fetchmicrolinkfallback",
+      "js_admin_social_fetchnoembedfallback",
+      "js_admin_social_finishsave",
+      "js_admin_social_generatemockmetadata",
+      "js_admin_social_globalembeddata",
+      "js_admin_social_globalsocialdata",
+      "js_admin_social_loadsocialdata",
+      "js_admin_social_loadsocialkpisettings",
+      "js_admin_social_loadsocialkpisettings_secret"
+    ]
+  },
+  "90": {
+    "label": "renderGrid",
+    "size": 17,
+    "cohesion": 0.221,
+    "members": [
+      "js_myscript_datestate",
+      "js_myscript_dropverdicts",
+      "js_myscript_fetchandrender",
+      "js_myscript_fetchworkingdays",
+      "js_myscript_fetchworkingdaysperday",
+      "js_myscript_fromdatestr",
+      "js_myscript_gotomonth",
+      "js_myscript_init",
+      "js_myscript_longdate",
+      "js_myscript_markselected"
+    ]
+  },
+  "91": {
+    "label": "lib/legal-pages.js",
+    "size": 17,
+    "cohesion": 0.162,
+    "members": [
+      "lib_legal_pages",
+      "lib_legal_pages_baseurl",
+      "lib_legal_pages_cache",
+      "lib_legal_pages_docs",
+      "lib_legal_pages_esc",
+      "lib_legal_pages_extract",
+      "lib_legal_pages_fs",
+      "lib_legal_pages_index_file",
+      "lib_legal_pages_innerofdiv",
+      "lib_legal_pages_modal_to_path"
+    ]
+  },
+  "92": {
+    "label": "payfast-signature.js",
+    "size": 17,
+    "cohesion": 0.25,
+    "members": [
+      "lib_payfast_signature",
+      "lib_payfast_signature_buildpayfastcheckout",
+      "lib_payfast_signature_crypto",
+      "lib_payfast_signature_generatepayfastitnsignature",
+      "lib_payfast_signature_generatepayfastsignature",
+      "lib_payfast_signature_legacyitnsignature",
+      "lib_payfast_signature_md5",
+      "lib_payfast_signature_payfastbaseurl",
+      "lib_payfast_signature_payfastitemname",
+      "lib_payfast_signature_payfastnotifybaseurl"
+    ]
+  },
+  "93": {
+    "label": "about.js",
+    "size": 16,
+    "cohesion": 0.275,
+    "members": [
+      "js_admin_about",
+      "js_admin_about_buildfeateditors",
+      "js_admin_about_buildfeaturedchooser",
+      "js_admin_about_buildsvccardeditors",
+      "js_admin_about_collectfeatitems",
+      "js_admin_about_collectsvcitems",
+      "js_admin_about_loadaboutdata",
+      "js_admin_about_loadsitecontent",
+      "js_admin_about_refreshsvccardcontrols",
+      "js_admin_about_renderannouncepreview"
+    ]
+  },
+  "94": {
+    "label": "tmSectionOff",
+    "size": 16,
+    "cohesion": 0.2,
+    "members": [
+      "js_myscript_decodehtmlentities",
+      "js_myscript_renderevents",
+      "js_myscript_renderevents_populategrid",
+      "js_myscript_renderfaq",
+      "js_myscript_renderfootprint",
+      "js_myscript_renderfootprint_paginate",
+      "js_myscript_rendergallery",
+      "js_myscript_rendersocial",
+      "js_myscript_renderteam",
+      "js_myscript_tmeschtml"
+    ]
+  },
+  "95": {
+    "label": "admin/insights.js",
+    "size": 16,
+    "cohesion": 0.183,
+    "members": [
+      "lib_cloudflare_analytics",
+      "lib_cloudflare_analytics_automated",
+      "lib_cloudflare_analytics_buildquery",
+      "lib_cloudflare_analytics_cache",
+      "lib_cloudflare_analytics_callcloudflare",
+      "lib_cloudflare_analytics_config",
+      "lib_cloudflare_analytics_ip_class_label",
+      "lib_cloudflare_analytics_resourcecategory",
+      "lib_cloudflare_analytics_summarise",
+      "lib_cloudflare_analytics_variablesfor"
+    ]
+  },
+  "96": {
+    "label": "lib/insights.js",
+    "size": 16,
+    "cohesion": 0.367,
+    "members": [
+      "lib_insights",
+      "lib_insights_bookingactivity",
+      "lib_insights_bookingmoney",
+      "lib_insights_bucketformat",
+      "lib_insights_cents",
+      "lib_insights_finance",
+      "lib_insights_money",
+      "lib_insights_num",
+      "lib_insights_overview",
+      "lib_insights_range_pctchange"
+    ]
+  },
+  "97": {
+    "label": "rate-card-2026.js",
+    "size": 16,
+    "cohesion": 0.183,
+    "members": [
+      "lib_rate_card_2026",
+      "lib_rate_card_2026_all",
+      "lib_rate_card_2026_applyonce",
+      "lib_rate_card_2026_applyratecard",
+      "lib_rate_card_2026_exec",
+      "lib_rate_card_2026_get",
+      "lib_rate_card_2026_lit",
+      "lib_rate_card_2026_new_columns",
+      "lib_rate_card_2026_planratecard",
+      "lib_rate_card_2026_rate_card"
+    ]
+  },
+  "98": {
+    "label": "lib/ticketing-door.js",
+    "size": 16,
+    "cohesion": 0.167,
+    "members": [
+      "lib_ticketing_core_eventstart",
+      "lib_ticketing_door",
+      "lib_ticketing_door_createpass",
+      "lib_ticketing_door_crypto",
+      "lib_ticketing_door_defaultexpiry",
+      "lib_ticketing_door_doorview",
+      "lib_ticketing_door_hash",
+      "lib_ticketing_door_listpasses",
+      "lib_ticketing_door_resolvepass",
+      "lib_ticketing_door_revokepass"
+    ]
+  },
+  "99": {
+    "label": "tracker.js",
+    "size": 16,
+    "cohesion": 0.275,
+    "members": [
+      "tracker",
+      "tracker_beat",
+      "tracker_getcookie",
+      "tracker_getorcreatesession",
+      "tracker_hasconsent",
+      "tracker_interaction",
+      "tracker_onclick",
+      "tracker_onexit",
+      "tracker_send",
+      "tracker_setcookie"
+    ]
+  },
+  "100": {
+    "label": "Tracking Drawer (#trackingDrawer)",
+    "size": 15,
+    "cohesion": 0.152,
+    "members": [
+      "index_acceptBillingAddress",
+      "index_acceptVatNumber",
+      "index_booking_drawer",
+      "index_contractSignName",
+      "index_footer",
+      "index_header",
+      "index_hero",
+      "index_popia_erasure_modal",
+      "index_services",
+      "index_trackCode"
+    ]
+  },
+  "101": {
+    "label": "bookings-dealview.js",
+    "size": 15,
+    "cohesion": 0.219,
+    "members": [
+      "js_admin_bookings_dealview",
+      "js_admin_bookings_dealview_advcollectfields",
+      "js_admin_bookings_dealview_advreloadpanel",
+      "js_admin_bookings_dealview_buildcontracteditorpanel",
+      "js_admin_bookings_dealview_ctbcollectclauses",
+      "js_admin_bookings_dealview_ctbfield",
+      "js_admin_bookings_dealview_dealviewadvancingloaded",
+      "js_admin_bookings_dealview_dealviewloadedids",
+      "js_admin_bookings_dealview_dealviewtimelineloaded",
+      "js_admin_bookings_dealview_dvactivatetab"
+    ]
+  },
+  "102": {
+    "label": "DataTable",
+    "size": 15,
+    "cohesion": 0.257,
+    "members": [
+      "js_admin_components_data_table",
+      "js_admin_components_data_table_datatable",
+      "js_admin_components_data_table_datatable_colspan",
+      "js_admin_components_data_table_datatable_destroy",
+      "js_admin_components_data_table_datatable_paint",
+      "js_admin_components_data_table_datatable_reload",
+      "js_admin_components_data_table_datatable_rowhtml",
+      "js_admin_components_data_table_datatable_setpage",
+      "js_admin_components_data_table_datatable_setsearch",
+      "js_admin_components_data_table_datatable_setsort"
+    ]
+  },
+  "103": {
+    "label": "job-monitor.js",
+    "size": 15,
+    "cohesion": 0.352,
+    "members": [
+      "lib_job_monitor",
+      "lib_job_monitor_ago",
+      "lib_job_monitor_beat",
+      "lib_job_monitor_checkmissed",
+      "lib_job_monitor_dbrunready",
+      "lib_job_monitor_failed",
+      "lib_job_monitor_health",
+      "lib_job_monitor_jobs",
+      "lib_job_monitor_monitored",
+      "lib_job_monitor_nowiso"
+    ]
+  },
+  "104": {
+    "label": "Booking Step 3: Venue & Requirements (#bookStep3)",
+    "size": 14,
+    "cohesion": 0.143,
+    "members": [
+      "index_bookAddress",
+      "index_bookAltDates",
+      "index_bookAttachInput",
+      "index_bookAudience",
+      "index_bookBudget",
+      "index_bookCity",
+      "index_bookContentNotes",
+      "index_bookCountry",
+      "index_bookHeardAbout",
+      "index_bookLocation"
+    ]
+  },
+  "105": {
+    "label": "js/admin/events.js",
+    "size": 14,
+    "cohesion": 0.231,
+    "members": [
+      "js_admin_events",
+      "js_admin_events_applyeventtoeditor",
+      "js_admin_events_canceleventedit",
+      "js_admin_events_cleareventplacefields",
+      "js_admin_events_eventsapplysearch",
+      "js_admin_events_evtapplygcalstate",
+      "js_admin_events_evtgcalfailuretoast",
+      "js_admin_events_evtgcalstatus",
+      "js_admin_events_evtgcalviewurl",
+      "js_admin_events_evtgetselectedids"
+    ]
+  },
+  "106": {
+    "label": "nav-config.js",
+    "size": 14,
+    "cohesion": 0.275,
+    "members": [
+      "js_admin_nav_config",
+      "js_admin_nav_config_canaccess",
+      "js_admin_nav_config_canaccessbyperm",
+      "js_admin_nav_config_has",
+      "js_admin_nav_config_insidebar",
+      "js_admin_nav_config_permof",
+      "js_admin_nav_config_resolve",
+      "js_admin_nav_config_runtime",
+      "js_admin_nav_config_runtime_applyrole",
+      "js_admin_nav_config_runtime_go"
+    ]
+  },
+  "107": {
+    "label": "sidebar-nav.js",
+    "size": 14,
+    "cohesion": 0.297,
+    "members": [
+      "js_admin_sidebar_nav",
+      "js_admin_sidebar_nav_clearhidetimer",
+      "js_admin_sidebar_nav_closeportal",
+      "js_admin_sidebar_nav_expandedids",
+      "js_admin_sidebar_nav_israiled",
+      "js_admin_sidebar_nav_loadexpanded",
+      "js_admin_sidebar_nav_openportal",
+      "js_admin_sidebar_nav_positionportal",
+      "js_admin_sidebar_nav_repositionportal",
+      "js_admin_sidebar_nav_revealactive"
+    ]
+  },
+  "108": {
+    "label": "queued-attachments.js",
+    "size": 14,
+    "cohesion": 0.253,
+    "members": [
+      "lib_queued_attachments",
+      "lib_queued_attachments_all",
+      "lib_queued_attachments_blobhashes",
+      "lib_queued_attachments_crypto",
+      "lib_queued_attachments_extras",
+      "lib_queued_attachments_get",
+      "lib_queued_attachments_load",
+      "lib_queued_attachments_path",
+      "lib_queued_attachments_release",
+      "lib_queued_attachments_resolvepath"
+    ]
+  },
+  "109": {
+    "label": "routes/admin/services.js",
+    "size": 13,
+    "cohesion": 0.154,
+    "members": [
+      "database_repositories_bookings_repository_countbookinglineitemsforservice",
+      "database_repositories_invoices_quotations_repository_countquotelineitemsforservice",
+      "database_repositories_invoices_quotations_repository_getservicedraftquoteusage",
+      "lib_business_profile_core_full_tax_invoice_over",
+      "lib_service_pricing_price_type_info",
+      "routes_admin_services",
+      "routes_admin_services_express",
+      "routes_admin_services_moment",
+      "routes_admin_services_pricingsnapshot",
+      "routes_admin_services_rate_card_keys"
+    ]
+  },
+  "110": {
+    "label": "Booking Step 2: Client Info (#bookStep2)",
+    "size": 13,
+    "cohesion": 0.167,
+    "members": [
+      "index_bookCell",
+      "index_bookCoVatNumber",
+      "index_bookCompany",
+      "index_bookCompanyReg",
+      "index_bookCustomerType",
+      "index_bookEmail",
+      "index_bookName",
+      "index_bookTradingName",
+      "index_bookVatNumber",
+      "index_booking_step2"
+    ]
+  },
+  "111": {
+    "label": "js/admin/payfast-reconcile.js",
+    "size": 13,
+    "cohesion": 0.385,
+    "members": [
+      "js_admin_payfast_reconcile",
+      "js_admin_payfast_reconcile_call",
+      "js_admin_payfast_reconcile_esc",
+      "js_admin_payfast_reconcile_load",
+      "js_admin_payfast_reconcile_money",
+      "js_admin_payfast_reconcile_openresolve",
+      "js_admin_payfast_reconcile_renderfindings",
+      "js_admin_payfast_reconcile_renderstatus",
+      "js_admin_payfast_reconcile_run",
+      "js_admin_payfast_reconcile_saveresolve"
+    ]
+  },
+  "112": {
+    "label": "roles-permissions.js",
+    "size": 13,
+    "cohesion": 0.346,
+    "members": [
+      "js_admin_roles_permissions",
+      "js_admin_roles_permissions_api",
+      "js_admin_roles_permissions_loadauditlog",
+      "js_admin_roles_permissions_loadmatrix",
+      "js_admin_roles_permissions_loadroles",
+      "js_admin_roles_permissions_nametokey",
+      "js_admin_roles_permissions_openpermdrawer",
+      "js_admin_roles_permissions_openroledrawer",
+      "js_admin_roles_permissions_rendermatrix",
+      "js_admin_roles_permissions_renderpermeditor"
+    ]
+  },
+  "113": {
+    "label": "js/admin/services.js",
+    "size": 13,
+    "cohesion": 0.231,
+    "members": [
+      "js_admin_services",
+      "js_admin_services_populatesvcselects",
+      "js_admin_services_populatesvcselects_fill",
+      "js_admin_services_renderratecardbanner",
+      "js_admin_services_rendersvcgrouppills",
+      "js_admin_services_svcdraweropen",
+      "js_admin_services_svcesc",
+      "js_admin_services_svcgrouprank",
+      "js_admin_services_svcgroups",
+      "js_admin_services_svcnumornull"
+    ]
+  },
+  "114": {
+    "label": "event-share.js",
+    "size": 13,
+    "cohesion": 0.295,
+    "members": [
+      "js_event_share",
+      "js_event_share_closemenu",
+      "js_event_share_copy",
+      "js_event_share_decode",
+      "js_event_share_decorate",
+      "js_event_share_esc",
+      "js_event_share_isupcoming",
+      "js_event_share_openmenu",
+      "js_event_share_payloadof",
+      "js_event_share_place"
+    ]
+  },
+  "115": {
+    "label": "admin-page-render.js",
+    "size": 13,
+    "cohesion": 0.205,
+    "members": [
+      "lib_admin_page_render",
+      "lib_admin_page_render_admin_file",
+      "lib_admin_page_render_cache",
+      "lib_admin_page_render_fs",
+      "lib_admin_page_render_last",
+      "lib_admin_page_render_path",
+      "lib_admin_page_render_renderadminpage",
+      "lib_admin_page_render_template",
+      "lib_preloader_choice",
+      "lib_preloader_choice_fillpreloadertoken"
+    ]
+  },
+  "116": {
+    "label": "gen-admin-nav-map.js",
+    "size": 13,
+    "cohesion": 0.154,
+    "members": [
+      "scripts_gen_admin_nav_map",
+      "scripts_gen_admin_nav_map_fs",
+      "scripts_gen_admin_nav_map_html",
+      "scripts_gen_admin_nav_map_l",
+      "scripts_gen_admin_nav_map_nav",
+      "scripts_gen_admin_nav_map_out",
+      "scripts_gen_admin_nav_map_path",
+      "scripts_gen_admin_nav_map_roleof",
+      "scripts_gen_admin_nav_map_root",
+      "scripts_gen_admin_nav_map_sb"
+    ]
+  },
+  "117": {
+    "label": "22 Admin Sections",
+    "size": 12,
+    "cohesion": 0.167,
+    "members": [
+      "docs_internal_admin_consolidation_log_nav_regrouping",
+      "docs_internal_admin_consolidation_log_nav_reorg_oct",
+      "docs_internal_admin_consolidation_log_step4_sidebar_nav",
+      "docs_internal_admin_html_map_22_admin_sections",
+      "docs_internal_admin_html_map_structural_map",
+      "docs_internal_admin_html_map_superseded_note",
+      "docs_internal_admin_html_map_switch_tab",
+      "docs_internal_data_access_1078_sql_statements",
+      "docs_internal_data_access_150_helper_functions",
+      "docs_internal_data_access_329_route_registrations"
+    ]
+  },
+  "118": {
+    "label": "team-view.js",
+    "size": 12,
+    "cohesion": 0.288,
+    "members": [
+      "js_team_view",
+      "js_team_view_bindinteractions",
+      "js_team_view_bindinteractions_setactive",
+      "js_team_view_bindinteractions_startcycle",
+      "js_team_view_bindinteractions_stopcycle",
+      "js_team_view_bindinteractions_takeover",
+      "js_team_view_buildphotocard",
+      "js_team_view_buildrow",
+      "js_team_view_initialof",
+      "js_team_view_linksof"
+    ]
+  },
+  "119": {
+    "label": "dev-itn-forwarder.js",
+    "size": 12,
+    "cohesion": 0.258,
+    "members": [
+      "scripts_dev_itn_forwarder",
+      "scripts_dev_itn_forwarder_arg",
+      "scripts_dev_itn_forwarder_createforwarder",
+      "scripts_dev_itn_forwarder_findngrok",
+      "scripts_dev_itn_forwarder_fs",
+      "scripts_dev_itn_forwarder_has",
+      "scripts_dev_itn_forwarder_http",
+      "scripts_dev_itn_forwarder_main",
+      "scripts_dev_itn_forwarder_path",
+      "scripts_dev_itn_forwarder_publicurlfromngrok"
+    ]
+  },
+  "120": {
+    "label": "js/admin/financials.js",
+    "size": 11,
+    "cohesion": 0.236,
+    "members": [
+      "js_admin_financials",
+      "js_admin_financials_allinvoicescache",
+      "js_admin_financials_alltransactionscache",
+      "js_admin_financials_finapexbase",
+      "js_admin_financials_finesc",
+      "js_admin_financials_fmtcurr",
+      "js_admin_financials_getperioddates",
+      "js_admin_financials_reminderstable",
+      "js_admin_financials_renderfinextracharts",
+      "js_admin_financials_renderinvoices"
+    ]
+  },
+  "121": {
+    "label": "g",
+    "size": 11,
+    "cohesion": 0.291,
+    "members": [
+      "js_bootstrap_min",
+      "js_bootstrap_min_b",
+      "js_bootstrap_min_c",
+      "js_bootstrap_min_d",
+      "js_bootstrap_min_f",
+      "js_jquery_2_1_1_min_g",
+      "js_jquery_2_1_1_min_sc",
+      "js_jquery_2_1_1_min_sc_g",
+      "js_jquery_2_1_1_min_uc",
+      "js_jquery_2_1_1_min_vc"
+    ]
+  },
+  "122": {
+    "label": "tm-preloader.js",
+    "size": 11,
+    "cohesion": 0.255,
+    "members": [
+      "js_myscript_initbkresume",
+      "js_tm_preloader",
+      "js_tm_preloader_build",
+      "js_tm_preloader_cached",
+      "js_tm_preloader_hide",
+      "js_tm_preloader_markupportrait",
+      "js_tm_preloader_maybehide",
+      "js_tm_preloader_onloaded",
+      "js_tm_preloader_pick",
+      "js_tm_preloader_release"
+    ]
+  },
+  "123": {
+    "label": "inquiry-messages.js",
+    "size": 11,
+    "cohesion": 0.345,
+    "members": [
+      "lib_inquiry_messages",
+      "lib_inquiry_messages_createoutbound",
+      "lib_inquiry_messages_crypto",
+      "lib_inquiry_messages_dball",
+      "lib_inquiry_messages_dbget",
+      "lib_inquiry_messages_dbrun",
+      "lib_inquiry_messages_lastknownmessageid",
+      "lib_inquiry_messages_listforinquiry",
+      "lib_inquiry_messages_markreplied",
+      "lib_inquiry_messages_reconciledelivery"
+    ]
+  },
+  "124": {
+    "label": "#dealViewDrawer (Deal View, 6-tab atl-drawer)",
+    "size": 10,
+    "cohesion": 0.2,
+    "members": [
+      "admin_dealviewdrawer",
+      "admin_dvtabadvancing",
+      "admin_dvtabfiles",
+      "admin_dvtabinvoices",
+      "admin_dvtaboffer",
+      "admin_dvtaboverview",
+      "admin_dvtabprogress",
+      "admin_dvtabtimeline",
+      "admin_script_bookingsdealview",
+      "admin_script_drawer"
+    ]
+  },
+  "125": {
+    "label": "Client-designed payment plans",
+    "size": 10,
+    "cohesion": 0.2,
+    "members": [
+      "docs_internal_client_payment_plans_doc",
+      "docs_internal_client_payment_plans_milestones",
+      "docs_internal_client_payment_plans_reason_codes",
+      "docs_internal_client_payment_plans_rules",
+      "docs_internal_routes_doc",
+      "docs_internal_routes_payfast_webhook",
+      "docs_internal_routes_payment_logs_broken",
+      "docs_internal_routes_payment_plan",
+      "docs_internal_routes_quote_acceptance",
+      "docs_internal_routes_requireBookingAccessToken"
+    ]
+  },
+  "126": {
+    "label": "Contact Form (#contactForm)",
+    "size": 10,
+    "cohesion": 0.2,
+    "members": [
+      "index_contact",
+      "index_contactCategory",
+      "index_contactCell",
+      "index_contactEmail",
+      "index_contactHp",
+      "index_contactMessage",
+      "index_contactName",
+      "index_contactPopia",
+      "index_contactSubject",
+      "index_contact_form"
+    ]
+  },
+  "127": {
+    "label": "bookings-finance.js",
+    "size": 10,
+    "cohesion": 0.2,
+    "members": [
+      "js_admin_bookings_finance",
+      "js_admin_bookings_finance_calcmileageamount",
+      "js_admin_bookings_finance_calcperdiemamount",
+      "js_admin_bookings_finance_expense_category_colors",
+      "js_admin_bookings_finance_expense_category_labels",
+      "js_admin_bookings_finance_hextorgb",
+      "js_admin_bookings_finance_loadbookingpl",
+      "js_admin_bookings_finance_populateexpensebookinglist",
+      "js_admin_bookings_finance_r_fmt",
+      "js_admin_bookings_finance_resetexpensedrawer"
+    ]
+  },
+  "128": {
+    "label": "bookings-quote.js",
+    "size": 10,
+    "cohesion": 0.311,
+    "members": [
+      "js_admin_bookings_quote",
+      "js_admin_bookings_quote_applyqbtermssource",
+      "js_admin_bookings_quote_calcquotetotal",
+      "js_admin_bookings_quote_fetchservicesforquote",
+      "js_admin_bookings_quote_formatduration",
+      "js_admin_bookings_quote_performquotesubmit",
+      "js_admin_bookings_quote_qbdepositsummary",
+      "js_admin_bookings_quote_qbesc",
+      "js_admin_bookings_quote_qbsynctaxinvoiceadvice",
+      "js_admin_bookings_quote_qbsyncvatbox"
+    ]
+  },
+  "129": {
+    "label": "Pagination",
+    "size": 10,
+    "cohesion": 0.378,
+    "members": [
+      "js_admin_components_pagination",
+      "js_admin_components_pagination_pagination",
+      "js_admin_components_pagination_pagination_collapsed",
+      "js_admin_components_pagination_pagination_container",
+      "js_admin_components_pagination_pagination_navbtn",
+      "js_admin_components_pagination_pagination_numbtn",
+      "js_admin_components_pagination_pagination_render",
+      "js_admin_components_pagination_pagination_rendernumbered",
+      "js_admin_components_pagination_pagination_renderprevnext",
+      "js_admin_components_pagination_resolveel"
+    ]
+  },
+  "130": {
+    "label": "initAutocomplete",
+    "size": 10,
+    "cohesion": 0.289,
+    "members": [
+      "js_myscript_bkesc",
+      "js_myscript_bkrendervenueselected",
+      "js_myscript_initautocomplete",
+      "js_myscript_venuechoose",
+      "js_myscript_venueclearauto",
+      "js_myscript_venueclose",
+      "js_myscript_venuerenderpredictions",
+      "js_myscript_venuesetactive",
+      "js_myscript_venuesetauto",
+      "js_myscript_venuestatus"
+    ]
+  },
+  "131": {
+    "label": "overlay-stack.js",
+    "size": 10,
+    "cohesion": 0.267,
+    "members": [
+      "js_overlay_stack",
+      "js_overlay_stack_depth",
+      "js_overlay_stack_istop",
+      "js_overlay_stack_lockscroll",
+      "js_overlay_stack_pop",
+      "js_overlay_stack_prefersreducedmotion",
+      "js_overlay_stack_push",
+      "js_overlay_stack_topentry",
+      "js_overlay_stack_trapfocus",
+      "js_overlay_stack_unlockscroll"
+    ]
+  },
+  "132": {
+    "label": "eft-notifications.js",
+    "size": 10,
+    "cohesion": 0.511,
+    "members": [
+      "lib_eft_notifications",
+      "lib_eft_notifications_clientemail",
+      "lib_eft_notifications_eventline",
+      "lib_eft_notifications_rand",
+      "lib_eft_notifications_sendadminproofnotification",
+      "lib_eft_notifications_sendproofapprovedemail",
+      "lib_eft_notifications_sendproofreceivedemail",
+      "lib_eft_notifications_sendproofrejectedemail",
+      "lib_eft_notifications_trackurl",
+      "lib_email_escape_escapeemailhtml"
+    ]
+  },
+  "133": {
+    "label": "bookings Table (113 reads, 43 writes)",
+    "size": 9,
+    "cohesion": 0.222,
+    "members": [
+      "docs_internal_admin_html_map_bookings_section",
+      "docs_internal_admin_html_map_finance_section",
+      "docs_internal_data_access_anonymize_client_data",
+      "docs_internal_data_access_audit_log_table",
+      "docs_internal_data_access_bookings_table",
+      "docs_internal_data_access_generate_invoice_helper",
+      "docs_internal_data_access_high_write_fan_out",
+      "docs_internal_data_access_log_audit_helper",
+      "docs_internal_data_access_sync_booking_to_calendar"
+    ]
+  },
+  "134": {
+    "label": "drawer.js",
+    "size": 9,
+    "cohesion": 0.333,
+    "members": [
+      "js_admin_components_drawer",
+      "js_admin_components_drawer_atldrawerfocusentry",
+      "js_admin_components_drawer_atldrawerpop",
+      "js_admin_components_drawer_atldrawerpush",
+      "js_admin_components_drawer_atldrawerstack",
+      "js_admin_components_drawer_atlfadems",
+      "js_admin_components_drawer_atlmodalenter",
+      "js_admin_components_drawer_atlmodalexit",
+      "js_admin_components_drawer_atlstack"
+    ]
+  },
+  "135": {
+    "label": "faq-view.js",
+    "size": 9,
+    "cohesion": 0.444,
+    "members": [
+      "js_faq_view",
+      "js_faq_view_answernodes",
+      "js_faq_view_el",
+      "js_faq_view_groupsof",
+      "js_faq_view_matches",
+      "js_faq_view_mount",
+      "js_faq_view_mount_openfromhash",
+      "js_faq_view_mount_update",
+      "js_faq_view_renderlist"
+    ]
+  },
+  "136": {
+    "label": "#bookingsAdmin section (pipeline / archive / recovery)",
+    "size": 8,
+    "cohesion": 0.25,
+    "members": [
+      "admin_abandonedbookingdrawer",
+      "admin_bkpaneltabs",
+      "admin_bookingemaildrawer",
+      "admin_bookingfinancialsdrawer",
+      "admin_bookinginfodrawer",
+      "admin_bookingsadmin",
+      "admin_script_bookingsfinance",
+      "admin_script_bookingspipeline"
+    ]
+  },
+  "137": {
+    "label": "#financeAdmin section (Finance: quotes/invoices/payments)",
+    "size": 8,
+    "cohesion": 0.25,
+    "members": [
+      "admin_contractdrawer",
+      "admin_eftreviewdrawer",
+      "admin_expensedrawer",
+      "admin_financeadmin",
+      "admin_manualtxdrawer",
+      "admin_recordpaymentdrawer",
+      "admin_script_bookingscontracts",
+      "admin_script_financials"
+    ]
+  },
+  "138": {
+    "label": "js/admin/team.js",
+    "size": 8,
+    "cohesion": 0.429,
+    "members": [
+      "js_admin_team",
+      "js_admin_team_applyteamtoeditor",
+      "js_admin_team_initdraggableteam",
+      "js_admin_team_loadteam",
+      "js_admin_team_refreshteampreview",
+      "js_admin_team_renderteamsectionnotice",
+      "js_admin_team_resetteamform",
+      "js_admin_team_teamformpublicmember"
+    ]
+  },
+  "139": {
+    "label": "ctGoTo",
+    "size": 8,
+    "cohesion": 0.393,
+    "members": [
+      "js_myscript_ctgoto",
+      "js_myscript_ctnext",
+      "js_myscript_ctprev",
+      "js_myscript_ctrendercontent",
+      "js_myscript_ctrenderslots",
+      "js_myscript_ctresetautoplay",
+      "js_myscript_ctslothtml",
+      "js_myscript_rendertestimonials"
+    ]
+  },
+  "140": {
+    "label": ".renderErrors",
+    "size": 8,
+    "cohesion": 0.286,
+    "members": [
+      "js_public_payment_plan_builder_keeprandtogether",
+      "js_public_payment_plan_builder_planbuilder_focuserrors",
+      "js_public_payment_plan_builder_planbuilder_markfield",
+      "js_public_payment_plan_builder_planbuilder_rendererrors",
+      "js_public_payment_plan_builder_planbuilder_setbusy",
+      "js_public_payment_plan_builder_planbuilder_shownotice",
+      "js_public_payment_plan_builder_planbuilder_showservererrors",
+      "js_public_payment_plan_builder_toggleclass"
+    ]
+  },
+  "141": {
+    "label": "#manualBookingDrawer (admin-created booking form)",
+    "size": 7,
+    "cohesion": 0.333,
+    "members": [
+      "admin_manualbookingdrawer",
+      "admin_mbclientfields",
+      "admin_mbeventfields",
+      "admin_mblocationhidden",
+      "admin_mbnotesfields",
+      "admin_mbservicesfields",
+      "admin_script_bookingsquote"
+    ]
+  },
+  "142": {
+    "label": "puppeteer",
+    "size": 7,
+    "cohesion": 0.286,
+    "members": [
+      "check_console_tmp",
+      "check_console_tmp_puppeteer",
+      "package_devdependencies",
+      "package_devdependencies_nodemon",
+      "package_devdependencies_puppeteer",
+      "ref_nodemon",
+      "ref_puppeteer"
+    ]
+  },
+  "143": {
+    "label": "Booking Form (#dedicatedBookingForm)",
+    "size": 7,
+    "cohesion": 0.286,
+    "members": [
+      "index_bookDate",
+      "index_bookEventName",
+      "index_bookPopia",
+      "index_bookType",
+      "index_booking_form",
+      "index_booking_step1",
+      "index_booking_step4"
+    ]
+  },
+  "144": {
+    "label": "bookings-contracts.js",
+    "size": 7,
+    "cohesion": 0.476,
+    "members": [
+      "js_admin_bookings_contracts",
+      "js_admin_bookings_contracts_ctdate",
+      "js_admin_bookings_contracts_ctdec",
+      "js_admin_bookings_contracts_ctrow",
+      "js_admin_bookings_contracts_cttext",
+      "js_admin_bookings_contracts_rendercontractstatus",
+      "js_admin_bookings_contracts_resetcontractdrawer"
+    ]
+  },
+  "145": {
+    "label": "branding.js",
+    "size": 7,
+    "cohesion": 0.381,
+    "members": [
+      "js_admin_branding",
+      "js_admin_branding_branding_upload_rules",
+      "js_admin_branding_candecodeimage",
+      "js_admin_branding_loadbrandingsettings",
+      "js_admin_branding_shrinkfavicon",
+      "js_admin_branding_updatebrandpreview",
+      "js_admin_branding_validatebrandingfile"
+    ]
+  },
+  "146": {
+    "label": "home-slider.js",
+    "size": 7,
+    "cohesion": 0.381,
+    "members": [
+      "js_admin_home_slider",
+      "js_admin_home_slider_applyhometoeditor",
+      "js_admin_home_slider_fetchhomeslider",
+      "js_admin_home_slider_initdraggableslider",
+      "js_admin_home_slider_renderhomelist",
+      "js_admin_home_slider_resethomeform",
+      "js_admin_home_slider_uploadhomefiles"
+    ]
+  },
+  "147": {
+    "label": "bkSyncDurationSelect",
+    "size": 7,
+    "cohesion": 0.333,
+    "members": [
+      "js_myscript_bkaddservicerow",
+      "js_myscript_bkheardaboutvalue",
+      "js_myscript_bkpreselectservicefromsource",
+      "js_myscript_bksyncdurationselect",
+      "js_myscript_buildreview",
+      "js_myscript_formatduration",
+      "js_myscript_getselectedservicesduration"
+    ]
+  },
+  "148": {
+    "label": "renderTimeSlots",
+    "size": 7,
+    "cohesion": 0.333,
+    "members": [
+      "js_myscript_bkclockstr",
+      "js_myscript_bkpad2",
+      "js_myscript_bkslotendfor",
+      "js_myscript_bkslothint",
+      "js_myscript_bkslotmsg",
+      "js_myscript_getbkconfig",
+      "js_myscript_rendertimeslots"
+    ]
+  },
+  "149": {
+    "label": "scripts",
+    "size": 7,
+    "cohesion": 0.286,
+    "members": [
+      "package_scripts",
+      "package_scripts_backup",
+      "package_scripts_smoke",
+      "package_scripts_start",
+      "package_scripts_stop",
+      "package_scripts_test",
+      "package_scripts_test_browser"
+    ]
+  },
+  "150": {
+    "label": "CSS Architecture README",
+    "size": 6,
+    "cohesion": 0.333,
+    "members": [
+      "css_readme_core_tokens",
+      "css_readme_doc",
+      "css_readme_folder_layout",
+      "docs_internal_css_audit_atl_tokens",
+      "docs_internal_css_audit_doc",
+      "docs_internal_css_audit_redesign_css"
+    ]
+  },
+  "151": {
+    "label": "event-reminder-job.js",
+    "size": 6,
+    "cohesion": 0.533,
+    "members": [
+      "database_repositories_bookings_repository_getconfirmedbookingsondate",
+      "database_repositories_bookings_repository_markeventremindersent",
+      "lib_event_reminder_job",
+      "lib_event_reminder_job_monitoredrun",
+      "lib_event_reminder_job_registereventreminderjob",
+      "lib_event_reminder_job_runeventreminderjob"
+    ]
+  },
+  "152": {
+    "label": "data-retention-caretaker.js",
+    "size": 6,
+    "cohesion": 0.533,
+    "members": [
+      "database_repositories_inquiries_repository_anonymizeoldinquiries",
+      "database_repositories_newsletter_repository_deleteoldunsubscribedsubscribers",
+      "lib_data_retention_caretaker",
+      "lib_data_retention_caretaker_monitoredprune",
+      "lib_data_retention_caretaker_prunenotificationdata",
+      "lib_data_retention_caretaker_startdataretentioncaretaker"
+    ]
+  },
+  "153": {
+    "label": "Image Asset Reference Audit (79 files, Phase 1)",
+    "size": 6,
+    "cohesion": 0.333,
+    "members": [
+      "docs_internal_asset_references_audit",
+      "docs_internal_asset_references_doc",
+      "docs_internal_bandwidth_optimisation_image_optimizer",
+      "docs_internal_bandwidth_optimisation_report_doc",
+      "docs_internal_favicon_doc",
+      "docs_internal_favicon_file"
+    ]
+  },
+  "154": {
+    "label": "RBAC Route Inventory",
+    "size": 6,
+    "cohesion": 0.4,
+    "members": [
+      "docs_internal_rbac_route_inventory_doc",
+      "docs_internal_rbac_route_inventory_module_bookings",
+      "docs_internal_rbac_route_inventory_module_finance",
+      "docs_internal_rbac_route_inventory_requireAdmin",
+      "docs_internal_rbac_route_inventory_requirePermission",
+      "docs_internal_rbac_route_inventory_requireRole"
+    ]
+  },
+  "155": {
+    "label": "Event ticketing",
+    "size": 6,
+    "cohesion": 0.333,
+    "members": [
+      "docs_internal_ticketing_doc",
+      "docs_internal_ticketing_door",
+      "docs_internal_ticketing_lib",
+      "docs_internal_ticketing_payfast",
+      "docs_internal_ticketing_tables",
+      "js_vendor_jsqr_license_doc"
+    ]
+  },
+  "156": {
+    "label": "Billing Address Card (#bkBillingSection)",
+    "size": 6,
+    "cohesion": 0.333,
+    "members": [
+      "index_billing_section",
+      "index_bookBillingCity",
+      "index_bookBillingPostal",
+      "index_bookBillingProvince",
+      "index_bookBillingStreet",
+      "index_bookBillingSuburb"
+    ]
+  },
+  "157": {
+    "label": "Newsletter Form (#newsletterSubscribeForm)",
+    "size": 6,
+    "cohesion": 0.333,
+    "members": [
+      "index_newsletter",
+      "index_newsletterBirthdayDay",
+      "index_newsletterFirstName",
+      "index_newsletterPopia",
+      "index_newsletterSubscribeEmail",
+      "index_newsletter_form"
+    ]
+  },
+  "158": {
+    "label": "bookings-actions.js",
+    "size": 6,
+    "cohesion": 0.4,
+    "members": [
+      "js_admin_bookings_actions",
+      "js_admin_bookings_actions_bkcontractfinalised",
+      "js_admin_bookings_actions_bkunsignedcontractnote",
+      "js_admin_bookings_actions_rendercommsthread",
+      "js_admin_bookings_actions_rendernotesthread",
+      "js_admin_bookings_actions_updatepromotepanel"
+    ]
+  },
+  "159": {
+    "label": "legal-compliance.js",
+    "size": 6,
+    "cohesion": 0.533,
+    "members": [
+      "js_admin_legal_compliance",
+      "js_admin_legal_compliance_esc",
+      "js_admin_legal_compliance_lcapplyeditorgating",
+      "js_admin_legal_compliance_lcdebounce",
+      "js_admin_legal_compliance_lcisadmin",
+      "js_admin_legal_compliance_lcrenderminiversions"
+    ]
+  },
+  "160": {
+    "label": "renderCareer",
+    "size": 6,
+    "cohesion": 0.333,
+    "members": [
+      "js_myscript_msembedvideo",
+      "js_myscript_mswireinteractions",
+      "js_myscript_msyoutubeembedurl",
+      "js_myscript_msyoutubethumb",
+      "js_myscript_msyoutubevideoid",
+      "js_myscript_rendercareer"
+    ]
+  },
+  "161": {
+    "label": "ticketing-schema.js",
+    "size": 6,
+    "cohesion": 0.333,
+    "members": [
+      "lib_ticketing_schema",
+      "lib_ticketing_schema_after_113",
+      "lib_ticketing_schema_alters",
+      "lib_ticketing_schema_alters_113",
+      "lib_ticketing_schema_apply",
+      "lib_ticketing_schema_statements"
+    ]
+  },
+  "162": {
+    "label": "#brandingAdmin section (Site Appearance)",
+    "size": 5,
+    "cohesion": 0.4,
+    "members": [
+      "admin_announcedrawer",
+      "admin_brandingadmin",
+      "admin_featuresdrawer",
+      "admin_herodrawer",
+      "admin_script_branding"
+    ]
+  },
+  "163": {
+    "label": "#eventsAdmin section (upcoming events)",
+    "size": 5,
+    "cohesion": 0.4,
+    "members": [
+      "admin_eventsadmin",
+      "admin_evtdrawer",
+      "admin_script_events",
+      "admin_tktmanagedrawer",
+      "admin_tktorderdrawer"
+    ]
+  },
+  "164": {
+    "label": "payfast-pending-timeout-job.js",
+    "size": 5,
+    "cohesion": 0.6,
+    "members": [
+      "database_repositories_finance_repository_getstuckpaymentintents",
+      "lib_payfast_pending_timeout_job",
+      "lib_payfast_pending_timeout_job_monitoredrun",
+      "lib_payfast_pending_timeout_job_registerpayfastpendingtimeoutjob",
+      "lib_payfast_pending_timeout_job_runpayfastpendingtimeoutjob"
+    ]
+  },
+  "165": {
+    "label": "Step 1 - Admin Token Layer Extension",
+    "size": 5,
+    "cohesion": 0.4,
+    "members": [
+      "docs_internal_admin_consolidation_log_brand_color_hardcode",
+      "docs_internal_admin_consolidation_log_css_parity_harness",
+      "docs_internal_admin_consolidation_log_step1_tokens",
+      "docs_internal_admin_consolidation_log_step6_token_apply",
+      "docs_internal_admin_consolidation_log_z_index_conflicts"
+    ]
+  },
+  "166": {
+    "label": "career.js",
+    "size": 5,
+    "cohesion": 0.6,
+    "members": [
+      "js_admin_career",
+      "js_admin_career_applycareertoeditor",
+      "js_admin_career_initcareeryears",
+      "js_admin_career_loadhighlights",
+      "js_admin_career_resetcareerform"
+    ]
+  },
+  "167": {
+    "label": "email-logs.js",
+    "size": 5,
+    "cohesion": 0.6,
+    "members": [
+      "js_admin_email_logs",
+      "js_admin_email_logs_emaillogstable",
+      "js_admin_email_logs_logstate",
+      "js_admin_email_logs_renderlogpagination",
+      "js_admin_email_logs_updatesorticons"
+    ]
+  },
+  "168": {
+    "label": "footprint.js",
+    "size": 5,
+    "cohesion": 0.5,
+    "members": [
+      "js_admin_footprint",
+      "js_admin_footprint_footprintcountrieslist",
+      "js_admin_footprint_loadfootprint",
+      "js_admin_footprint_openfootprinteditor",
+      "js_admin_footprint_resetfootprintform"
+    ]
+  },
+  "169": {
+    "label": "gallery.js",
+    "size": 5,
+    "cohesion": 0.5,
+    "members": [
+      "js_admin_gallery",
+      "js_admin_gallery_applygallerytoeditor",
+      "js_admin_gallery_initdraggablegallery",
+      "js_admin_gallery_loadgallery",
+      "js_admin_gallery_resetgalleryform"
+    ]
+  },
+  "170": {
+    "label": "renderAccolades",
+    "size": 5,
+    "cohesion": 0.8,
+    "members": [
+      "js_myscript_renderaccolades",
+      "js_myscript_renderaccolades_opendetail",
+      "js_myscript_renderaccolades_renderdesktop",
+      "js_myscript_renderaccolades_rendermobile",
+      "js_myscript_renderaccolades_syncmode"
+    ]
+  },
+  "171": {
+    "label": "ledger-reconciliation-job.js",
+    "size": 5,
+    "cohesion": 0.6,
+    "members": [
+      "lib_ledger_reconciliation_job",
+      "lib_ledger_reconciliation_job_findledgerdiscrepancies",
+      "lib_ledger_reconciliation_job_monitoredrun",
+      "lib_ledger_reconciliation_job_registerledgerreconciliationjob",
+      "lib_ledger_reconciliation_job_runledgerreconciliationjob"
+    ]
+  },
+  "172": {
+    "label": "#policiesAdmin section (Legal & Compliance)",
+    "size": 4,
+    "cohesion": 0.5,
+    "members": [
+      "admin_policiesadmin",
+      "admin_popiaanonymizedrawer",
+      "admin_popiarequestdrawer",
+      "admin_script_policies"
+    ]
+  },
+  "173": {
+    "label": "#rolesAdmin section (RBAC)",
+    "size": 4,
+    "cohesion": 0.5,
+    "members": [
+      "admin_rbacpermdrawer",
+      "admin_rbacroledrawer",
+      "admin_rolesadmin",
+      "admin_script_rolespermissions"
+    ]
+  },
+  "174": {
+    "label": "#usersAdmin section (profile / users / roles)",
+    "size": 4,
+    "cohesion": 0.5,
+    "members": [
+      "admin_script_team",
+      "admin_umadduserdrawer",
+      "admin_umpaneltabs",
+      "admin_usersadmin"
+    ]
+  },
+  "175": {
+    "label": "contact.js",
+    "size": 4,
+    "cohesion": 0.5,
+    "members": [
+      "js_admin_contact",
+      "js_admin_contact_isvalidemail",
+      "js_admin_contact_loadcontactdata",
+      "js_admin_contact_loadmanagerdata"
+    ]
+  },
+  "176": {
+    "label": "preloader-settings.js",
+    "size": 4,
+    "cohesion": 0.833,
+    "members": [
+      "js_admin_preloader_settings",
+      "js_admin_preloader_settings_loadpreloadersettings",
+      "js_admin_preloader_settings_plcache",
+      "js_admin_preloader_settings_plrender"
+    ]
+  },
+  "177": {
+    "label": "testimonials.js",
+    "size": 4,
+    "cohesion": 0.667,
+    "members": [
+      "js_admin_testimonials",
+      "js_admin_testimonials_loadtestimonials",
+      "js_admin_testimonials_opentestimonialeditor",
+      "js_admin_testimonials_resettestimonialsform"
+    ]
+  },
+  "178": {
+    "label": "applyBranding.js",
+    "size": 4,
+    "cohesion": 0.667,
+    "members": [
+      "js_applybranding",
+      "js_applybranding_applyfavicon",
+      "js_applybranding_applysitelogo",
+      "js_applybranding_tositeurl"
+    ]
+  },
+  "179": {
+    "label": "faq-schema.js",
+    "size": 4,
+    "cohesion": 0.5,
+    "members": [
+      "lib_faq_schema",
+      "lib_faq_schema_apply",
+      "lib_faq_schema_create_sql",
+      "lib_faq_schema_starters"
+    ]
+  },
+  "180": {
+    "label": "notifications-schema.js",
+    "size": 4,
+    "cohesion": 0.5,
+    "members": [
+      "lib_notifications_schema",
+      "lib_notifications_schema_apply",
+      "lib_notifications_schema_statements",
+      "lib_notifications_schema_statements_120"
+    ]
+  },
+  "181": {
+    "label": "#loginSection (admin sign-in shell)",
+    "size": 3,
+    "cohesion": 0.667,
+    "members": [
+      "admin_adminforgotform",
+      "admin_adminloginform",
+      "admin_loginsection"
+    ]
+  },
+  "182": {
+    "label": "#calendarAdmin section (unified FullCalendar)",
+    "size": 3,
+    "cohesion": 0.667,
+    "members": [
+      "admin_blockoutdrawer",
+      "admin_calendaradmin",
+      "admin_script_calendar"
+    ]
+  },
+  "183": {
+    "label": "#emailBannersAdmin section",
+    "size": 3,
+    "cohesion": 0.667,
+    "members": [
+      "admin_bnrassigndrawer",
+      "admin_bnrdrawer",
+      "admin_emailbannersadmin"
+    ]
+  },
+  "184": {
+    "label": "#newsletterAdmin section (campaigns)",
+    "size": 3,
+    "cohesion": 0.667,
+    "members": [
+      "admin_editsubscriberdrawer",
+      "admin_newsletteradmin",
+      "admin_script_newsletter"
+    ]
+  },
+  "185": {
+    "label": "#inquiriesAdmin section (Mailbox / CRM inbox)",
+    "size": 3,
+    "cohesion": 1.0,
+    "members": [
+      "admin_inqdetaildrawer",
+      "admin_inquiriesadmin",
+      "admin_script_inquiries"
+    ]
+  },
+  "186": {
+    "label": "#servicesAdmin section (services catalogue)",
+    "size": 3,
+    "cohesion": 0.667,
+    "members": [
+      "admin_script_services",
+      "admin_servicesadmin",
+      "admin_servicesdrawer"
+    ]
+  },
+  "187": {
+    "label": "#socialAdmin section (social links/embeds)",
+    "size": 3,
+    "cohesion": 0.667,
+    "members": [
+      "admin_socialadmin",
+      "admin_socialembeddrawer",
+      "admin_sociallinkdrawer"
+    ]
+  },
+  "188": {
+    "label": "O'luhle/TOCA Admin Reference",
+    "size": 3,
+    "cohesion": 0.667,
+    "members": [
+      "docs_internal_admin_consolidation_log_consolidation_log",
+      "docs_internal_admin_consolidation_log_oluhle_reference",
+      "docs_internal_admin_consolidation_log_step5_toca_shell"
+    ]
+  },
+  "189": {
+    "label": "Step 2 - Shared Overlay Stack",
+    "size": 3,
+    "cohesion": 0.667,
+    "members": [
+      "docs_internal_admin_consolidation_log_escape_closes_both_bug",
+      "docs_internal_admin_consolidation_log_overlay_stack_js",
+      "docs_internal_admin_consolidation_log_step2_overlay_stack"
+    ]
+  },
+  "190": {
+    "label": "Step 3 - Three-Axis Appearance System",
+    "size": 3,
+    "cohesion": 0.667,
+    "members": [
+      "docs_internal_admin_consolidation_log_finish_accent_presence",
+      "docs_internal_admin_consolidation_log_ivory_gold_contrast_failure",
+      "docs_internal_admin_consolidation_log_step3_appearance"
+    ]
+  },
+  "191": {
+    "label": "error.html",
+    "size": 3,
+    "cohesion": 0.667,
+    "members": [
+      "error_html_atelier_tokens",
+      "error_html_page",
+      "error_html_status_configs"
+    ]
+  },
+  "192": {
+    "label": "places-autocomplete.js",
+    "size": 3,
+    "cohesion": 0.667,
+    "members": [
+      "js_admin_places_autocomplete",
+      "js_admin_places_autocomplete_init",
+      "js_admin_places_autocomplete_reset"
+    ]
+  },
+  "193": {
+    "label": "public-theme.js",
+    "size": 3,
+    "cohesion": 1.0,
+    "members": [
+      "js_admin_public_theme",
+      "js_admin_public_theme_loadpublictheme",
+      "js_admin_public_theme_ptrender"
+    ]
+  },
+  "194": {
+    "label": "location-utils.js",
+    "size": 3,
+    "cohesion": 0.667,
+    "members": [
+      "js_shared_location_utils",
+      "js_shared_location_utils_cityorstate",
+      "js_shared_location_utils_parseaddresscomponents"
+    ]
+  },
+  "195": {
+    "label": "POST /api/public/newsletter/confirm",
+    "size": 2,
+    "cohesion": 1.0,
+    "members": [
+      "confirm_subscription_html_confirm_endpoint",
+      "confirm_subscription_html_page"
+    ]
+  },
+  "196": {
+    "label": "JS-Managed Portal for Rail Flyout",
+    "size": 2,
+    "cohesion": 1.0,
+    "members": [
+      "docs_internal_admin_consolidation_log_flyout_portal",
+      "docs_internal_admin_consolidation_log_step4_followup_bugs"
+    ]
+  },
+  "197": {
+    "label": "Indirect Write Exposure via Shared Helpers",
+    "size": 2,
+    "cohesion": 1.0,
+    "members": [
+      "docs_internal_data_access_indirect_write_exposure",
+      "docs_internal_data_access_sql_statement_extraction"
+    ]
+  },
+  "198": {
+    "label": "stored-text.js",
+    "size": 2,
+    "cohesion": 1.0,
+    "members": [
+      "js_shared_stored_text",
+      "js_shared_stored_text_decodestoredtext"
+    ]
+  },
+  "199": {
+    "label": "sharp",
+    "size": 2,
+    "cohesion": 1.0,
+    "members": [
+      "package_dependencies_sharp",
+      "ref_sharp"
+    ]
+  },
+  "200": {
+    "label": "robots.txt",
+    "size": 2,
+    "cohesion": 1.0,
+    "members": [
+      "robots_txt_doc",
+      "robots_txt_sitemap"
+    ]
+  },
+  "201": {
+    "label": "POST /api/public/newsletter/unsubscribe",
+    "size": 2,
+    "cohesion": 1.0,
+    "members": [
+      "unsubscribe_html_endpoint",
+      "unsubscribe_html_page"
+    ]
+  },
+  "202": {
+    "label": "#privacyModalAdmin (privacy policy modal)",
+    "size": 1,
+    "cohesion": 1.0,
+    "members": [
+      "admin_privacymodaladmin"
+    ]
+  },
+  "203": {
+    "label": "#termsModalAdmin (terms modal)",
+    "size": 1,
+    "cohesion": 1.0,
+    "members": [
+      "admin_termsmodaladmin"
+    ]
+  },
+  "204": {
+    "label": "528 Inline Script Function Definitions",
+    "size": 1,
+    "cohesion": 1.0,
+    "members": [
+      "docs_internal_admin_html_map_528_function_definitions"
+    ]
+  },
+  "205": {
+    "label": "921 JS-Referenced DOM IDs",
+    "size": 1,
+    "cohesion": 1.0,
+    "members": [
+      "docs_internal_admin_html_map_921_js_referenced_ids"
+    ]
+  },
+  "206": {
+    "label": "apiCall Wrapper (211 call-sites)",
+    "size": 1,
+    "cohesion": 1.0,
+    "members": [
+      "docs_internal_admin_html_map_api_call_wrapper"
+    ]
+  },
+  "207": {
+    "label": "Dashboard Admin Section",
+    "size": 1,
+    "cohesion": 1.0,
+    "members": [
+      "docs_internal_admin_html_map_dashboard_section"
+    ]
+  },
+  "208": {
+    "label": "Client Pay by EFT panel (tracking drawer)",
+    "size": 1,
+    "cohesion": 1.0,
+    "members": [
+      "docs_internal_eft_payments_client_pay_panel"
+    ]
+  },
+  "209": {
+    "label": "google207adc441471668c.html (Google Search Console verification)",
+    "size": 1,
+    "cohesion": 1.0,
+    "members": [
+      "google207adc441471668c_doc"
+    ]
+  },
+  "210": {
+    "label": "util.js",
+    "size": 1,
+    "cohesion": 1.0,
+    "members": [
+      "js_admin_components_util"
+    ]
+  },
+  "211": {
+    "label": "drawer-kit.js",
+    "size": 1,
+    "cohesion": 1.0,
+    "members": [
+      "js_admin_drawer_kit"
+    ]
+  },
+  "212": {
+    "label": "policies.js",
+    "size": 1,
+    "cohesion": 1.0,
+    "members": [
+      "js_admin_policies"
+    ]
+  }
+}
