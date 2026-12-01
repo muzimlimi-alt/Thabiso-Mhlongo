@@ -134,6 +134,9 @@
 /* Shared layout helpers — previously used as class names with no CSS rule (standardization F1). */
 .um-search-wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
 .um-search-wrap .um-input-wrap { flex: 1 1 260px; }
+@media (max-width: 768px) {
+    .um-search-wrap .um-input-wrap { flex-basis: auto; }
+}
 .um-pagination-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .um-pagination-info { font-size: 12px; color: var(--atl-muted-dim); white-space: nowrap; }
 .um-pagination-btns .um-page-btn:disabled,
