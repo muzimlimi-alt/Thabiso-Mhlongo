@@ -322,10 +322,12 @@ code {
 .atl-tab-btn.active { color: var(--atl-amber); border-bottom-color: var(--atl-amber); }
 .atl-tab-btn:focus-visible { outline: 3px solid var(--atl-focus); outline-offset: 2px; }
 
-/* ── Mobile: single-row horizontal scroll with edge fades ── */
+/* ── Mobile: single-row horizontal scroll with arrow navigation ── */
 @media (max-width: 767px) {
-    .atl-tab-bar {
+    .atl-tab-wrap {
         position: relative;
+    }
+    .atl-tab-bar {
         flex-wrap: nowrap;
         overflow-x: auto;
         overflow-y: hidden;
@@ -334,18 +336,40 @@ code {
         scroll-behavior: smooth;
         gap: 0;
         padding-bottom: 0;
-        mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%);
-        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%);
     }
     .atl-tab-bar::-webkit-scrollbar { display: none; }
-    .atl-tab-bar.has-fade-l { --fade-l: 28px; }
-    .atl-tab-bar.has-fade-r { --fade-r: 28px; }
     .atl-tab-btn {
         flex: 0 0 auto;
         white-space: nowrap;
         font-size: 12px;
         padding: 10px 14px;
     }
+    .atl-tab-arrow {
+        display: none;
+        position: absolute;
+        top: 0;
+        bottom: 1px;
+        width: 28px;
+        z-index: 2;
+        border: none;
+        cursor: pointer;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        color: var(--atl-muted);
+        transition: color .15s, background .15s;
+        padding: 0;
+    }
+    .atl-tab-arrow--l {
+        left: 0;
+        background: linear-gradient(90deg, var(--atl-card) 55%, transparent);
+    }
+    .atl-tab-arrow--r {
+        right: 0;
+        background: linear-gradient(270deg, var(--atl-card) 55%, transparent);
+    }
+    .atl-tab-arrow.is-visible { display: flex; }
+    .atl-tab-arrow:active { color: var(--atl-amber); }
 }
 
 /* Banner Management Centre's inner Library/Preview/About toggle (Prompt 6) — visually cloned
@@ -367,12 +391,8 @@ code {
         flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden;
         -webkit-overflow-scrolling: touch; scrollbar-width: none; scroll-behavior: smooth;
         gap: 0;
-        mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%);
-        -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade-l, 0px), #000 calc(100% - var(--fade-r, 0px)), transparent 100%);
     }
     .bnr-view-bar::-webkit-scrollbar { display: none; }
-    .bnr-view-bar.has-fade-l { --fade-l: 28px; }
-    .bnr-view-bar.has-fade-r { --fade-r: 28px; }
     .bnr-view-btn { flex: 0 0 auto; white-space: nowrap; font-size: 12px; padding: 10px 14px; }
 }
 

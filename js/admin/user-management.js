@@ -44,13 +44,18 @@
     /* ================================================================
        TAB SWITCHING
     ================================================================ */
-    function _tabBarFade(bar) {
+    function _tabBarUpdateArrows(bar) {
         if (!bar) return;
+        var wrap = bar.closest('.atl-tab-wrap');
+        if (!wrap) return;
         var sl = bar.scrollLeft, sw = bar.scrollWidth, cw = bar.clientWidth;
-        bar.classList.toggle('has-fade-l', sl > 4);
-        bar.classList.toggle('has-fade-r', sl + cw < sw - 4);
+        var overflow = sw > cw + 2;
+        var arrowL = wrap.querySelector('.atl-tab-arrow--l');
+        var arrowR = wrap.querySelector('.atl-tab-arrow--r');
+        if (arrowL) arrowL.classList.toggle('is-visible', overflow && sl > 4);
+        if (arrowR) arrowR.classList.toggle('is-visible', overflow && sl + cw < sw - 4);
     }
-    window._tabBarFade = _tabBarFade;
+    window._tabBarFade = _tabBarUpdateArrows;
 
     function _scrollTabIntoView(btn) {
         var bar = btn.closest('.atl-tab-bar') || btn.closest('.bnr-view-bar');
@@ -61,16 +66,47 @@
         var tw = btn.offsetWidth;
         if (tl < 28) bar.scrollLeft += tl - 28;
         else if (tl + tw > bw - 28) bar.scrollLeft += (tl + tw) - (bw - 28);
-        _tabBarFade(bar);
+        _tabBarUpdateArrows(bar);
     }
     window._scrollTabIntoView = _scrollTabIntoView;
 
+    function _wrapTabBar(bar) {
+        if (bar.closest('.atl-tab-wrap')) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'atl-tab-wrap';
+        bar.parentNode.insertBefore(wrap, bar);
+        wrap.appendChild(bar);
+        var arrowL = document.createElement('button');
+        arrowL.type = 'button';
+        arrowL.className = 'atl-tab-arrow atl-tab-arrow--l';
+        arrowL.setAttribute('aria-label', 'Scroll tabs left');
+        arrowL.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+        arrowL.addEventListener('click', function() { bar.scrollLeft -= bar.clientWidth * 0.6; });
+        var arrowR = document.createElement('button');
+        arrowR.type = 'button';
+        arrowR.className = 'atl-tab-arrow atl-tab-arrow--r';
+        arrowR.setAttribute('aria-label', 'Scroll tabs right');
+        arrowR.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+        arrowR.addEventListener('click', function() { bar.scrollLeft += bar.clientWidth * 0.6; });
+        wrap.appendChild(arrowL);
+        wrap.appendChild(arrowR);
+    }
+
     function initTabScroll() {
-        qsa('.atl-tab-bar, .bnr-view-bar').forEach(function(bar) {
-            _tabBarFade(bar);
-            bar.addEventListener('scroll', function() { _tabBarFade(bar); }, { passive: true });
+        var isMobile = window.matchMedia('(max-width:767px)').matches;
+        qsa('.atl-tab-bar').forEach(function(bar) {
+            if (isMobile) _wrapTabBar(bar);
+            _tabBarUpdateArrows(bar);
+            bar.addEventListener('scroll', function() { _tabBarUpdateArrows(bar); }, { passive: true });
             var active = bar.querySelector('.active');
             if (active) setTimeout(function() { _scrollTabIntoView(active); }, 60);
+        });
+        window.addEventListener('resize', function() {
+            var nowMobile = window.matchMedia('(max-width:767px)').matches;
+            qsa('.atl-tab-bar').forEach(function(bar) {
+                if (nowMobile && !bar.closest('.atl-tab-wrap')) _wrapTabBar(bar);
+                _tabBarUpdateArrows(bar);
+            });
         });
     }
 
