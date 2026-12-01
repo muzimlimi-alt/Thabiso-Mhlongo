@@ -197,7 +197,7 @@ function resetFootprintForm() {
     editingFootprintId = null;
     $('#footprint-tab-history').hide();
     window.atlActivateDrawerTab('footprintDrawer', 'footprint-tab-edit');
-    $('#footprintDrawerTitle').html('<i class="fa-solid fa-earth-africa"></i> Add Country');
+    $('#footprintDrawerTitle').text('Add Country');
     $('#footprintSubmitBtn').html('<i class="fa-solid fa-plus-circle"></i> Add Country').prop('disabled', false);
 }
 window.resetFootprintForm = resetFootprintForm;
@@ -215,7 +215,7 @@ function openFootprintEditor(item) {
         $('#footprintFlagPreviewImg').attr('src', item.flag_image_path);
         $('#footprintFlagPreview').show();
     }
-    $('#footprintDrawerTitle').html('<i class="fa-solid fa-earth-africa"></i> Edit Country');
+    $('#footprintDrawerTitle').text('Edit Country');
     $('#footprintSubmitBtn').html('<i class="fa-solid fa-floppy-disk"></i> Update Country');
     $('#footprint-tab-history').show();
     if (window.loadChangeHistoryCard) window.loadChangeHistoryCard('footprintChangeHistoryList', 'footprint_countries', item.id);

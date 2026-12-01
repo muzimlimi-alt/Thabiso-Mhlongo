@@ -716,7 +716,7 @@
         $('#aclDisplayOrder').val('');
         $('#acl-tab-history').hide();
         if (window.atlActivateDrawerTab) window.atlActivateDrawerTab('aclDrawer', 'acl-tab-edit');
-        $('#aclDrawerTitle').html('<i class="fa-solid fa-award" aria-hidden="true"></i> Add Accolade');
+        $('#aclDrawerTitle').text('Add Accolade');
         $('#aclPublicPreview .acl-preview__detail').prop('open', false);
         setSubmitLabel();
         updateCounter();
@@ -744,7 +744,7 @@
             editor.media[k] = { path: item[k] || null, file: null, url: null };
             renderMedia(k);
         });
-        $('#aclDrawerTitle').html('<i class="fa-solid fa-award" aria-hidden="true"></i> Edit Accolade');
+        $('#aclDrawerTitle').text('Edit Accolade');
         setSubmitLabel();
         $('#acl-tab-history').show();
         if (window.loadChangeHistoryCard) window.loadChangeHistoryCard('aclChangeHistoryList', 'accolades', editor.id);

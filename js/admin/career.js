@@ -110,7 +110,7 @@ function resetCareerForm() {
     }
     $('#career-tab-history').hide();
     window.atlActivateDrawerTab('careerDrawer', 'career-tab-edit');
-    $('#careerDrawerTitle').html('<i class="fa-solid fa-star"></i> Add Highlight');
+    $('#careerDrawerTitle').text('Add Highlight');
     $('#careerSubmitBtn').html('<i class="fa-solid fa-plus-circle"></i> Add Highlight').prop('disabled', false);
 }
 
@@ -152,7 +152,7 @@ function applyCareerToEditor(item) {
     } else {
         $('#careerPosterPreview').hide(); $('#careerPosterPreviewImg').attr('src', '');
     }
-    $('#careerDrawerTitle').html('<i class="fa-solid fa-star"></i> Edit Highlight');
+    $('#careerDrawerTitle').text('Edit Highlight');
     $('#careerSubmitBtn').html('<i class="fa-solid fa-floppy-disk"></i> Update Highlight').prop('disabled', false);
     $('#career-tab-history').show();
     if (window.loadChangeHistoryCard) window.loadChangeHistoryCard('careerChangeHistoryList', 'career_highlights', item.id);

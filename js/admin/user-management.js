@@ -386,7 +386,7 @@
         if (qs('#umNewUserStatus')) qs('#umNewUserStatus').value = '1';
         if (itiUmPhone && typeof itiUmPhone.setNumber === 'function') itiUmPhone.setNumber('');
         else if (qs('#umNewUserPhone')) qs('#umNewUserPhone').value = '';
-        var fb = qs('#umAddUserFeedback'); if (fb) { fb.className = 'um-feedback'; fb.textContent = ''; }
+        if (window.dkMessage) dkMessage('#umAddUserFeedback', '', '');
         umRenderStrength('', ['#umDSeg1', '#umDSeg2', '#umDSeg3', '#umDSeg4'], '#umDStrengthLabel');
         umClearUserFieldErrs();
     }
@@ -437,6 +437,7 @@
         var submitBtn   = qs('#umAddUserSubmit');
 
         umResetDrawer();
+        loadAndPopulateRoles();
 
         if (user) {
             // Edit mode: admin may optionally set a new password; show the password field + tips.
@@ -444,7 +445,9 @@
             if (pwdTips) pwdTips.style.display = '';
             if (inviteNote) inviteNote.style.display = 'none';
             if (idField) idField.value = user.id;
-            if (title) title.innerHTML = '<i class="fa-solid fa-user-pen"></i> Edit Admin Account';
+            if (title) title.textContent = 'Edit Admin Account';
+            var dkIcon = drawer && drawer.querySelector('.dk-icon');
+            if (dkIcon) dkIcon.innerHTML = '<i class="fa-solid fa-user-pen"></i>';
             if (qs('#umNewUserEmail')) qs('#umNewUserEmail').value = user.email || '';
             if (qs('#umNewUserFullName')) qs('#umNewUserFullName').value = window.decodeStoredText(user.full_name || '');
             var roleSel = qs('#umNewUserRole');
@@ -489,7 +492,9 @@
             if (pwdTips) pwdTips.style.display = 'none';
             if (inviteNote) inviteNote.style.display = 'flex';
             if (idField) idField.value = '';
-            if (title) title.innerHTML = '<i class="fa-solid fa-user-plus"></i> Create New Admin Account';
+            if (title) title.textContent = 'Create New Admin Account';
+            var dkIconC = drawer && drawer.querySelector('.dk-icon');
+            if (dkIconC) dkIconC.innerHTML = '<i class="fa-solid fa-user-plus"></i>';
             if (statusGroup) statusGroup.style.display = 'none';
             if (pwdLabel) pwdLabel.textContent = 'Password';
             if (pwdInput) pwdInput.placeholder = 'Minimum 8 characters';
@@ -547,7 +552,6 @@
 
         /* Add/Edit User form — POST when create, PUT when editing */
         var addForm = qs('#umAddUserForm');
-        var addFb   = qs('#umAddUserFeedback');
         if (addForm) {
             [['#umNewUserEmail','#errNewUserEmail'],['#umNewUserFullName','#errNewUserFullName'],['#umNewUserPhone','#errNewUserPhone'],['#umNewUserPwd','#errNewUserPwd']].forEach(function(pair){
                 var inp = qs(pair[0]);
@@ -573,7 +577,7 @@
                 if (!phone) { umSetFieldErr('#errNewUserPhone', 'Phone number is required.'); bad = true; }
                 // Create uses the emailed invitation (no admin-set password); only edit may set one.
                 if (isEdit && password && password.length < 8) { umSetFieldErr('#errNewUserPwd', 'Password must be at least 8 characters.'); bad = true; }
-                if (bad) { showFeedback(addFb, 'Please fix the highlighted fields.', 'error'); return; }
+                if (bad) { if (window.dkMessage) dkMessage('#umAddUserFeedback', 'bad', 'Please fix the highlighted fields.'); return; }
 
                 var payload = { email: email, full_name: fullName, phone: phone, role: role };
                 if (isEdit && password) payload.password = password;
@@ -605,12 +609,12 @@
                             if (window.notificationService) window.notificationService.showInfo('User created', 'But the invitation email could not be sent. Use “Resend invite” on their row.');
                         }
                     } else {
-                        showFeedback(addFb, '✗ ' + ((data && data.message) || (isEdit ? 'Failed to update user.' : 'Failed to create user.')), 'error');
+                        if (window.dkMessage) dkMessage('#umAddUserFeedback', 'bad', (data && data.message) || (isEdit ? 'Failed to update user.' : 'Failed to create user.'));
                     }
                 } catch (err) {
                     // apiCall already surfaced a toast and handled 401 re-login; mirror to the inline banner otherwise.
                     if (!err || err.message !== 'Session expired. Please log in.') {
-                        showFeedback(addFb, '✗ ' + String((err && err.message) || 'Network error. Please try again.').replace(/^API Error:\s*/, ''), 'error');
+                        if (window.dkMessage) dkMessage('#umAddUserFeedback', 'bad', String((err && err.message) || 'Network error. Please try again.').replace(/^API Error:\s*/, ''));
                     }
                 } finally {
                     if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origHtml; }

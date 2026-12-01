@@ -164,7 +164,7 @@ function resetGalleryForm() {
     galleryEditId = null;
     $('#gallery-tab-history').hide();
     window.atlActivateDrawerTab('galleryDrawer', 'gallery-tab-edit');
-    $('#galleryDrawerTitle').html('<i class="fa-solid fa-images"></i> Add Media');
+    $('#galleryDrawerTitle').text('Add Media');
     $('#submitBtn').html('<i class="fa-solid fa-plus-circle"></i> Add to Gallery').prop('disabled', false);
 }
 function applyGalleryToEditor(item) {
@@ -180,7 +180,7 @@ function applyGalleryToEditor(item) {
     }
     if (item.image_path) { $('#galleryPreviewImg').attr('src', item.image_path); $('#galleryPreview').show(); }
     else { $('#galleryPreview').hide(); $('#galleryPreviewImg').attr('src', ''); }
-    $('#galleryDrawerTitle').html('<i class="fa-solid fa-images"></i> Edit Media');
+    $('#galleryDrawerTitle').text('Edit Media');
     $('#submitBtn').html('<i class="fa-solid fa-floppy-disk"></i> Update Media').prop('disabled', false);
     $('#gallery-tab-history').show();
     if (window.loadChangeHistoryCard) window.loadChangeHistoryCard('galleryChangeHistoryList', 'gallery_images', item.id);

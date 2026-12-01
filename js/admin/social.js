@@ -96,7 +96,7 @@ window.openSocialLinkDrawer = function() {
     $('#socActive').prop('checked', true);
     $('#socActiveLabel').text('Active (visible on site)');
     $('#socialIconSubmitBtn').html('<i class="fa-solid fa-plus-circle"></i> Add Social Link');
-    $('#socialLinkDrawerTitle').html('<i class="fa-solid fa-at"></i> Add Social Link');
+    $('#socialLinkDrawerTitle').text('Add Social Link');
     openAtlDrawer('socialLinkDrawer');
 };
 
@@ -166,7 +166,7 @@ $(document).on('click', '.edit-social-action', function(e) {
     $('#socActiveLabel').text(item.is_active != 0 ? 'Active (visible on site)' : 'Inactive (hidden)');
 
     $('#socialIconSubmitBtn').html('<i class="fa-solid fa-floppy-disk"></i> Update Social Link');
-    $('#socialLinkDrawerTitle').html('<i class="fa-solid fa-at"></i> Edit Social Link');
+    $('#socialLinkDrawerTitle').text('Edit Social Link');
     openAtlDrawer('socialLinkDrawer');
     $('#socUrl').focus();
 });
@@ -323,7 +323,7 @@ window.openSocialEmbedDrawer = function() {
     $('#embedActive').prop('checked', true);
     $('#embedActiveLabel').text('Active (visible on site)');
     $('#socialEmbedSaveBtn').html('<i class="fa-solid fa-plus-circle"></i> Add Media Embed');
-    $('#socialEmbedDrawerTitle').html('<i class="fa-solid fa-code"></i> Add Media Embed');
+    $('#socialEmbedDrawerTitle').text('Add Media Embed');
     openAtlDrawer('socialEmbedDrawer');
 };
 
@@ -638,7 +638,7 @@ $(document).on('click', '.edit-embed-action', function(e) {
     setEmbedShowOptions(editMeta && editMeta.display);
 
     $('#socialEmbedSaveBtn').html('<i class="fa-solid fa-floppy-disk"></i> Update Media Embed');
-    $('#socialEmbedDrawerTitle').html('<i class="fa-solid fa-code"></i> Edit Media Embed');
+    $('#socialEmbedDrawerTitle').text('Edit Media Embed');
     openAtlDrawer('socialEmbedDrawer');
     $('#embedUrlCode').focus();
 });

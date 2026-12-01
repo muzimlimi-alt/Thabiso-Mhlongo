@@ -550,7 +550,7 @@ function applyEventToEditor(item) {
         $('#eventsGcalLinkBadge').hide();
     }
     $('#eventsGcalSync').prop('checked', true);
-    $('#evtDrawerTitle').html('<i class="fa-solid fa-pen-to-square"></i> Edit Event');
+    $('#evtDrawerTitle').text('Edit Event');
     $('#eventsSubmitBtn').html('<i class="fa-solid fa-pen-to-square"></i> Update Event');
     if (item.event_status !== 'cancelled') {
         $('#evtCancelEventBtn').show().off('click.evtcancel').on('click.evtcancel', function() {
@@ -587,7 +587,7 @@ function resetEventForm() {
     $('#evt-tab-history').hide();
     $('#evt-tab-tickets').hide();
     window.atlActivateDrawerTab('evtDrawer', 'evt-tab-edit');
-    $('#evtDrawerTitle').html('<i class="fa-solid fa-calendar-plus"></i> New Event');
+    $('#evtDrawerTitle').text('New Event');
 }
 
 // Add New Event button — Create mode

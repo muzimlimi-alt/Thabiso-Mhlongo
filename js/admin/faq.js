@@ -110,7 +110,7 @@
     /* ── drawer ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── */
     function openEditor(item) {
         state.editing = item ? item.id : null;
-        $('#faqDrawerTitle').empty().append('<i class="fa-solid fa-circle-question"></i> ').append(document.createTextNode(item ? 'Edit Question' : 'Add Question'));
+        $('#faqDrawerTitle').text(item ? 'Edit Question' : 'Add Question');
         $('#faqQuestion').val(item ? item.question : '');
         $('#faqAnswer').val(item ? item.answer : '');
         $('#faqCategory').val(item ? item.category : ($('#faqFilterCategory').val() || 'general'));

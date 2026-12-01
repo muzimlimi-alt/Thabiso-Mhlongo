@@ -173,7 +173,7 @@ function resetHomeForm() {
     homeEditId = null;
     $('#home-tab-history').hide();
     window.atlActivateDrawerTab('homeDrawer', 'home-tab-edit');
-    $('#homeDrawerTitle').html('<i class="fa-solid fa-film"></i> Add Slide');
+    $('#homeDrawerTitle').text('Add Slide');
     $('#homeSubmitBtn').html('<i class="fas fa-plus-circle"></i> Add to Slider').prop('disabled', false);
 }
 function applyHomeToEditor(item) {
@@ -184,7 +184,7 @@ function applyHomeToEditor(item) {
     var t = document.getElementById('homeUploadText'); if (t) t.textContent = 'Upload a new image to replace';
     if (item.url) { $('#homePreviewImg').attr('src', item.url); $('#homePreview').show(); }
     else { $('#homePreview').hide(); $('#homePreviewImg').attr('src', ''); }
-    $('#homeDrawerTitle').html('<i class="fa-solid fa-film"></i> Edit Slide');
+    $('#homeDrawerTitle').text('Edit Slide');
     $('#homeSubmitBtn').html('<i class="fas fa-floppy-disk"></i> Update Slide').prop('disabled', false);
     $('#home-tab-history').show();
     if (window.loadChangeHistoryCard) window.loadChangeHistoryCard('homeChangeHistoryList', 'home_slider', item.id);

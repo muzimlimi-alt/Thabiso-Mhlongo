@@ -36,9 +36,14 @@
 .atl-drawer--dk .atl-drawer__header { padding: var(--atl-sp-md) var(--atl-sp-lg); min-height: 72px; }
 .atl-drawer--dk .atl-drawer__footer { padding-left: var(--atl-sp-lg); padding-right: var(--atl-sp-lg); }
 
-/* A wrapper whose children are cards (a drawer whose content is written by JavaScript): same rhythm as the body itself. */
-.dk-stack { display: flex; flex-direction: column; gap: var(--atl-sp-md); }
-.dk-stack > * { flex: none; }
+/* A wrapper whose children are cards (a drawer whose content is written by JavaScript): same rhythm as the body itself.
+   Forms and tab-panels that wrap dk-cards/panels inherit the same flex gap so the spacing stays consistent. */
+.dk-stack,
+.atl-drawer--dk .atl-drawer__body > form,
+.atl-drawer--dk .dv-panel > form { display: flex; flex-direction: column; gap: var(--atl-sp-md); }
+.dk-stack > *,
+.atl-drawer--dk .atl-drawer__body > form > *,
+.atl-drawer--dk .dv-panel > form > * { flex: none; }
 
 /* Header: icon tile + serif title (+ optional subtitle) on the left, round close button on the right. */
 .dk-head { display: flex; align-items: center; gap: var(--atl-sp-md); min-width: 0; }
@@ -184,6 +189,11 @@ body.admin-body .atl-drawer--dk .dk-label .dk-hint { font-size: 12px !important;
 body.admin-body .atl-drawer--dk .dk-label .atl-req { color: var(--atl-required) !important; }
 body.admin-body .atl-drawer--dk label.dk-check { font-size: 13px !important; font-weight: 400 !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--atl-ink) !important; }
 body.admin-body .atl-drawer--dk .dk-field__row label.atl-btn { font-size: 13px !important; font-weight: 600 !important; text-transform: none !important; letter-spacing: 0 !important; color: var(--atl-ink) !important; cursor: pointer; margin: 0; }
+/* intl-tel-input inside a dk-field: the wrapper needs full width; the input needs extra left padding to clear the flag + dial code. */
+.atl-drawer--dk .dk-field .iti { width: 100%; }
+body.admin-body .atl-drawer--dk .dk-field .iti.iti--separate-dial-code input.atl-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]) {
+    padding-left: 88px !important;
+}
 /* Read-only fields. The admin dims every readonly input to 60% (07-components.css `input[readonly]`). A date picker's field is readonly too (flatpickr: you pick, you do not
    type), so it would look disabled. Pickers stay fully opaque; only a COMPUTED field (Total km) gets the read-only look: muted text on the raised surface. */
 body.admin-body .atl-drawer--dk .dk-field input.flatpickr-input[readonly] { opacity: 1 !important; cursor: pointer !important; }

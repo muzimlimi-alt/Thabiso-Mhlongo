@@ -1,0 +1,746 @@
+{
+  "lib/abandoned-booking-email.js": {
+    "mtime": 1794660514.9614348,
+    "seen": 1796096765.0996628,
+    "ast_hash": "62b58fd8fd4910ae3919ae3fbb1a0f26",
+    "semantic_hash": "62b58fd8fd4910ae3919ae3fbb1a0f26"
+  },
+  "lib/abandoned-booking-jobs.js": {
+    "mtime": 1794660514.9644344,
+    "seen": 1796096765.0996864,
+    "ast_hash": "0f4ebe59a1484617aea6019c815e57fa",
+    "semantic_hash": "0f4ebe59a1484617aea6019c815e57fa"
+  },
+  "lib/accolades.js": {
+    "mtime": 1794660514.9707544,
+    "seen": 1796096765.0996943,
+    "ast_hash": "3db9a4559b2ec50012bc3bf29e5aee8c",
+    "semantic_hash": "3db9a4559b2ec50012bc3bf29e5aee8c"
+  },
+  "lib/actor.js": {
+    "mtime": 1790507138.0,
+    "seen": 1796096765.0997002,
+    "ast_hash": "1b73f5456639fb7bf688a0ebba5ce4b0",
+    "semantic_hash": "1b73f5456639fb7bf688a0ebba5ce4b0"
+  },
+  "lib/admin-page-render.js": {
+    "mtime": 1795446436.1191769,
+    "seen": 1796096765.0997047,
+    "ast_hash": "57658b919a0de7e9cceb93460231c21f",
+    "semantic_hash": "57658b919a0de7e9cceb93460231c21f"
+  },
+  "lib/admin-users.js": {
+    "mtime": 1794660514.973742,
+    "seen": 1796096765.0997097,
+    "ast_hash": "4e189d2a28d5410c4df60ca064318561",
+    "semantic_hash": "4e189d2a28d5410c4df60ca064318561"
+  },
+  "lib/analytics-daily-rollup.js": {
+    "mtime": 1794660514.977742,
+    "seen": 1796096765.0997148,
+    "ast_hash": "26c4987f799f37b5a54f2799795bcfc7",
+    "semantic_hash": "26c4987f799f37b5a54f2799795bcfc7"
+  },
+  "lib/approved-quote.js": {
+    "mtime": 1794660514.9787433,
+    "seen": 1796096765.0997193,
+    "ast_hash": "0d1cb0fd1158ccf4307fc84c0c3b8a41",
+    "semantic_hash": "0d1cb0fd1158ccf4307fc84c0c3b8a41"
+  },
+  "lib/audit-log.js": {
+    "mtime": 1790507138.0,
+    "seen": 1796096765.0997236,
+    "ast_hash": "c407b1caf78ab25ef7f9dbb34c631a72",
+    "semantic_hash": "c407b1caf78ab25ef7f9dbb34c631a72"
+  },
+  "lib/background-clerk.js": {
+    "mtime": 1794660514.9817443,
+    "seen": 1796096765.0997279,
+    "ast_hash": "1e04e3330e2a392328920d4fb72bee79",
+    "semantic_hash": "1e04e3330e2a392328920d4fb72bee79"
+  },
+  "lib/booking-adjustments.js": {
+    "mtime": 1794660514.985355,
+    "seen": 1796096765.0997322,
+    "ast_hash": "703c76a700c9e187827bffa5ada628d3",
+    "semantic_hash": "703c76a700c9e187827bffa5ada628d3"
+  },
+  "lib/booking-amounts.js": {
+    "mtime": 1794660514.9874732,
+    "seen": 1796096765.099738,
+    "ast_hash": "e6b7a5c105de3cfd98ee864fbfa759d7",
+    "semantic_hash": "e6b7a5c105de3cfd98ee864fbfa759d7"
+  },
+  "lib/booking-cancellation-email.js": {
+    "mtime": 1794660514.9904718,
+    "seen": 1796096765.099742,
+    "ast_hash": "d69a774cc2e70b53eb9cdf5cb7d7bb6e",
+    "semantic_hash": "d69a774cc2e70b53eb9cdf5cb7d7bb6e"
+  },
+  "lib/booking-config.js": {
+    "mtime": 1790507138.0,
+    "seen": 1796096765.0997465,
+    "ast_hash": "24d4dc1d564e3b6de417912e15298b7a",
+    "semantic_hash": "24d4dc1d564e3b6de417912e15298b7a"
+  },
+  "lib/booking-lines.js": {
+    "mtime": 1794660514.992474,
+    "seen": 1796096765.099751,
+    "ast_hash": "b34bfbb0c073e8789f8a9a8516cfc9e2",
+    "semantic_hash": "b34bfbb0c073e8789f8a9a8516cfc9e2"
+  },
+  "lib/booking-notifications.js": {
+    "mtime": 1796072815.0601678,
+    "seen": 1796096765.0997555,
+    "ast_hash": "5ad2179ed5be9136764ba33c20dc7a17",
+    "semantic_hash": "5ad2179ed5be9136764ba33c20dc7a17"
+  },
+  "lib/booking-policy.js": {
+    "mtime": 1790507138.0,
+    "seen": 1796096765.0997603,
+    "ast_hash": "fa0b3dc64f5e0f9e32d4ba509b23d091",
+    "semantic_hash": "fa0b3dc64f5e0f9e32d4ba509b23d091"
+  },
+  "lib/booking-reschedule.js": {
+    "mtime": 1794660515.0050335,
+    "seen": 1796096765.099765,
+    "ast_hash": "04944c7a171857bad4686b2d9ce7d405",
+    "semantic_hash": "04944c7a171857bad4686b2d9ce7d405"
+  },
+  "lib/booking-status.js": {
+    "mtime": 1794660515.009031,
+    "seen": 1796096765.099769,
+    "ast_hash": "e44d2c2e0da3db9f3c497dd86440496d",
+    "semantic_hash": "e44d2c2e0da3db9f3c497dd86440496d"
+  },
+  "lib/booking-tracking.js": {
+    "mtime": 1794660515.0120325,
+    "seen": 1796096765.0997732,
+    "ast_hash": "d0bd97d6054ddd86dca7087ba5019368",
+    "semantic_hash": "d0bd97d6054ddd86dca7087ba5019368"
+  },
+  "lib/business-profile-core.js": {
+    "mtime": 1794660515.0140302,
+    "seen": 1796096765.099778,
+    "ast_hash": "a07ef51e4135b8f26e7104c769c35401",
+    "semantic_hash": "a07ef51e4135b8f26e7104c769c35401"
+  },
+  "lib/business-profile-schema.js": {
+    "mtime": 1794660515.0160313,
+    "seen": 1796096765.099782,
+    "ast_hash": "5f91c2443cb180f28952bed301dcfb24",
+    "semantic_hash": "5f91c2443cb180f28952bed301dcfb24"
+  },
+  "lib/business-profile.js": {
+    "mtime": 1794660515.0190365,
+    "seen": 1796096765.099791,
+    "ast_hash": "b2c9e26076d2093826231bf9a5160a06",
+    "semantic_hash": "b2c9e26076d2093826231bf9a5160a06"
+  },
+  "lib/calendar-blocking.js": {
+    "mtime": 1794660515.022041,
+    "seen": 1796096765.099796,
+    "ast_hash": "65f91dbfde10511dcbecf36f4772964f",
+    "semantic_hash": "65f91dbfde10511dcbecf36f4772964f"
+  },
+  "lib/calendar-m365-model.js": {
+    "mtime": 1794660515.0240333,
+    "seen": 1796096765.0998003,
+    "ast_hash": "8900aa2fb89982eeea418b17ad190da1",
+    "semantic_hash": "8900aa2fb89982eeea418b17ad190da1"
+  },
+  "lib/calendar-m365.js": {
+    "mtime": 1794660515.027032,
+    "seen": 1796096765.0998056,
+    "ast_hash": "027265a5bcd2c07426e3038eda9b20e5",
+    "semantic_hash": "027265a5bcd2c07426e3038eda9b20e5"
+  },
+  "lib/calendar-sync.js": {
+    "mtime": 1794660515.0300324,
+    "seen": 1796096765.0998113,
+    "ast_hash": "e531a912723121b037025128d2e32bf7",
+    "semantic_hash": "e531a912723121b037025128d2e32bf7"
+  },
+  "lib/cancellation-refund.js": {
+    "mtime": 1790507138.0,
+    "seen": 1796096765.0998168,
+    "ast_hash": "e33591c5754fe823d437d013c94c2f35",
+    "semantic_hash": "e33591c5754fe823d437d013c94c2f35"
+  },
+  "lib/client-venue.js": {
+    "mtime": 1796072350.9312127,
+    "seen": 1796096765.099821,
+    "ast_hash": "fbbce8418a3f582e22d6c19076974b2f",
+    "semantic_hash": "fbbce8418a3f582e22d6c19076974b2f"
+  },
+  "lib/cloudflare-analytics.js": {
+    "mtime": 1794660515.0404155,
+    "seen": 1796096765.099825,
+    "ast_hash": "c7190816b65bf5917611a0f67a4e838e",
+    "semantic_hash": "c7190816b65bf5917611a0f67a4e838e"
+  },
+  "lib/compliance-monitor.js": {
+    "mtime": 1794660515.0424113,
+    "seen": 1796096765.0998292,
+    "ast_hash": "60b362fd69147e1b13a47e36799c1ce8",
+    "semantic_hash": "60b362fd69147e1b13a47e36799c1ce8"
+  },
+  "lib/contact-intake.js": {
+    "mtime": 1794660515.04741,
+    "seen": 1796096765.0998333,
+    "ast_hash": "27d2e99707a89e37722c9d7cec29287b",
+    "semantic_hash": "27d2e99707a89e37722c9d7cec29287b"
+  },
+  "lib/contact-validation.js": {
+    "mtime": 1792095411.0,
+    "seen": 1796096765.0998383,
+    "ast_hash": "18d3a6f31b4e3ecafd1d5a208ae5d0d5",
+    "semantic_hash": "18d3a6f31b4e3ecafd1d5a208ae5d0d5"
+  },
+  "lib/contracts.js": {
+    "mtime": 1796072697.5314453,
+    "seen": 1796096765.0998423,
+    "ast_hash": "44a28fee0597584b3add47834ddfb285",
+    "semantic_hash": "44a28fee0597584b3add47834ddfb285"
+  },
+  "lib/data-retention-caretaker.js": {
+    "mtime": 1794660515.0594134,
+    "seen": 1796096765.0998461,
+    "ast_hash": "723f2a14df2eda55fb6b4be5662649e1",
+    "semantic_hash": "723f2a14df2eda55fb6b4be5662649e1"
+  },
+  "lib/db-helpers.js": {
+    "mtime": 1790507138.0,
+    "seen": 1796096765.09985,
+    "ast_hash": "9e24c31fe25cc134ae383585dbe6ea33",
+    "semantic_hash": "9e24c31fe25cc134ae383585dbe6ea33"
+  },
+  "lib/db-transaction.js": {
+    "mtime": 1790507138.0,
+    "seen": 1796096765.0998538,
+    "ast_hash": "6fdf81d112fc2e172c085b9f81c3b925",
+    "semantic_hash": "6fdf81d112fc2e172c085b9f81c3b925"
+  },
+  "lib/deposit-balance-reminder-job.js": {
+    "mtime": 1794660515.0624132,
+    "seen": 1796096765.0998583,
+    "ast_hash": "02e7ea75766bd60a0a364f1db674ddac",
+    "semantic_hash": "02e7ea75766bd60a0a364f1db674ddac"
+  },
+  "lib/direct-emails.js": {
+    "mtime": 1792124610.0,
+    "seen": 1796096765.0998623,
+    "ast_hash": "f06ef8d661d0935de1531585ce5b8c49",
+    "semantic_hash": "f06ef8d661d0935de1531585ce5b8c49"
+  },
+  "lib/document-totals.js": {
+    "mtime": 1794660515.0654125,
+    "seen": 1796096765.099866,
+    "ast_hash": "265287bab0a3879f23bf74e09baec8b5",
+    "semantic_hash": "265287bab0a3879f23bf74e09baec8b5"
+  },
+  "lib/eft-approval.js": {
+    "mtime": 1794660515.068508,
+    "seen": 1796096765.0998695,
+    "ast_hash": "92604021271ed8d3c1c497c0cd037b29",
+    "semantic_hash": "92604021271ed8d3c1c497c0cd037b29"
+  },
+  "lib/eft-core.js": {
+    "mtime": 1794660515.0708158,
+    "seen": 1796096765.0998738,
+    "ast_hash": "a2bbf193fcba1f7566507221d93411d4",
+    "semantic_hash": "a2bbf193fcba1f7566507221d93411d4"
+  },
+  "lib/eft-notifications.js": {
+    "mtime": 1794660515.071815,
+    "seen": 1796096765.0998783,
+    "ast_hash": "2aef66b8fec49fac17f7cd9098bfb657",
+    "semantic_hash": "2aef66b8fec49fac17f7cd9098bfb657"
+  },
+  "lib/eft.js": {
+    "mtime": 1794660515.0738175,
+    "seen": 1796096765.0998867,
+    "ast_hash": "453f6ef1267f73f8084b9672559d9c20",
+    "semantic_hash": "453f6ef1267f73f8084b9672559d9c20"
+  },
+  "lib/email-context.js": {
+    "mtime": 1790507138.0,
+    "seen": 1796096765.0998912,
+    "ast_hash": "7a7559bb7a10cb10598ed6a8279beda2",
+    "semantic_hash": "7a7559bb7a10cb10598ed6a8279beda2"
+  },
+  "lib/email-escape.js": {
+    "mtime": 1791750873.0,
+    "seen": 1796096765.0998948,
+    "ast_hash": "bae6ad0f3991f58ed982376f06637904",
+    "semantic_hash": "bae6ad0f3991f58ed982376f06637904"
+  },
+  "lib/event-reminder-job.js": {
+    "mtime": 1794660515.0768154,
+    "seen": 1796096765.099898,
+    "ast_hash": "f8bc2b0fe49d1d331b63619785ce64e1",
+    "semantic_hash": "f8bc2b0fe49d1d331b63619785ce64e1"
+  },
+  "lib/faq-schema.js": {
+    "mtime": 1794857356.76185,
+    "seen": 1796096765.099902,
+    "ast_hash": "d7862c28c53ae83aea6c34171121b74d",
+    "semantic_hash": "d7862c28c53ae83aea6c34171121b74d"
+  },
+  "lib/faq.js": {
+    "mtime": 1794660515.0808165,
+    "seen": 1796096765.0999062,
+    "ast_hash": "e062f0e6d60683a18ee7fd0e18e7ad50",
+    "semantic_hash": "e062f0e6d60683a18ee7fd0e18e7ad50"
+  },
+  "lib/google-calendar.js": {
+    "mtime": 1794660515.0856261,
+    "seen": 1796096765.0999103,
+    "ast_hash": "7dc0073cf1d5f8e0c3c632c768de7a4a",
+    "semantic_hash": "7dc0073cf1d5f8e0c3c632c768de7a4a"
+  },
+  "lib/google-config.js": {
+    "mtime": 1794660515.0877626,
+    "seen": 1796096765.099914,
+    "ast_hash": "8309beb22ac8daf4b3425d640ab6d0ec",
+    "semantic_hash": "8309beb22ac8daf4b3425d640ab6d0ec"
+  },
+  "lib/homepage-content.js": {
+    "mtime": 1795526558.6615455,
+    "seen": 1796096765.0999181,
+    "ast_hash": "bb8d089ac5e9a918868903cd1d72cd59",
+    "semantic_hash": "bb8d089ac5e9a918868903cd1d72cd59"
+  },
+  "lib/homepage-render.js": {
+    "mtime": 1795526597.35218,
+    "seen": 1796096765.099923,
+    "ast_hash": "dbee726ef2458c285ae66eb5a78de304",
+    "semantic_hash": "dbee726ef2458c285ae66eb5a78de304"
+  },
+  "lib/homepage-service-cards.js": {
+    "mtime": 1794660515.093091,
+    "seen": 1796096765.0999277,
+    "ast_hash": "8d0db85b96d2c3be3aa2c8719db1c5a6",
+    "semantic_hash": "8d0db85b96d2c3be3aa2c8719db1c5a6"
+  },
+  "lib/html-sanitize.js": {
+    "mtime": 1794660515.0960937,
+    "seen": 1796096765.0999317,
+    "ast_hash": "5b918851619be6672562fe9486e9cb3d",
+    "semantic_hash": "5b918851619be6672562fe9486e9cb3d"
+  },
+  "lib/image-optimize.js": {
+    "mtime": 1794660515.0980923,
+    "seen": 1796096765.0999358,
+    "ast_hash": "ec7f3d68ec6d06e5e6c7fa8f2ca4fa39",
+    "semantic_hash": "ec7f3d68ec6d06e5e6c7fa8f2ca4fa39"
+  },
+  "lib/inbox-sync.js": {
+    "mtime": 1794660515.1028557,
+    "seen": 1796096765.0999396,
+    "ast_hash": "0adaa1934dcc111a0fc99e20de685507",
+    "semantic_hash": "0adaa1934dcc111a0fc99e20de685507"
+  },
+  "lib/inquiry-messages.js": {
+    "mtime": 1794660515.1058555,
+    "seen": 1796096765.0999436,
+    "ast_hash": "fd3d16721475d266f97ed848d30e9cc6",
+    "semantic_hash": "fd3d16721475d266f97ed848d30e9cc6"
+  },
+  "lib/insights-range.js": {
+    "mtime": 1794660515.107854,
+    "seen": 1796096765.0999477,
+    "ast_hash": "6113b76bc10f953346133807039f7233",
+    "semantic_hash": "6113b76bc10f953346133807039f7233"
+  },
+  "lib/insights.js": {
+    "mtime": 1794857356.7658534,
+    "seen": 1796096765.0999525,
+    "ast_hash": "febf074205522bdbdcbaeb531c1f8d24",
+    "semantic_hash": "febf074205522bdbdcbaeb531c1f8d24"
+  },
+  "lib/invoice-email.js": {
+    "mtime": 1796072830.5401826,
+    "seen": 1796096765.0999563,
+    "ast_hash": "2482c8cf509103cfb9ab639ba75b0fcb",
+    "semantic_hash": "2482c8cf509103cfb9ab639ba75b0fcb"
+  },
+  "lib/invoice-pre-due-reminder-job.js": {
+    "mtime": 1794660515.1158552,
+    "seen": 1796096765.0999608,
+    "ast_hash": "9d217bed51792e50288066eb5033b0e2",
+    "semantic_hash": "9d217bed51792e50288066eb5033b0e2"
+  },
+  "lib/invoicing.js": {
+    "mtime": 1796072645.5448723,
+    "seen": 1796096765.0999653,
+    "ast_hash": "5fe446062f6e3c1fbf55e3ae5263808a",
+    "semantic_hash": "5fe446062f6e3c1fbf55e3ae5263808a"
+  },
+  "lib/job-monitor.js": {
+    "mtime": 1794660515.1244304,
+    "seen": 1796096765.0999703,
+    "ast_hash": "7d09f6f64487e7b9f1e3376bcf6e8421",
+    "semantic_hash": "7d09f6f64487e7b9f1e3376bcf6e8421"
+  },
+  "lib/ledger-reconciliation-job.js": {
+    "mtime": 1794660515.1274335,
+    "seen": 1796096765.0999765,
+    "ast_hash": "a550d6548624935fae910bd4685ef33d",
+    "semantic_hash": "a550d6548624935fae910bd4685ef33d"
+  },
+  "lib/legal-pages.js": {
+    "mtime": 1794857345.8848755,
+    "seen": 1796096765.0999804,
+    "ast_hash": "93fb49aa9459d325c183573b7563aee8",
+    "semantic_hash": "93fb49aa9459d325c183573b7563aee8"
+  },
+  "lib/m365-graph.js": {
+    "mtime": 1794660515.1324337,
+    "seen": 1796096765.0999844,
+    "ast_hash": "2edda0e048794183340fb2e9e478b7e0",
+    "semantic_hash": "2edda0e048794183340fb2e9e478b7e0"
+  },
+  "lib/newsletter-birthday.js": {
+    "mtime": 1790507138.0,
+    "seen": 1796096765.0999901,
+    "ast_hash": "5ccc1ede5e969b2b5c212238dc33e436",
+    "semantic_hash": "5ccc1ede5e969b2b5c212238dc33e436"
+  },
+  "lib/newsletter-emails.js": {
+    "mtime": 1794660515.1374495,
+    "seen": 1796096765.0999951,
+    "ast_hash": "7e3d98c9b717b40700b2b9847e9ac7a2",
+    "semantic_hash": "7e3d98c9b717b40700b2b9847e9ac7a2"
+  },
+  "lib/newsletter-scheduling.js": {
+    "mtime": 1791671130.0,
+    "seen": 1796096765.0999994,
+    "ast_hash": "f997719d4dd743f324ddda203faf264f",
+    "semantic_hash": "f997719d4dd743f324ddda203faf264f"
+  },
+  "lib/notifications-schema.js": {
+    "mtime": 1794660515.139444,
+    "seen": 1796096765.1000035,
+    "ast_hash": "d9f200b9f00d3a67030595cd46c73a96",
+    "semantic_hash": "d9f200b9f00d3a67030595cd46c73a96"
+  },
+  "lib/notify-events.js": {
+    "mtime": 1794660515.141446,
+    "seen": 1796096765.1000078,
+    "ast_hash": "dc186baed69fba22d99949b1dd20bf3d",
+    "semantic_hash": "dc186baed69fba22d99949b1dd20bf3d"
+  },
+  "lib/notify-store.js": {
+    "mtime": 1794660515.143447,
+    "seen": 1796096765.1000123,
+    "ast_hash": "92bd85f622c7bd55499cb30cad12e68c",
+    "semantic_hash": "92bd85f622c7bd55499cb30cad12e68c"
+  },
+  "lib/notify.js": {
+    "mtime": 1794660515.1454678,
+    "seen": 1796096765.1000164,
+    "ast_hash": "6930b40f2b2c628eccc6e6c48618cf32",
+    "semantic_hash": "6930b40f2b2c628eccc6e6c48618cf32"
+  },
+  "lib/object-storage.js": {
+    "mtime": 1791671073.0,
+    "seen": 1796096765.100021,
+    "ast_hash": "089bfd70a97cefca7c567c3afbf830ca",
+    "semantic_hash": "089bfd70a97cefca7c567c3afbf830ca"
+  },
+  "lib/ops-monitor.js": {
+    "mtime": 1794660515.1474607,
+    "seen": 1796096765.1000264,
+    "ast_hash": "23b8946e3f41d793abb638015b7e8a23",
+    "semantic_hash": "23b8946e3f41d793abb638015b7e8a23"
+  },
+  "lib/overdue-flagging-sweep.js": {
+    "mtime": 1794660515.1519468,
+    "seen": 1796096765.100032,
+    "ast_hash": "2b167b6f0292304ce850bad580505b1b",
+    "semantic_hash": "2b167b6f0292304ce850bad580505b1b"
+  },
+  "lib/overdue-invoice-sweep-job.js": {
+    "mtime": 1794660515.1560667,
+    "seen": 1796096765.1000366,
+    "ast_hash": "d7443440652f33f4a0609686d4e8a38f",
+    "semantic_hash": "d7443440652f33f4a0609686d4e8a38f"
+  },
+  "lib/ozow-reconcile.js": {
+    "mtime": 1794865338.5716739,
+    "seen": 1796096765.1000416,
+    "ast_hash": "ec4724aef8c537d15f5b22b58337ef20",
+    "semantic_hash": "ec4724aef8c537d15f5b22b58337ef20"
+  },
+  "lib/ozow.js": {
+    "mtime": 1794862353.7369096,
+    "seen": 1796096765.100047,
+    "ast_hash": "14448d02b77f48e987b1057ec4e259fe",
+    "semantic_hash": "14448d02b77f48e987b1057ec4e259fe"
+  },
+  "lib/payfast-api.js": {
+    "mtime": 1794660515.1585803,
+    "seen": 1796096765.1000512,
+    "ast_hash": "a606a140492ef00ad703182ab37bb6fb",
+    "semantic_hash": "a606a140492ef00ad703182ab37bb6fb"
+  },
+  "lib/payfast-itn-checks.js": {
+    "mtime": 1794660515.160076,
+    "seen": 1796096765.1000566,
+    "ast_hash": "10a44ff737d6c6d661cd445cc01d4a0e",
+    "semantic_hash": "10a44ff737d6c6d661cd445cc01d4a0e"
+  },
+  "lib/payfast-pending-timeout-job.js": {
+    "mtime": 1794660515.1630926,
+    "seen": 1796096765.1000612,
+    "ast_hash": "a87c2b1fda4a9252d16bcacae79596a9",
+    "semantic_hash": "a87c2b1fda4a9252d16bcacae79596a9"
+  },
+  "lib/payfast-reconcile.js": {
+    "mtime": 1794660515.16609,
+    "seen": 1796096765.1000662,
+    "ast_hash": "f79a15f02acd61b81414b1f788acf968",
+    "semantic_hash": "f79a15f02acd61b81414b1f788acf968"
+  },
+  "lib/payfast-signature.js": {
+    "mtime": 1794660515.170898,
+    "seen": 1796096765.1000707,
+    "ast_hash": "b97b4273ff4cdd000fa9e0c62d44a2eb",
+    "semantic_hash": "b97b4273ff4cdd000fa9e0c62d44a2eb"
+  },
+  "lib/payment-plan.js": {
+    "mtime": 1794660515.1728961,
+    "seen": 1796096765.100075,
+    "ast_hash": "c5d4811617a7d35423b1167edb070a58",
+    "semantic_hash": "c5d4811617a7d35423b1167edb070a58"
+  },
+  "lib/payment-processing.js": {
+    "mtime": 1794660515.176899,
+    "seen": 1796096765.100086,
+    "ast_hash": "8121daadd6fc0ee76999af072b20b000",
+    "semantic_hash": "8121daadd6fc0ee76999af072b20b000"
+  },
+  "lib/payment-reminders.js": {
+    "mtime": 1794660515.1799,
+    "seen": 1796096765.1000912,
+    "ast_hash": "777f507d51c4b36984b819986ea7cd5b",
+    "semantic_hash": "777f507d51c4b36984b819986ea7cd5b"
+  },
+  "lib/places.js": {
+    "mtime": 1794660515.182898,
+    "seen": 1796096765.1000953,
+    "ast_hash": "1357d3be34ec2854e99875b7437cb424",
+    "semantic_hash": "1357d3be34ec2854e99875b7437cb424"
+  },
+  "lib/popia.js": {
+    "mtime": 1794660515.1887999,
+    "seen": 1796096765.1000998,
+    "ast_hash": "30c255efd6cfb482b0d5a88a1c5c0e06",
+    "semantic_hash": "30c255efd6cfb482b0d5a88a1c5c0e06"
+  },
+  "lib/post-event-followup-job.js": {
+    "mtime": 1794660515.1918035,
+    "seen": 1796096765.1001043,
+    "ast_hash": "dd35e911b497a703c1adc00b1f562bba",
+    "semantic_hash": "dd35e911b497a703c1adc00b1f562bba"
+  },
+  "lib/preloader-choice.js": {
+    "mtime": 1795446411.0325892,
+    "seen": 1796096765.100109,
+    "ast_hash": "362e25a36a3dd7ffe12ed8ca478b3062",
+    "semantic_hash": "362e25a36a3dd7ffe12ed8ca478b3062"
+  },
+  "lib/pricing-conditions.js": {
+    "mtime": 1794660515.197804,
+    "seen": 1796096765.1001132,
+    "ast_hash": "d8507d21e3c5a634d0618fb9e3f82e76",
+    "semantic_hash": "d8507d21e3c5a634d0618fb9e3f82e76"
+  },
+  "lib/queued-attachments.js": {
+    "mtime": 1792085294.0,
+    "seen": 1796096765.1001172,
+    "ast_hash": "3bcae238bcdb0a7a388469817c2f956c",
+    "semantic_hash": "3bcae238bcdb0a7a388469817c2f956c"
+  },
+  "lib/quote-follow-up-job.js": {
+    "mtime": 1794660515.2047117,
+    "seen": 1796096765.100122,
+    "ast_hash": "f69249fc5312615b99e3ddcd3fe39335",
+    "semantic_hash": "f69249fc5312615b99e3ddcd3fe39335"
+  },
+  "lib/rate-card-2026.js": {
+    "mtime": 1794660515.2067106,
+    "seen": 1796096765.1001258,
+    "ast_hash": "4084f32b8e85dbf21af0f510576028d4",
+    "semantic_hash": "4084f32b8e85dbf21af0f510576028d4"
+  },
+  "lib/rbac-engine.js": {
+    "mtime": 1795427505.1592495,
+    "seen": 1796096765.1001298,
+    "ast_hash": "460f77589bab8e292bd7ace81850e21c",
+    "semantic_hash": "460f77589bab8e292bd7ace81850e21c"
+  },
+  "lib/rbac-registry.js": {
+    "mtime": 1795495095.7910502,
+    "seen": 1796096765.1001341,
+    "ast_hash": "deb3aa67fdc391f36ef347a15338279e",
+    "semantic_hash": "deb3aa67fdc391f36ef347a15338279e"
+  },
+  "lib/rbac-schema.js": {
+    "mtime": 1795427263.4643874,
+    "seen": 1796096765.1001382,
+    "ast_hash": "ebbdb1882bfbc1a18d28e44aca83c4bf",
+    "semantic_hash": "ebbdb1882bfbc1a18d28e44aca83c4bf"
+  },
+  "lib/runtime-paths.js": {
+    "mtime": 1790620860.0,
+    "seen": 1796096765.100143,
+    "ast_hash": "dc7ea27e77accd8087a363881d0f7d48",
+    "semantic_hash": "dc7ea27e77accd8087a363881d0f7d48"
+  },
+  "lib/schedule-rebalance.js": {
+    "mtime": 1794660515.2077293,
+    "seen": 1796096765.1001472,
+    "ast_hash": "6f8ef2bc8c6b2fe4f87d726beaea980b",
+    "semantic_hash": "6f8ef2bc8c6b2fe4f87d726beaea980b"
+  },
+  "lib/scheduled-job-emails.js": {
+    "mtime": 1794660515.211726,
+    "seen": 1796096765.1001513,
+    "ast_hash": "1acb54dc27973f19ec3a639f39d0ddd9",
+    "semantic_hash": "1acb54dc27973f19ec3a639f39d0ddd9"
+  },
+  "lib/section-visibility.js": {
+    "mtime": 1794660515.2147257,
+    "seen": 1796096765.1001573,
+    "ast_hash": "4c5afb54a1ec32b7d4e5d59eea1f48bc",
+    "semantic_hash": "4c5afb54a1ec32b7d4e5d59eea1f48bc"
+  },
+  "lib/security-alerts.js": {
+    "mtime": 1794660515.2167249,
+    "seen": 1796096765.1001627,
+    "ast_hash": "5ae7c80747bb8f5599f469fe36ae94d7",
+    "semantic_hash": "5ae7c80747bb8f5599f469fe36ae94d7"
+  },
+  "lib/service-pricing.js": {
+    "mtime": 1794660515.219562,
+    "seen": 1796096765.1001701,
+    "ast_hash": "b73d086f2b95297bfb029b2ac07488dd",
+    "semantic_hash": "b73d086f2b95297bfb029b2ac07488dd"
+  },
+  "lib/smtp-config.js": {
+    "mtime": 1794660515.2240872,
+    "seen": 1796096765.1001825,
+    "ast_hash": "77392ca10a13e00eb2c53144288c152a",
+    "semantic_hash": "77392ca10a13e00eb2c53144288c152a"
+  },
+  "lib/smtp-oauth.js": {
+    "mtime": 1792093631.0,
+    "seen": 1796096765.1001952,
+    "ast_hash": "66618d6f6be84f6e6833cd76bccc35ec",
+    "semantic_hash": "66618d6f6be84f6e6833cd76bccc35ec"
+  },
+  "lib/social-stats.js": {
+    "mtime": 1794660515.2250867,
+    "seen": 1796096765.1002066,
+    "ast_hash": "4d01e76558c0069d70e75c8f08fcf5e4",
+    "semantic_hash": "4d01e76558c0069d70e75c8f08fcf5e4"
+  },
+  "lib/stalled-booking-alert-job.js": {
+    "mtime": 1794660515.2290845,
+    "seen": 1796096765.1002111,
+    "ast_hash": "3c885e6b4e4355a5acb3ae7c344ce7ba",
+    "semantic_hash": "3c885e6b4e4355a5acb3ae7c344ce7ba"
+  },
+  "lib/team.js": {
+    "mtime": 1794660515.2320857,
+    "seen": 1796096765.1002154,
+    "ast_hash": "6130cad285046e9b9fd5774fad11d811",
+    "semantic_hash": "6130cad285046e9b9fd5774fad11d811"
+  },
+  "lib/theme-choice.js": {
+    "mtime": 1795526586.2636304,
+    "seen": 1796096765.1002202,
+    "ast_hash": "cc7ff2bfe0360d0a92158e3a998c82f6",
+    "semantic_hash": "cc7ff2bfe0360d0a92158e3a998c82f6"
+  },
+  "lib/ticket-alerts.js": {
+    "mtime": 1794660515.2351122,
+    "seen": 1796096765.100225,
+    "ast_hash": "b86d6d0bc57051dcccf44b5d903cbb0e",
+    "semantic_hash": "b86d6d0bc57051dcccf44b5d903cbb0e"
+  },
+  "lib/ticket-finance.js": {
+    "mtime": 1794857356.76885,
+    "seen": 1796096765.1002307,
+    "ast_hash": "15faf536e49bb344649c661c3334ced1",
+    "semantic_hash": "15faf536e49bb344649c661c3334ced1"
+  },
+  "lib/ticketing-core.js": {
+    "mtime": 1794660515.2405121,
+    "seen": 1796096765.1002357,
+    "ast_hash": "391ef38e5475ececde24747dd0bbf366",
+    "semantic_hash": "391ef38e5475ececde24747dd0bbf366"
+  },
+  "lib/ticketing-delivery.js": {
+    "mtime": 1794857356.7718534,
+    "seen": 1796096765.1002398,
+    "ast_hash": "32e2de405b83149a7ea0a741c898552b",
+    "semantic_hash": "32e2de405b83149a7ea0a741c898552b"
+  },
+  "lib/ticketing-door.js": {
+    "mtime": 1794660515.244514,
+    "seen": 1796096765.1002443,
+    "ast_hash": "d9f00687c5e0e2222dd45aa3d6b4b0ab",
+    "semantic_hash": "d9f00687c5e0e2222dd45aa3d6b4b0ab"
+  },
+  "lib/ticketing-issue.js": {
+    "mtime": 1794660515.2455134,
+    "seen": 1796096765.1002488,
+    "ast_hash": "295e8bf9b245ad8caa7db535b3c3b090",
+    "semantic_hash": "295e8bf9b245ad8caa7db535b3c3b090"
+  },
+  "lib/ticketing-payments.js": {
+    "mtime": 1794860816.4065967,
+    "seen": 1796096765.1002543,
+    "ast_hash": "80f1171ff658b6e25aeb3d2f3353804c",
+    "semantic_hash": "80f1171ff658b6e25aeb3d2f3353804c"
+  },
+  "lib/ticketing-schema.js": {
+    "mtime": 1794660515.2490294,
+    "seen": 1796096765.1002584,
+    "ast_hash": "f526636779d546cf3412732248d9076b",
+    "semantic_hash": "f526636779d546cf3412732248d9076b"
+  },
+  "lib/ticketing.js": {
+    "mtime": 1794660515.2547693,
+    "seen": 1796096765.1002624,
+    "ast_hash": "d11b713a0c737c123548884f0aa525a2",
+    "semantic_hash": "d11b713a0c737c123548884f0aa525a2"
+  },
+  "lib/time-utils.js": {
+    "mtime": 1790507138.0,
+    "seen": 1796096765.1002674,
+    "ast_hash": "8b37415534c122e688d606ecdeb4ec81",
+    "semantic_hash": "8b37415534c122e688d606ecdeb4ec81"
+  },
+  "lib/turnstile.js": {
+    "mtime": 1794660515.2567677,
+    "seen": 1796096765.1002727,
+    "ast_hash": "cbf8e46ba8e1aec1796c3ad865562a1e",
+    "semantic_hash": "cbf8e46ba8e1aec1796c3ad865562a1e"
+  },
+  "lib/uploads.js": {
+    "mtime": 1794660515.259769,
+    "seen": 1796096765.1002762,
+    "ast_hash": "7a52adac35adcd03d6dcf72ea3c04f81",
+    "semantic_hash": "7a52adac35adcd03d6dcf72ea3c04f81"
+  },
+  "lib/validation.js": {
+    "mtime": 1790507139.0,
+    "seen": 1796096765.100281,
+    "ast_hash": "f3605faf1aa2a14751d7103e857f2f3a",
+    "semantic_hash": "f3605faf1aa2a14751d7103e857f2f3a"
+  }
+}

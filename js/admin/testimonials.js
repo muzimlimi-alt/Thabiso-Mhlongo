@@ -19,7 +19,7 @@ function resetTestimonialsForm() {
     if (text) text.textContent = 'Select or drop a photo';
     $('#testimonials-tab-history').hide();
     window.atlActivateDrawerTab('testimonialsDrawer', 'testimonials-tab-edit');
-    $('#testimonialsDrawerTitle').html('<i class="fa-solid fa-quote-left"></i> Add Testimonial');
+    $('#testimonialsDrawerTitle').text('Add Testimonial');
     $('#testimonialsSubmitBtn').html('<i class="fa-solid fa-plus-circle"></i> Add Testimonial').prop('disabled', false);
 }
 window.resetTestimonialsForm = resetTestimonialsForm;
@@ -36,7 +36,7 @@ function openTestimonialEditor(item) {
     }
     var text = document.getElementById('testimonialUploadText');
     if (text) text.textContent = 'Upload a new photo to replace';
-    $('#testimonialsDrawerTitle').html('<i class="fa-solid fa-quote-left"></i> Edit Testimonial');
+    $('#testimonialsDrawerTitle').text('Edit Testimonial');
     $('#testimonialsSubmitBtn').html('<i class="fa-solid fa-floppy-disk"></i> Update Testimonial');
     $('#testimonials-tab-history').show();
     if (window.loadChangeHistoryCard) window.loadChangeHistoryCard('testimonialsChangeHistoryList', 'testimonials', item.id);

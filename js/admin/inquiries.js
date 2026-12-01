@@ -490,7 +490,7 @@ function showInqComposeView(defaults) {
     inqActiveInquiryContext = defaults.inquiry || null;
 
     // Clean/Reset all form fields
-    $('#inqComposerTitle').html(defaults.isReply ? '<i class="fa-solid fa-reply"></i> Reply to Inquiry' : '<i class="fa-solid fa-pen-to-square"></i> New Message');
+    $('#inqComposerTitle').text(defaults.isReply ? 'Reply to Inquiry' : 'New Message');
     $('#inqComposeSubject').val(defaults.subject || '');
     $('#inqComposeReplyTo').val(defaults.replyTo || '');
     
@@ -915,7 +915,7 @@ async function openDirectEmailDraft(id) {
         if (res && res.success && res.email) {
             const email = res.email;
             
-            $('#inqComposerTitle').html(email.status === 'scheduled' ? '<i class="fa-solid fa-clock"></i> Scheduled Email' : '<i class="fa-solid fa-pen-to-square"></i> Edit Draft');
+            $('#inqComposerTitle').text(email.status === 'scheduled' ? 'Scheduled Email' : 'Edit Draft');
             $('#inqComposeSubject').val(email.subject || '');
             $('#inqComposeReplyTo').val(email.reply_to || '');
 

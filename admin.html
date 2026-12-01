@@ -8070,34 +8070,36 @@
 
             <!-- Role Edit/Create Drawer -->
             <div class="atl-drawer-backdrop" id="rbacRoleDrawerBackdrop"></div>
-            <div class="atl-drawer" id="rbacRoleDrawer">
+            <div class="atl-drawer atl-drawer--dk atl-drawer--480" id="rbacRoleDrawer" role="dialog" aria-labelledby="rbacRoleDrawerTitle" aria-modal="true">
                 <div class="atl-drawer__header">
-                    <h3 class="atl-drawer__title" id="rbacRoleDrawerTitle">New Role</h3>
+                    <div class="dk-head">
+                        <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-user-shield"></i></span>
+                        <div class="dk-head__text">
+                            <h5 id="rbacRoleDrawerTitle" class="dk-title">New Role</h5>
+                        </div>
+                    </div>
                     <button type="button" class="atl-drawer__close" onclick="closeAtlDrawer('rbacRoleDrawer')" aria-label="Close">&times;</button>
                 </div>
                 <div class="atl-drawer__body">
                     <form id="rbacRoleForm" autocomplete="off">
                         <input type="hidden" id="rbacRoleId">
-                        <div class="dk-field">
-                            <label class="dk-label" for="rbacRoleName">Role Name</label>
-                            <input type="text" class="dk-input" id="rbacRoleName" required placeholder="e.g. Finance Officer">
-                        </div>
-                        <div class="dk-field">
-                            <label class="dk-label" for="rbacRoleKey">Key <span style="font-weight:normal; color:var(--atl-muted);">(auto-filled from name)</span></label>
-                            <input type="text" class="dk-input" id="rbacRoleKey" required placeholder="e.g. finance_officer" pattern="[a-z0-9_\-]+" readonly style="opacity:0.65; cursor:default;">
-                        </div>
-                        <div class="dk-field">
-                            <label class="dk-label" for="rbacRoleBase">Clone Permissions From</label>
-                            <select class="dk-input" id="rbacRoleBase">
-                                <option value="manager">Manager</option>
-                                <option value="assistant">Assistant</option>
-                            </select>
-                        </div>
-                        <div class="dk-field">
-                            <label class="dk-label" for="rbacRoleDesc">Description</label>
-                            <textarea class="dk-input" id="rbacRoleDesc" rows="2" placeholder="Optional description"></textarea>
-                        </div>
                         <div class="dk-msg" id="rbacRoleMsg"></div>
+                        <section class="dk-panel" aria-labelledby="rbacRolePanelLabel">
+                            <div class="dk-panel__head"><i class="fa-solid fa-id-badge dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="rbacRolePanelLabel">Role details</span></div>
+                            <div class="dk-panel__body"><div class="dk-form">
+                                <div class="dk-field"><label class="dk-label" for="rbacRoleName">Role Name</label>
+                                    <input type="text" class="atl-input" id="rbacRoleName" required placeholder="e.g. Finance Officer"></div>
+                                <div class="dk-field"><label class="dk-label" for="rbacRoleKey">Key <span class="dk-hint">(auto-filled from name)</span></label>
+                                    <input type="text" class="atl-input" id="rbacRoleKey" required placeholder="e.g. finance_officer" pattern="[a-z0-9_\-]+" readonly></div>
+                                <div class="dk-field"><label class="dk-label" for="rbacRoleBase">Clone Permissions From</label>
+                                    <select class="atl-input" id="rbacRoleBase">
+                                        <option value="manager">Manager</option>
+                                        <option value="assistant">Assistant</option>
+                                    </select></div>
+                                <div class="dk-field dk-field--wide"><label class="dk-label" for="rbacRoleDesc">Description</label>
+                                    <textarea class="atl-input" id="rbacRoleDesc" rows="2" placeholder="Optional description"></textarea></div>
+                            </div></div>
+                        </section>
                     </form>
                 </div>
                 <div class="atl-drawer__footer">
@@ -8108,14 +8110,19 @@
 
             <!-- Permission Edit Drawer (per-role) -->
             <div class="atl-drawer-backdrop" id="rbacPermDrawerBackdrop"></div>
-            <div class="atl-drawer" id="rbacPermDrawer" style="max-width:720px;">
+            <div class="atl-drawer atl-drawer--dk" id="rbacPermDrawer" style="max-width:720px;" role="dialog" aria-labelledby="rbacPermDrawerTitle" aria-modal="true">
                 <div class="atl-drawer__header">
-                    <h3 class="atl-drawer__title" id="rbacPermDrawerTitle">Edit Permissions</h3>
+                    <div class="dk-head">
+                        <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-lock"></i></span>
+                        <div class="dk-head__text">
+                            <h5 id="rbacPermDrawerTitle" class="dk-title">Edit Permissions</h5>
+                        </div>
+                    </div>
                     <button type="button" class="atl-drawer__close" onclick="closeAtlDrawer('rbacPermDrawer')" aria-label="Close">&times;</button>
                 </div>
                 <div class="atl-drawer__body">
-                    <div id="rbacPermGrid"><p class="ntf-empty">Loading…</p></div>
                     <div class="dk-msg" id="rbacPermMsg"></div>
+                    <div id="rbacPermGrid"><p class="ntf-empty">Loading…</p></div>
                 </div>
                 <div class="atl-drawer__footer">
                     <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('rbacPermDrawer')">Cancel</button>
@@ -9197,7 +9204,7 @@
             $('#bnrExistingImageRow').hide();
             $('#bnrNewImagePreviewWrap').hide();
             $('#bnrImageRequiredMark').show();
-            $('#bnrDrawerTitle').html('<i class="fa-solid fa-panorama"></i> New Banner');
+            $('#bnrDrawerTitle').text('New Banner');
             $('#bnrSubmitBtn').html('<i class="fa-solid fa-plus-circle"></i> Create Banner');
         }
 
@@ -9219,7 +9226,7 @@
             $('#bnrExistingImagePreview').attr('src', b.image_url);
             $('#bnrExistingImageRow').show();
             $('#bnrImageRequiredMark').hide(); // image optional on edit — existing image kept if none chosen
-            $('#bnrDrawerTitle').html('<i class="fa-solid fa-panorama"></i> Edit Banner');
+            $('#bnrDrawerTitle').text('Edit Banner');
             $('#bnrSubmitBtn').html('<i class="fa-solid fa-floppy-disk"></i> Save Changes');
             openAtlDrawer('bnrDrawer');
         };
@@ -10330,9 +10337,15 @@
 
     <!-- Add New Event side drawer (atl-drawer pattern) -->
     <div id="evtDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="evtDrawer" class="atl-drawer atl-drawer--520" role="dialog" aria-labelledby="evtDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="evtDrawer" class="atl-drawer atl-drawer--dk atl-drawer--520" role="dialog" aria-labelledby="evtDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="evtDrawerTitle"><i class="fa-solid fa-calendar-plus"></i> Manage Event</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-calendar-plus"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="evtDrawerTitle" class="dk-title">Manage Event</h5>
+                    <p class="dk-sub">Public event listing</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="evtDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="dv-subhead">
@@ -10600,138 +10613,207 @@
 
     <!-- Hero paragraph editor drawer -->
     <div id="heroDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="heroDrawer" class="atl-drawer atl-drawer--520" role="dialog" aria-labelledby="heroDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="heroDrawer" class="atl-drawer atl-drawer--dk atl-drawer--520" role="dialog" aria-labelledby="heroDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="heroDrawerTitle"><i class="fa-solid fa-heading"></i> Edit Hero</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-heading"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="heroDrawerTitle" class="dk-title">Edit Hero</h5>
+                    <p class="dk-sub">Homepage headline &amp; introduction</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="heroDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
-            <form id="heroForm" class="um-form">
-                <div class="um-field-group">
-                    <label class="um-label" for="taglineInput">Tagline</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-quote-left um-input-icon"></i>
-                        <input type="text" id="taglineInput" class="um-input" placeholder="Officially funny since 2014">
-                    </div>
-                    <small class="help-block">The small uppercase line shown above your name.</small>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="heroInput">Hero paragraph</label>
-                    <textarea id="heroInput" class="um-input" rows="7" placeholder="Introductory paragraph shown in the homepage hero&hellip;"></textarea>
-                    <small class="help-block">Plain text. To italicise a word, wrap it like <code>&lt;em&gt;word&lt;/em&gt;</code>.</small>
-                </div>
-                <button type="submit" class="atl-btn atl-btn--primary" id="heroSubmitBtn" style="width:100%; justify-content:center;">
-                    <i class="fa-solid fa-floppy-disk"></i> Save &amp; Publish
-                </button>
+            <div class="dk-msg" id="heroFeedback"></div>
+            <form id="heroForm">
+                <section class="dk-panel" aria-labelledby="heroDetailsHd">
+                    <div class="dk-panel__head"><i class="fa-solid fa-quote-left dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="heroDetailsHd">Hero content</span></div>
+                    <div class="dk-panel__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="taglineInput">Tagline</label>
+                            <input type="text" id="taglineInput" class="atl-input" placeholder="Officially funny since 2014">
+                            <span class="dk-hint">The small uppercase line shown above your name.</span>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="heroInput">Hero paragraph</label>
+                            <textarea id="heroInput" class="atl-input" rows="7" placeholder="Introductory paragraph shown in the homepage hero&hellip;"></textarea>
+                            <span class="dk-hint">Plain text. To italicise a word, wrap it like <code>&lt;em&gt;word&lt;/em&gt;</code>.</span>
+                        </div>
+                    </div></div>
+                </section>
             </form>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" id="heroDrawerClose2" onclick="closeAtlDrawer('heroDrawer')">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="heroSubmitBtn" form="heroForm">
+                <i class="fa-solid fa-floppy-disk"></i> Save &amp; Publish
+            </button>
         </div>
     </div>
 
     <!-- Announcement bar editor drawer -->
     <div id="announceDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="announceDrawer" class="atl-drawer atl-drawer--520" role="dialog" aria-labelledby="announceDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="announceDrawer" class="atl-drawer atl-drawer--dk atl-drawer--520" role="dialog" aria-labelledby="announceDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="announceDrawerTitle"><i class="fa-solid fa-bullhorn"></i> Edit Announcement Bar</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-bullhorn"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="announceDrawerTitle" class="dk-title">Edit Announcement Bar</h5>
+                    <p class="dk-sub">Scrolling banner shown at the top of the site</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="announceDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
-            <form id="announceForm" class="um-form">
-                <div class="um-field-group">
-                    <!-- two identical check rows: the box never shrinks, sits level with the first line of its text, and neither row is indented -->
-                    <label class="ann-check" for="announceEnabled">
-                        <input type="checkbox" id="announceEnabled">
-                        <span>Show the announcement bar on the site</span>
-                    </label>
-                    <label class="ann-check" for="announceRotate">
-                        <input type="checkbox" id="announceRotate">
-                        <span>Rotate (scroll) the announcement text</span>
-                    </label>
-                    <small class="help-block ann-check__help">When off, the message stays still and centred instead of scrolling across the bar.</small>
-                </div>
-                <div class="um-field-group" id="announceSpeedRow">
-                    <label class="um-label" for="announceSpeed">Scroll speed</label>
-                    <div class="ann-speed">
-                        <span>Slow</span>
-                        <input type="range" id="announceSpeed" min="1" max="10" step="1" value="5" aria-describedby="announceSpeedHelp">
-                        <span>Fast</span>
-                    </div>
-                    <small class="help-block" id="announceSpeedHelp">How fast the message crosses the bar (5 is the usual speed). It only applies while the text is set to scroll.</small>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="announceInput">Message</label>
-                    <textarea id="announceInput" class="um-input" rows="3" placeholder="Announcement message&hellip;"></textarea>
-                    <small class="help-block">Plain text. Use <code>&lt;strong&gt;&hellip;&lt;/strong&gt;</code> to bold part of it.</small>
-                </div>
-                <button type="submit" class="atl-btn atl-btn--primary" id="announceSubmitBtn" style="width:100%; justify-content:center;">
-                    <i class="fa-solid fa-floppy-disk"></i> Save &amp; Publish
-                </button>
+            <div class="dk-msg" id="announceFeedback"></div>
+            <form id="announceForm">
+                <section class="dk-panel" aria-labelledby="announceSettingsHd">
+                    <div class="dk-panel__head"><i class="fa-solid fa-toggle-on dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="announceSettingsHd">Display settings</span></div>
+                    <div class="dk-panel__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-check" for="announceEnabled">
+                                <input type="checkbox" id="announceEnabled">
+                                <span>Show the announcement bar on the site</span>
+                            </label>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-check" for="announceRotate">
+                                <input type="checkbox" id="announceRotate">
+                                <span>Rotate (scroll) the announcement text</span>
+                            </label>
+                            <span class="dk-hint">When off, the message stays still and centred instead of scrolling across the bar.</span>
+                        </div>
+                        <div class="dk-field dk-field--wide" id="announceSpeedRow">
+                            <label class="dk-label" for="announceSpeed">Scroll speed</label>
+                            <div class="ann-speed">
+                                <span>Slow</span>
+                                <input type="range" id="announceSpeed" min="1" max="10" step="1" value="5" aria-describedby="announceSpeedHelp">
+                                <span>Fast</span>
+                            </div>
+                            <span class="dk-hint" id="announceSpeedHelp">How fast the message crosses the bar (5 is the usual speed). It only applies while the text is set to scroll.</span>
+                        </div>
+                    </div></div>
+                </section>
+                <section class="dk-panel" aria-labelledby="announceContentHd">
+                    <div class="dk-panel__head"><i class="fa-solid fa-align-left dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="announceContentHd">Content</span></div>
+                    <div class="dk-panel__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="announceInput">Message</label>
+                            <textarea id="announceInput" class="atl-input" rows="3" placeholder="Announcement message&hellip;"></textarea>
+                            <span class="dk-hint">Plain text. Use <code>&lt;strong&gt;&hellip;&lt;/strong&gt;</code> to bold part of it.</span>
+                        </div>
+                    </div></div>
+                </section>
             </form>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('announceDrawer')">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="announceSubmitBtn" form="announceForm">
+                <i class="fa-solid fa-floppy-disk"></i> Save &amp; Publish
+            </button>
         </div>
     </div>
 
     <!-- Features strip editor drawer -->
     <div id="featuresDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="featuresDrawer" class="atl-drawer atl-drawer--520" role="dialog" aria-labelledby="featuresDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="featuresDrawer" class="atl-drawer atl-drawer--dk atl-drawer--520" role="dialog" aria-labelledby="featuresDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="featuresDrawerTitle"><i class="fa-solid fa-chart-simple"></i> Edit Features Strip</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-chart-simple"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="featuresDrawerTitle" class="dk-title">Edit Features Strip</h5>
+                    <p class="dk-sub">Homepage stat counters</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="featuresDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
-            <form id="featuresForm" class="um-form">
-                <p class="um-section-desc" style="margin:0 0 12px;">Each stat has a bold number/label and a short caption. Icons stay fixed.</p>
-                <div id="featCardsEditor"><!-- feature editors injected by JS --></div>
-                <button type="submit" class="atl-btn atl-btn--primary" id="featuresSubmitBtn" style="width:100%; justify-content:center;">
-                    <i class="fa-solid fa-floppy-disk"></i> Save &amp; Publish
-                </button>
+            <div class="dk-msg" id="featuresFeedback"></div>
+            <form id="featuresForm">
+                <section class="dk-panel" aria-labelledby="featCardsHd">
+                    <div class="dk-panel__head"><i class="fa-solid fa-hashtag dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="featCardsHd">Feature cards</span></div>
+                    <div class="dk-panel__body">
+                        <p style="font-size:12px; color:var(--atl-muted); margin:0 0 12px;">Each stat has a bold number/label and a short caption. Icons stay fixed.</p>
+                        <div id="featCardsEditor"><!-- feature editors injected by JS --></div>
+                    </div>
+                </section>
             </form>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('featuresDrawer')">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="featuresSubmitBtn" form="featuresForm">
+                <i class="fa-solid fa-floppy-disk"></i> Save &amp; Publish
+            </button>
         </div>
     </div>
 
     <!-- "What I Do" services editor drawer -->
     <div id="servicesDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="servicesDrawer" class="atl-drawer atl-drawer--600" role="dialog" aria-labelledby="servicesDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="servicesDrawer" class="atl-drawer atl-drawer--dk atl-drawer--600" role="dialog" aria-labelledby="servicesDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="servicesDrawerTitle"><i class="fa-solid fa-briefcase"></i> Edit What I Do</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="servicesDrawerTitle" class="dk-title">Edit What I Do</h5>
+                    <p class="dk-sub">Service cards on the homepage</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="servicesDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
-            <form id="servicesForm" class="um-form">
-                <div class="um-field-group">
-                    <label class="um-label" for="svcEyebrow">Section eyebrow</label>
-                    <input type="text" id="svcEyebrow" class="um-input" placeholder="What I do">
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="svcHeading">Section heading</label>
-                    <input type="text" id="svcHeading" class="um-input" placeholder="From the mic to the <em>moment</em>">
-                    <small class="help-block">Wrap a word in <code>&lt;em&gt;&hellip;&lt;/em&gt;</code> to italicise it (as in the current heading).</small>
-                </div>
-                <hr class="um-divider">
-                <div class="um-field-group">
-                    <label class="um-label" for="homeFeaturedCard">&ldquo;Most Booked&rdquo; badge</label>
-                    <div class="um-input-wrap"><select id="homeFeaturedCard" class="um-input"></select></div>
-                    <small class="help-block">The gold badge on one service card. Pick the card, or &ldquo;No card&rdquo; to show none.</small>
-                </div>
-                <div style="display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 12px;">
-                    <p class="um-section-desc" style="margin:0;">Service cards</p>
-                    <small class="help-block" id="svcCardCount" style="margin:0;" aria-live="polite"></small>
-                </div>
-                <div id="svcCardsEditor"><!-- card editors injected by JS --></div>
-                <button type="button" class="atl-btn atl-btn--ghost" id="svcAddCard" style="width:100%; justify-content:center; margin-bottom:14px;">
-                    <i class="fa-solid fa-plus"></i> Add card
-                </button>
-                <small class="help-block" style="display:block; margin:-6px 0 14px;">Add up to 12 cards; at least one must stay. New and deleted cards go live on the homepage when you Save &amp; Publish.</small>
-                <button type="submit" class="atl-btn atl-btn--primary" id="servicesSubmitBtn" style="width:100%; justify-content:center;">
-                    <i class="fa-solid fa-floppy-disk"></i> Save &amp; Publish
-                </button>
+            <div class="dk-msg" id="servicesFeedback"></div>
+            <form id="servicesForm">
+                <section class="dk-panel" aria-labelledby="svcHeadingsHd">
+                    <div class="dk-panel__head"><i class="fa-solid fa-heading dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="svcHeadingsHd">Section headings</span></div>
+                    <div class="dk-panel__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="svcEyebrow">Section eyebrow</label>
+                            <input type="text" id="svcEyebrow" class="atl-input" placeholder="What I do">
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="svcHeading">Section heading</label>
+                            <input type="text" id="svcHeading" class="atl-input" placeholder="From the mic to the <em>moment</em>">
+                            <span class="dk-hint">Wrap a word in <code>&lt;em&gt;&hellip;&lt;/em&gt;</code> to italicise it (as in the current heading).</span>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="homeFeaturedCard">&ldquo;Most Booked&rdquo; badge</label>
+                            <select id="homeFeaturedCard" class="atl-input"></select>
+                            <span class="dk-hint">The gold badge on one service card. Pick the card, or &ldquo;No card&rdquo; to show none.</span>
+                        </div>
+                    </div></div>
+                </section>
+                <section class="dk-panel" aria-labelledby="svcCardsHd">
+                    <div class="dk-panel__head"><i class="fa-solid fa-layer-group dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="svcCardsHd">Service cards</span><small id="svcCardCount" style="margin-left:auto; font-size:11px; color:var(--atl-muted);" aria-live="polite"></small></div>
+                    <div class="dk-panel__body">
+                        <div id="svcCardsEditor"><!-- card editors injected by JS --></div>
+                        <button type="button" class="atl-btn atl-btn--ghost" id="svcAddCard" style="width:100%; justify-content:center; margin-bottom:14px;">
+                            <i class="fa-solid fa-plus"></i> Add card
+                        </button>
+                        <span class="dk-hint" style="display:block;">Add up to 12 cards; at least one must stay. New and deleted cards go live on the homepage when you Save &amp; Publish.</span>
+                    </div>
+                </section>
             </form>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('servicesDrawer')">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="servicesSubmitBtn" form="servicesForm">
+                <i class="fa-solid fa-floppy-disk"></i> Save &amp; Publish
+            </button>
         </div>
     </div>
 
     <!-- About Me profile-content editor drawer (atl-drawer pattern) -->
     <div id="aboutDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="aboutDrawer" class="atl-drawer atl-drawer--520" role="dialog" aria-labelledby="aboutDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="aboutDrawer" class="atl-drawer atl-drawer--dk atl-drawer--520" role="dialog" aria-labelledby="aboutDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="aboutDrawerTitle"><i class="fa-solid fa-user-pen"></i> Edit Profile Content</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-user-pen"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="aboutDrawerTitle" class="dk-title">Edit Profile Content</h5>
+                    <p class="dk-sub">About Me section on the homepage</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="aboutDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="dv-subhead">
@@ -10794,9 +10876,15 @@
 
     <!-- Career Highlight editor drawer (Add) / docks into expanded cards (Edit) -->
     <div id="careerDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="careerDrawer" class="atl-drawer atl-drawer--520" role="dialog" aria-labelledby="careerDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="careerDrawer" class="atl-drawer atl-drawer--dk atl-drawer--520" role="dialog" aria-labelledby="careerDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="careerDrawerTitle"><i class="fa-solid fa-star"></i> Add Highlight</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-star"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="careerDrawerTitle" class="dk-title">Add Highlight</h5>
+                    <p class="dk-sub">Career timeline entry</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="careerDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="dv-subhead">
@@ -10888,9 +10976,15 @@
     <!-- Footprint editor drawer — one drawer serves both Add and Edit (simpler than Career's
          docked-form pattern; matches e.g. the Newsletter subscriber edit drawer). -->
     <div id="footprintDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="footprintDrawer" class="atl-drawer atl-drawer--480" role="dialog" aria-labelledby="footprintDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="footprintDrawer" class="atl-drawer atl-drawer--dk atl-drawer--480" role="dialog" aria-labelledby="footprintDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="footprintDrawerTitle"><i class="fa-solid fa-earth-africa"></i> Manage Country</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-earth-africa"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="footprintDrawerTitle" class="dk-title">Manage Country</h5>
+                    <p class="dk-sub">Global footprint map entry</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="footprintDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="dv-subhead">
@@ -10936,9 +11030,15 @@
     <!-- Testimonials editor drawer — one drawer for Add + Edit (matches Footprint's pattern).
          Approve/Reject happen as quick-action buttons directly on the card, not in this drawer. -->
     <div id="testimonialsDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="testimonialsDrawer" class="atl-drawer atl-drawer--480" role="dialog" aria-labelledby="testimonialsDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="testimonialsDrawer" class="atl-drawer atl-drawer--dk atl-drawer--480" role="dialog" aria-labelledby="testimonialsDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="testimonialsDrawerTitle"><i class="fa-solid fa-quote-left"></i> Add Testimonial</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-quote-left"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="testimonialsDrawerTitle" class="dk-title">Add Testimonial</h5>
+                    <p class="dk-sub">Client feedback &amp; reviews</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="testimonialsDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="dv-subhead">
@@ -11003,9 +11103,15 @@
 
     <!-- POPIA erasure request review drawer -->
     <div id="popiaRequestDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="popiaRequestDrawer" class="atl-drawer atl-drawer--520" role="dialog" aria-labelledby="popiaRequestDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="popiaRequestDrawer" class="atl-drawer atl-drawer--dk atl-drawer--520" role="dialog" aria-labelledby="popiaRequestDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="popiaRequestDrawerTitle"><i class="fa-solid fa-user-slash"></i> Erasure Request</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-user-slash"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="popiaRequestDrawerTitle" class="dk-title">Erasure Request</h5>
+                    <p class="dk-sub">POPIA data removal review</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="popiaRequestDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
@@ -11017,52 +11123,66 @@
 
     <!-- POPIA "Anonymize Now" — admin-initiated create+process, replaces the old one-click mini-form -->
     <div id="popiaAnonymizeNowDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="popiaAnonymizeNowDrawer" class="atl-drawer atl-drawer--480" role="dialog" aria-labelledby="popiaAnonymizeNowDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="popiaAnonymizeNowDrawer" class="atl-drawer atl-drawer--dk atl-drawer--480" role="dialog" aria-labelledby="popiaAnonymizeNowDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="popiaAnonymizeNowDrawerTitle"><i class="fa-solid fa-user-slash"></i> Anonymize Now</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-user-slash"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="popiaAnonymizeNowDrawerTitle" class="dk-title">Anonymize Now</h5>
+                    <p class="dk-sub">Immediate data erasure</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="popiaAnonymizeNowDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
-            <form id="popiaAnonymizeNowForm" class="um-form" autocomplete="off">
-                <p class="um-section-desc" style="font-size:12px; margin-bottom:16px;">Creates a request, approves it and anonymizes the client's personal data immediately, in one step. Financial records are retained. This cannot be undone.</p>
-                <div class="um-field-group">
-                    <label class="um-label" for="popiaAnonEmail">Client Email Address</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-envelope um-input-icon"></i>
-                        <input type="email" id="popiaAnonEmail" class="um-input" placeholder="client@example.com" required>
-                    </div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="popiaAnonReason">Reason</label>
-                    <select id="popiaAnonReason" class="um-input">
-                        <option value="no_longer_a_client">No longer a client</option>
-                        <option value="privacy_concerns">Privacy concerns</option>
-                        <option value="no_longer_wish_to_be_contacted">No longer wish to be contacted</option>
-                        <option value="duplicate_or_test_submission">Duplicate or test submission</option>
-                        <option value="incorrect_information_on_file">Incorrect information on file</option>
-                        <option value="other" selected>Administrator-initiated</option>
-                    </select>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="popiaAnonComments">Notes (Optional)</label>
-                    <textarea id="popiaAnonComments" class="um-input" rows="3" placeholder="Internal note about why this is being processed directly"></textarea>
-                </div>
-                <div id="err-popiaAnonymizeNowForm" style="display:none;font-size:12px;color:var(--atl-clay);margin-top:4px;"></div>
-                <div class="um-form-actions" style="justify-content:flex-end; gap:10px;">
-                    <button type="button" class="atl-btn atl-btn--ghost" id="popiaAnonymizeNowCancelBtn">Cancel</button>
-                    <button type="submit" class="atl-btn" id="popiaAnonymizeNowSubmitBtn" style="background:var(--atl-clay); color:#fff; border:none;">
-                        <i class="fa-solid fa-user-slash"></i> Anonymize Now
-                    </button>
-                </div>
+            <div class="dk-notice dk-notice--bad" style="margin-bottom:16px;">Creates a request, approves it and anonymizes the client's personal data immediately, in one step. Financial records are retained. This cannot be undone.</div>
+            <div class="dk-msg" id="popiaAnonymizeNowFeedback"></div>
+            <form id="popiaAnonymizeNowForm" autocomplete="off">
+                <section class="dk-panel" aria-labelledby="popiaAnonDetailsHd">
+                    <div class="dk-panel__head"><i class="fa-solid fa-shield-halved dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="popiaAnonDetailsHd">Erasure details</span></div>
+                    <div class="dk-panel__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="popiaAnonEmail">Client Email Address</label>
+                            <input type="email" id="popiaAnonEmail" class="atl-input" placeholder="client@example.com" required>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="popiaAnonReason">Reason</label>
+                            <select id="popiaAnonReason" class="atl-input">
+                                <option value="no_longer_a_client">No longer a client</option>
+                                <option value="privacy_concerns">Privacy concerns</option>
+                                <option value="no_longer_wish_to_be_contacted">No longer wish to be contacted</option>
+                                <option value="duplicate_or_test_submission">Duplicate or test submission</option>
+                                <option value="incorrect_information_on_file">Incorrect information on file</option>
+                                <option value="other" selected>Administrator-initiated</option>
+                            </select>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="popiaAnonComments">Notes (Optional)</label>
+                            <textarea id="popiaAnonComments" class="atl-input" rows="3" placeholder="Internal note about why this is being processed directly"></textarea>
+                        </div>
+                    </div></div>
+                </section>
             </form>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" id="popiaAnonymizeNowCancelBtn">Cancel</button>
+            <button type="submit" class="atl-btn" id="popiaAnonymizeNowSubmitBtn" form="popiaAnonymizeNowForm" style="background:var(--atl-clay); color:#fff; border:none;">
+                <i class="fa-solid fa-user-slash"></i> Anonymize Now
+            </button>
         </div>
     </div>
 
     <!-- Gallery media editor drawer (Add) / docks into expanded cards (Edit) -->
     <div id="galleryDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="galleryDrawer" class="atl-drawer atl-drawer--520" role="dialog" aria-labelledby="galleryDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="galleryDrawer" class="atl-drawer atl-drawer--dk atl-drawer--520" role="dialog" aria-labelledby="galleryDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="galleryDrawerTitle"><i class="fa-solid fa-images"></i> Add Media</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-images"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="galleryDrawerTitle" class="dk-title">Add Media</h5>
+                    <p class="dk-sub">Gallery image or video</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="galleryDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="dv-subhead">
@@ -11130,9 +11250,15 @@
 
     <!-- Management Team editor drawer (Add) / docks into expanded cards (Edit) -->
     <div id="teamDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="teamDrawer" class="atl-drawer atl-drawer--600" role="dialog" aria-labelledby="teamDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="teamDrawer" class="atl-drawer atl-drawer--dk atl-drawer--600" role="dialog" aria-labelledby="teamDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="teamDrawerTitle"><i class="fa-solid fa-user-tie"></i> Add Team Member</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-user-tie"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="teamDrawerTitle" class="dk-title">Add Team Member</h5>
+                    <p class="dk-sub">Manage a member of the public-facing team</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="teamDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="dv-subhead">
@@ -11143,197 +11269,239 @@
         </div>
         <div class="atl-drawer__body">
           <section class="dv-panel" role="tabpanel" id="team-panel-edit" aria-labelledby="team-tab-edit" tabindex="0">
-            <form id="teamForm" class="um-form" autocomplete="off">
-                <!-- Live preview: rendered by the SAME code the public site uses (js/team-view.js) from the
-                     fields the server publishes (lib/team.js PUBLIC_FIELDS), so what you see is what visitors get. -->
-                <div class="team-preview" id="teamPublicPreview">
-                    <div class="team-preview__hd">
-                        <span class="team-preview__title"><i class="fa-solid fa-eye"></i> Public preview</span>
-                        <span class="team-preview__state" id="teamPreviewState"></span>
-                    </div>
-                    <div class="team-preview__stage">
-                        <div class="team-layout" id="teamPreviewLayout">
-                            <div class="team-photos" id="teamPreviewPhotos" aria-hidden="true"></div>
-                            <div class="team-list" id="teamPreviewList" role="list" aria-label="Public preview of this team member"></div>
-                        </div>
-                    </div>
-                    <p class="team-preview__note" id="teamPreviewNote">This is how the member appears on the website. Email and phone are internal and are never published.</p>
-                </div>
+            <form id="teamForm" autocomplete="off">
 
-                <h5 style="color:var(--atl-amber); margin:0 0 12px; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;"><i class="fa-solid fa-id-card"></i> Profile <span style="font-weight:400; text-transform:none; letter-spacing:0; color:var(--atl-muted);">&mdash; shown on the website</span></h5>
+                <details class="dk-card" id="teamPreviewCard">
+                    <summary>
+                        <i class="dk-card__icon fa-solid fa-eye" aria-hidden="true"></i>
+                        <span class="dk-card__title">Public preview</span>
+                        <span class="dk-card__note" id="teamPreviewState"></span>
+                        <i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i>
+                    </summary>
+                    <div class="dk-card__body">
+                        <div class="team-preview" id="teamPublicPreview">
+                            <div class="team-preview__stage">
+                                <div class="team-layout" id="teamPreviewLayout">
+                                    <div class="team-photos" id="teamPreviewPhotos" aria-hidden="true"></div>
+                                    <div class="team-list" id="teamPreviewList" role="list" aria-label="Public preview of this team member"></div>
+                                </div>
+                            </div>
+                            <p class="team-preview__note" id="teamPreviewNote" style="font-size:11px;color:var(--atl-muted);margin:8px 0 0;">This is how the member appears on the website. Email and phone are internal and are never published.</p>
+                        </div>
+                    </div>
+                </details>
 
-                <div id="teamPreview" style="display:none; margin-bottom:16px; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:160px;">
-                    <img id="teamPreviewImg" src="" alt="Current photo" style="display:block; width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="teamFile">Profile Photo</label>
-                    <label for="teamFile" id="teamUploadZone" class="um-upload-zone">
-                        <i class="fa-solid fa-cloud-arrow-up um-upload-icon"></i>
-                        <p class="um-upload-text" id="teamUploadText">Drag &amp; drop or select a photo</p>
-                        <input type="file" id="teamFile" class="um-file-input" accept="image/*">
-                    </label>
-                    <div style="display:flex; gap:10px; margin-top:8px;">
-                        <button type="button" class="atl-btn atl-btn--ghost um-btn--sm" id="btnTeamClearImage"><i class="fa-solid fa-image-slash"></i> Remove photo</button>
-                    </div>
-                    <small class="help-block">Optional: members without a photo show an initial in place of a headshot.</small>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="teamName">Name <span class="um-req">*</span></label>
-                    <div class="um-input-wrap">
-                        <i class="fa-regular fa-id-card um-input-icon"></i>
-                        <input type="text" class="um-input" id="teamName" placeholder="Full name" required>
-                    </div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="teamRole">Role</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-briefcase um-input-icon"></i>
-                        <input type="text" class="um-input" id="teamRole" placeholder="e.g. Tour Manager">
-                    </div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="teamBio">Biography</label>
-                    <textarea class="um-input" id="teamBio" rows="3" maxlength="600" placeholder="A short bio (optional)"></textarea>
-                    <small class="help-block">Shown on the website when a visitor selects the member. Up to 600 characters.</small>
-                </div>
+                <details class="dk-card" open>
+                    <summary>
+                        <i class="dk-card__icon fa-solid fa-id-card" aria-hidden="true"></i>
+                        <span class="dk-card__title">Profile</span>
+                        <span class="dk-card__note">Shown on the website</span>
+                        <i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i>
+                    </summary>
+                    <div class="dk-card__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="teamFile">Profile photo</label>
+                            <div id="teamPreview" style="display:none; margin-bottom:8px; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:160px;">
+                                <img id="teamPreviewImg" src="" alt="Current photo" style="display:block; width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
+                            </div>
+                            <label for="teamFile" id="teamUploadZone" class="um-upload-zone">
+                                <i class="fa-solid fa-cloud-arrow-up um-upload-icon"></i>
+                                <p class="um-upload-text" id="teamUploadText">Drag &amp; drop or select a photo</p>
+                                <input type="file" id="teamFile" class="um-file-input" accept="image/*">
+                            </label>
+                            <div style="display:flex; gap:10px; margin-top:8px;">
+                                <button type="button" class="atl-btn atl-btn--ghost um-btn--sm" id="btnTeamClearImage"><i class="fa-solid fa-image-slash" aria-hidden="true"></i> Remove photo</button>
+                            </div>
+                            <span class="dk-hint">Optional: members without a photo show an initial in place of a headshot.</span>
+                        </div>
+                        <div class="dk-field">
+                            <label class="dk-label" for="teamName">Name <span class="atl-req">*</span></label>
+                            <input type="text" class="atl-input" id="teamName" placeholder="Full name" required>
+                        </div>
+                        <div class="dk-field">
+                            <label class="dk-label" for="teamRole">Role</label>
+                            <input type="text" class="atl-input" id="teamRole" placeholder="e.g. Tour Manager">
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="teamBio">Biography</label>
+                            <textarea class="atl-input" id="teamBio" rows="3" maxlength="600" placeholder="A short bio (optional)"></textarea>
+                            <span class="dk-hint">Shown on the website when a visitor selects the member. Up to 600 characters.</span>
+                        </div>
+                    </div></div>
+                </details>
 
-                <h5 style="color:var(--atl-amber); margin:20px 0 12px; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;"><i class="fa-solid fa-share-nodes"></i> Links <span style="font-weight:400; text-transform:none; letter-spacing:0; color:var(--atl-muted);">&mdash; shown on the website</span></h5>
-                <div class="um-form-grid">
-                    <div class="um-field-group">
-                        <label class="um-label" for="teamWebsite"><i class="fa-solid fa-globe"></i> Website</label>
-                        <div class="um-input-wrap">
-                            <input type="url" class="um-input" id="teamWebsite" placeholder="https://...">
+                <details class="dk-card" open>
+                    <summary>
+                        <i class="dk-card__icon fa-solid fa-share-nodes" aria-hidden="true"></i>
+                        <span class="dk-card__title">Links</span>
+                        <span class="dk-card__note">Shown on the website</span>
+                        <i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i>
+                    </summary>
+                    <div class="dk-card__body"><div class="dk-form">
+                        <div class="dk-field">
+                            <label class="dk-label" for="teamWebsite"><i class="fa-solid fa-globe" aria-hidden="true"></i> Website</label>
+                            <input type="url" class="atl-input" id="teamWebsite" placeholder="https://...">
                         </div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="teamTwitter"><i class="fa-brands fa-x-twitter"></i> X / Twitter</label>
-                        <div class="um-input-wrap">
-                            <input type="url" class="um-input" id="teamTwitter" placeholder="https://x.com/...">
+                        <div class="dk-field">
+                            <label class="dk-label" for="teamTwitter"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> X / Twitter</label>
+                            <input type="url" class="atl-input" id="teamTwitter" placeholder="https://x.com/...">
                         </div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="teamLinkedin"><i class="fa-brands fa-linkedin"></i> LinkedIn</label>
-                        <div class="um-input-wrap">
-                            <input type="url" class="um-input" id="teamLinkedin" placeholder="https://linkedin.com/in/...">
+                        <div class="dk-field">
+                            <label class="dk-label" for="teamLinkedin"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn</label>
+                            <input type="url" class="atl-input" id="teamLinkedin" placeholder="https://linkedin.com/in/...">
                         </div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="teamInstagram"><i class="fa-brands fa-instagram"></i> Instagram</label>
-                        <div class="um-input-wrap">
-                            <input type="url" class="um-input" id="teamInstagram" placeholder="https://instagram.com/...">
+                        <div class="dk-field">
+                            <label class="dk-label" for="teamInstagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</label>
+                            <input type="url" class="atl-input" id="teamInstagram" placeholder="https://instagram.com/...">
                         </div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="teamBehance"><i class="fa-brands fa-behance"></i> Behance</label>
-                        <div class="um-input-wrap">
-                            <input type="url" class="um-input" id="teamBehance" placeholder="https://behance.net/...">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="teamBehance"><i class="fa-brands fa-behance" aria-hidden="true"></i> Behance</label>
+                            <input type="url" class="atl-input" id="teamBehance" placeholder="https://behance.net/...">
+                            <span class="dk-hint">Only links you fill in are shown on the website as icons. Leave any blank to hide that icon.</span>
                         </div>
-                    </div>
-                </div>
-                <small class="help-block" style="display:block; margin:-6px 0 4px;">Only links you fill in are shown on the website, as icons. Leave any of these blank to hide that icon. Links must start with https:// or http://.</small>
+                    </div></div>
+                </details>
 
-                <h5 style="color:var(--atl-amber); margin:20px 0 12px; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;"><i class="fa-solid fa-address-book"></i> Internal contact <span style="font-weight:400; text-transform:none; letter-spacing:0; color:var(--atl-muted);">&mdash; never published</span></h5>
-                <div class="um-form-grid">
-                    <div class="um-field-group">
-                        <label class="um-label" for="teamEmail">Email</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-regular fa-envelope um-input-icon"></i>
-                            <input type="email" class="um-input" id="teamEmail" placeholder="name@example.com">
+                <details class="dk-card">
+                    <summary>
+                        <i class="dk-card__icon fa-solid fa-address-book" aria-hidden="true"></i>
+                        <span class="dk-card__title">Internal contact</span>
+                        <span class="dk-card__note">Never published</span>
+                        <i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i>
+                    </summary>
+                    <div class="dk-card__body"><div class="dk-form">
+                        <div class="dk-field">
+                            <label class="dk-label" for="teamEmail">Email</label>
+                            <input type="email" class="atl-input" id="teamEmail" placeholder="name@example.com">
                         </div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="teamPhone">Phone</label>
-                        <div class="um-input-wrap">
-                            <input type="tel" class="um-input" id="teamPhone" placeholder="Phone number">
+                        <div class="dk-field">
+                            <label class="dk-label" for="teamPhone">Phone</label>
+                            <input type="tel" class="atl-input" id="teamPhone" placeholder="Phone number">
                         </div>
-                    </div>
-                </div>
-                <small class="help-block" style="display:block; margin:-6px 0 4px;">For your records only. These are not sent to the public website.</small>
+                    </div></div>
+                </details>
 
-                <h5 style="color:var(--atl-amber); margin:20px 0 12px; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;"><i class="fa-solid fa-sliders"></i> Display</h5>
-                <div class="um-field-group" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-                    <label class="um-label" for="teamActiveSwitch" style="margin:0;">Active <span style="font-weight:400; color:var(--atl-muted);">(visible on the public site)</span></label>
-                    <button type="button" class="atl-switch" role="switch" id="teamActiveSwitch" aria-checked="true" aria-label="Active on the public site"></button>
-                </div>
-                <div class="um-field-group" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-                    <label class="um-label" for="teamFeaturedSwitch" style="margin:0;">Featured <span style="font-weight:400; color:var(--atl-muted);">(marked with a star on the website)</span></label>
-                    <button type="button" class="atl-switch" role="switch" id="teamFeaturedSwitch" aria-checked="false" aria-label="Featured team member"></button>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="teamDisplayOrder">Display Order</label>
-                    <div class="um-input-wrap">
-                        <input type="number" class="um-input" id="teamDisplayOrder" min="0" step="1" placeholder="0">
-                    </div>
-                    <small class="help-block">Lower numbers appear first. You can also drag cards in the list to reorder.</small>
-                </div>
-
-                <div class="um-form-actions" style="justify-content:flex-end; gap:10px;">
-                    <button type="button" class="atl-btn atl-btn--ghost" id="teamCancelBtn">Cancel</button>
-                    <button type="submit" class="atl-btn atl-btn--primary" id="teamSubmitBtn">
-                        <i class="fa-solid fa-plus-circle"></i> Add Team Member
-                    </button>
-                </div>
+                <details class="dk-card" open>
+                    <summary>
+                        <i class="dk-card__icon fa-solid fa-sliders" aria-hidden="true"></i>
+                        <span class="dk-card__title">Display settings</span>
+                        <i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i>
+                    </summary>
+                    <div class="dk-card__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide" style="flex-direction:row; align-items:center; justify-content:space-between; gap:12px;">
+                            <label class="dk-label" for="teamActiveSwitch" style="margin:0;">Active <span style="font-weight:400; color:var(--atl-muted);">(visible on the public site)</span></label>
+                            <button type="button" class="atl-switch" role="switch" id="teamActiveSwitch" aria-checked="true" aria-label="Active on the public site"></button>
+                        </div>
+                        <div class="dk-field dk-field--wide" style="flex-direction:row; align-items:center; justify-content:space-between; gap:12px;">
+                            <label class="dk-label" for="teamFeaturedSwitch" style="margin:0;">Featured <span style="font-weight:400; color:var(--atl-muted);">(marked with a star on the website)</span></label>
+                            <button type="button" class="atl-switch" role="switch" id="teamFeaturedSwitch" aria-checked="false" aria-label="Featured team member"></button>
+                        </div>
+                        <div class="dk-field">
+                            <label class="dk-label" for="teamDisplayOrder">Display order</label>
+                            <input type="number" class="atl-input" id="teamDisplayOrder" min="0" step="1" placeholder="0">
+                            <span class="dk-hint">Lower numbers appear first. You can also drag cards in the list to reorder.</span>
+                        </div>
+                    </div></div>
+                </details>
             </form>
           </section>
           <section class="dv-panel" role="tabpanel" id="team-panel-history" aria-labelledby="team-tab-history" tabindex="0" hidden>
-            <div style="padding:12px; background:var(--atl-surface2); border:1px solid var(--atl-line); border-radius:6px; font-size:12px; color:var(--atl-muted);">
-                <h5 style="color:var(--atl-amber); margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;"><i class="fa-solid fa-timeline"></i> Change History</h5>
-                <div id="teamChangeHistoryList"></div>
-            </div>
+            <details class="dk-card" open>
+                <summary>
+                    <i class="dk-card__icon fa-solid fa-timeline" aria-hidden="true"></i>
+                    <span class="dk-card__title">Change history</span>
+                    <i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i>
+                </summary>
+                <div class="dk-card__body">
+                    <div id="teamChangeHistoryList"></div>
+                </div>
+            </details>
           </section>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" id="teamCancelBtn">Cancel</button>
+            <button type="submit" form="teamForm" class="atl-btn atl-btn--primary" id="teamSubmitBtn">
+                <i class="fa-solid fa-plus-circle" aria-hidden="true"></i> Add Team Member
+            </button>
         </div>
     </div>
 
     <!-- FAQ editor drawer (Add / Edit) - js/admin/faq.js. The preview uses the website's renderer (js/faq-view.js). -->
     <div id="faqDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="faqDrawer" class="atl-drawer atl-drawer--600" role="dialog" aria-labelledby="faqDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="faqDrawer" class="atl-drawer atl-drawer--dk atl-drawer--600" role="dialog" aria-labelledby="faqDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="faqDrawerTitle"><i class="fa-solid fa-circle-question"></i> Add Question</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-circle-question"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="faqDrawerTitle" class="dk-title">Add Question</h5>
+                    <p class="dk-sub">Create or edit an FAQ entry for the website</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="faqDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
-            <form id="faqForm" class="um-form" autocomplete="off" novalidate>
-                <div class="um-field-group">
-                    <label class="um-label" for="faqQuestion">Question <span class="atl-req" aria-hidden="true">*</span></label>
-                    <input type="text" id="faqQuestion" class="um-input" maxlength="200" aria-describedby="faqQuestionHelp faqQuestionErr" required>
-                    <p class="faqa-help" id="faqQuestionHelp"><span id="faqQuestionCount">0</span> / 200 - write it the way a client would ask it.</p>
-                    <p class="faqa-err" id="faqQuestionErr" role="alert"></p>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="faqAnswer">Answer <span class="atl-req" aria-hidden="true">*</span></label>
-                    <textarea id="faqAnswer" class="um-input faqa-answer" rows="8" maxlength="3000" aria-describedby="faqAnswerHelp faqAnswerErr" required></textarea>
-                    <p class="faqa-help" id="faqAnswerHelp"><span id="faqAnswerCount">0</span> / 3,000. Leave a blank line to start a new paragraph. Plain text only - never include prices.</p>
-                    <p class="faqa-err" id="faqAnswerErr" role="alert"></p>
-                </div>
-                <div class="faqa-row">
-                    <div class="um-field-group">
-                        <label class="um-label" for="faqCategory">Topic</label>
-                        <select id="faqCategory" class="um-input"></select>
+            <form id="faqForm" autocomplete="off" novalidate>
+
+                <section class="dk-panel" aria-labelledby="faqPanelContent">
+                    <div class="dk-panel__head"><i class="fa-solid fa-pen-to-square dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="faqPanelContent">Content</span></div>
+                    <div class="dk-panel__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="faqQuestion">Question <span class="atl-req" aria-hidden="true">*</span></label>
+                            <input type="text" id="faqQuestion" class="atl-input" maxlength="200" aria-describedby="faqQuestionHelp faqQuestionErr" required>
+                            <span class="dk-hint" id="faqQuestionHelp"><span id="faqQuestionCount">0</span> / 200 — write it the way a client would ask it.</span>
+                            <p class="faqa-err" id="faqQuestionErr" role="alert"></p>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="faqAnswer">Answer <span class="atl-req" aria-hidden="true">*</span></label>
+                            <textarea id="faqAnswer" class="atl-input" rows="8" maxlength="3000" aria-describedby="faqAnswerHelp faqAnswerErr" required></textarea>
+                            <span class="dk-hint" id="faqAnswerHelp"><span id="faqAnswerCount">0</span> / 3,000. Leave a blank line to start a new paragraph. Plain text only — never include prices.</span>
+                            <p class="faqa-err" id="faqAnswerErr" role="alert"></p>
+                        </div>
+                        <div class="dk-field">
+                            <label class="dk-label" for="faqCategory">Topic</label>
+                            <select id="faqCategory" class="atl-input"></select>
+                        </div>
+                        <div class="dk-field">
+                            <fieldset class="faqa-status" style="border:0;padding:0;margin:0;">
+                                <legend class="dk-label">On the website</legend>
+                                <div class="dk-check"><label><input type="radio" name="faqStatus" value="active"> Published</label></div>
+                                <div class="dk-check"><label><input type="radio" name="faqStatus" value="inactive" checked> Hidden</label></div>
+                            </fieldset>
+                        </div>
+                    </div></div>
+                </section>
+
+                <details class="dk-card" open>
+                    <summary>
+                        <i class="dk-card__icon fa-solid fa-eye" aria-hidden="true"></i>
+                        <span class="dk-card__title">Live preview</span>
+                        <i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i>
+                    </summary>
+                    <div class="dk-card__body">
+                        <div id="faqLivePreview" class="faqa-preview"><div class="faq-list" id="faqLiveList"></div></div>
                     </div>
-                    <fieldset class="faqa-status">
-                        <legend class="um-label">On the website</legend>
-                        <label><input type="radio" name="faqStatus" value="active"> Published</label>
-                        <label><input type="radio" name="faqStatus" value="inactive" checked> Hidden</label>
-                    </fieldset>
-                </div>
-                <div class="faqa-livewrap">
-                    <p class="um-label">Preview</p>
-                    <div id="faqLivePreview" class="faqa-preview"><div class="faq-list" id="faqLiveList"></div></div>
-                </div>
-                <p class="faqa-meta" id="faqMeta"></p>
+                </details>
+
+                <p class="faqa-meta" id="faqMeta" style="font-size:12px;color:var(--atl-muted);padding:0 2px;"></p>
             </form>
         </div>
         <div class="atl-drawer__footer">
             <button type="button" class="atl-btn atl-btn--ghost" id="faqCancelBtn">Cancel</button>
-            <button type="button" class="atl-btn atl-btn--primary" id="faqSaveBtn"><i class="fa-solid fa-check"></i> Save</button>
+            <button type="button" class="atl-btn atl-btn--primary" id="faqSaveBtn"><i class="fa-solid fa-check" aria-hidden="true"></i> Save</button>
         </div>
     </div>
 
     <!-- Accolades & Recognition editor drawer (Add / Edit) — js/admin/accolades.js. -->
     <div id="aclDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="aclDrawer" class="atl-drawer atl-drawer--600" role="dialog" aria-labelledby="aclDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="aclDrawer" class="atl-drawer atl-drawer--dk atl-drawer--600" role="dialog" aria-labelledby="aclDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="aclDrawerTitle"><i class="fa-solid fa-award"></i> Add Accolade</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-award"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="aclDrawerTitle" class="dk-title">Add Accolade</h5>
+                    <p class="dk-sub">Awards, nominations &amp; recognition</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="aclDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="dv-subhead">
@@ -11545,9 +11713,15 @@
 
     <!-- Banner Management Centre — create/edit drawer (Prompt 6) -->
     <div id="bnrDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="bnrDrawer" class="atl-drawer atl-drawer--520" role="dialog" aria-labelledby="bnrDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="bnrDrawer" class="atl-drawer atl-drawer--dk atl-drawer--520" role="dialog" aria-labelledby="bnrDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="bnrDrawerTitle"><i class="fa-solid fa-panorama"></i> New Banner</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-panorama"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="bnrDrawerTitle" class="dk-title">New Banner</h5>
+                    <p class="dk-sub">Email banner image</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" onclick="closeAtlDrawer('bnrDrawer')" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
@@ -11614,9 +11788,15 @@
     <!-- Banner Management Centre — assign-to-templates drawer (Prompt 6, Batch 2). Also doubles as the
          "used by" lookup: every checked box here is a template currently using this banner. -->
     <div id="bnrAssignDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="bnrAssignDrawer" class="atl-drawer atl-drawer--520" role="dialog" aria-labelledby="bnrAssignDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="bnrAssignDrawer" class="atl-drawer atl-drawer--dk atl-drawer--520" role="dialog" aria-labelledby="bnrAssignDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="bnrAssignDrawerTitle"><i class="fa-solid fa-link"></i> Assign Banner</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-link"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="bnrAssignDrawerTitle" class="dk-title">Assign Banner</h5>
+                    <p class="dk-sub">Link banner to email templates</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" onclick="closeAtlDrawer('bnrAssignDrawer')" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
@@ -11643,9 +11823,15 @@
 
     <!-- Home slider editor drawer (Add) / docks into expanded cards (Edit) -->
     <div id="homeDrawerBackdrop" class="atl-drawer-backdrop"></div>
-    <div id="homeDrawer" class="atl-drawer atl-drawer--520" role="dialog" aria-labelledby="homeDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="homeDrawer" class="atl-drawer atl-drawer--dk atl-drawer--520" role="dialog" aria-labelledby="homeDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="homeDrawerTitle"><i class="fa-solid fa-film"></i> Add Slide</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-film"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="homeDrawerTitle" class="dk-title">Add Slide</h5>
+                    <p class="dk-sub">Homepage image slider</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="homeDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="dv-subhead">
@@ -11710,7 +11896,7 @@
 
     <!-- Inquiries reading pane — relocated to a slide-in drawer (atl-drawer pattern) -->
     <div id="inqDetailDrawerBackdrop" class="atl-drawer-backdrop" onclick="closeAtlDrawer('inqDetailDrawer')"></div>
-    <div id="inqDetailDrawer" class="atl-drawer atl-drawer--600" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Message detail">
+    <div id="inqDetailDrawer" class="atl-drawer atl-drawer--dk atl-drawer--600" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Message detail">
         <section class="inq-detail-panel inq-detail-panel--drawer" id="inqDetailPanel" aria-label="Message detail">
             <!-- Read View -->
             <div class="inq-read-view" id="inqReadView" style="display:none;">
@@ -11972,317 +12158,332 @@
 
     <!-- Social Link side drawer (atl-drawer pattern) -->
     <div id="socialLinkDrawerBackdrop" class="atl-drawer-backdrop" onclick="closeAtlDrawer('socialLinkDrawer')"></div>
-    <div id="socialLinkDrawer" class="atl-drawer atl-drawer--480" role="dialog" aria-labelledby="socialLinkDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="socialLinkDrawer" class="atl-drawer atl-drawer--dk atl-drawer--480" role="dialog" aria-labelledby="socialLinkDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="socialLinkDrawerTitle"><i class="fa-solid fa-at"></i> Add Social Link</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-at"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="socialLinkDrawerTitle" class="dk-title">Add Social Link</h5>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" onclick="closeAtlDrawer('socialLinkDrawer')" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
-            <form id="socialIconForm" class="um-form">
-                <div class="um-field-group">
-                    <label class="um-label" for="socName">Platform Name</label>
-                    <select id="socName" class="um-input" required>
-                        <option value="">Select Platform</option>
-                        <option value="Discord">Discord</option>
-                        <option value="Facebook">Facebook</option>
-                        <option value="Instagram">Instagram</option>
-                        <option value="LinkedIn">LinkedIn</option>
-                        <option value="Microsoft Teams">Microsoft Teams</option>
-                        <option value="OnlyFans">OnlyFans</option>
-                        <option value="Pinterest">Pinterest</option>
-                        <option value="Quora">Quora</option>
-                        <option value="Reddit">Reddit</option>
-                        <option value="Snapchat">Snapchat</option>
-                        <option value="Spotify">Spotify</option>
-                        <option value="Telegram">Telegram</option>
-                        <option value="Threads">Threads</option>
-                        <option value="TikTok">TikTok</option>
-                        <option value="Tumblr">Tumblr</option>
-                        <option value="Twitch">Twitch</option>
-                        <option value="WeChat">WeChat</option>
-                        <option value="WhatsApp">WhatsApp</option>
-                        <option value="X (Twitter)">X (Twitter)</option>
-                        <option value="YouTube">YouTube</option>
-                    </select>
-                </div>
-                <div class="um-field-group" style="text-align:center;">
-                    <div id="iconPreviewDisplay" style="font-size:40px; margin:8px 0; color: var(--atl-amber); text-shadow:0 0 12px color-mix(in srgb, var(--atl-amber) 40%, transparent); min-height:50px;"></div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="socUrl">Profile URL</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-globe um-input-icon"></i>
-                        <input type="text" id="socUrl" class="um-input" placeholder="e.g. https://facebook.com/mhlongo" required>
-                    </div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label">Status</label>
-                    <div style="display:flex; align-items:center; gap:10px;">
-                        <label class="um-toggle"><input type="checkbox" id="socActive" checked onchange="document.getElementById('socActiveLabel').textContent = this.checked ? 'Active (visible on site)' : 'Inactive (hidden)';"><span class="um-toggle__track"><span class="um-toggle__thumb"></span></span></label>
-                        <span id="socActiveLabel" style="font-size:13px; color:var(--atl-muted);">Active (visible on site)</span>
-                    </div>
-                </div>
-                <button type="submit" class="atl-btn atl-btn--primary" id="socialIconSubmitBtn" style="width:100%; justify-content:center;">
-                    <i class="fa-solid fa-plus-circle"></i> Add Social Link
-                </button>
+            <form id="socialIconForm">
+                <div class="dk-msg" id="socialLinkFeedback"></div>
+                <section class="dk-panel" aria-labelledby="socialLinkPanelLabel">
+                    <div class="dk-panel__head"><i class="fa-solid fa-share-nodes dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="socialLinkPanelLabel">Platform details</span></div>
+                    <div class="dk-panel__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide"><label class="dk-label" for="socName">Platform Name</label>
+                            <select id="socName" class="atl-input" required>
+                                <option value="">Select Platform</option>
+                                <option value="Discord">Discord</option>
+                                <option value="Facebook">Facebook</option>
+                                <option value="Instagram">Instagram</option>
+                                <option value="LinkedIn">LinkedIn</option>
+                                <option value="Microsoft Teams">Microsoft Teams</option>
+                                <option value="OnlyFans">OnlyFans</option>
+                                <option value="Pinterest">Pinterest</option>
+                                <option value="Quora">Quora</option>
+                                <option value="Reddit">Reddit</option>
+                                <option value="Snapchat">Snapchat</option>
+                                <option value="Spotify">Spotify</option>
+                                <option value="Telegram">Telegram</option>
+                                <option value="Threads">Threads</option>
+                                <option value="TikTok">TikTok</option>
+                                <option value="Tumblr">Tumblr</option>
+                                <option value="Twitch">Twitch</option>
+                                <option value="WeChat">WeChat</option>
+                                <option value="WhatsApp">WhatsApp</option>
+                                <option value="X (Twitter)">X (Twitter)</option>
+                                <option value="YouTube">YouTube</option>
+                            </select></div>
+                        <div class="dk-field dk-field--wide" style="align-items:center;">
+                            <div id="iconPreviewDisplay" style="font-size:40px; margin:8px 0; color: var(--atl-amber); text-shadow:0 0 12px color-mix(in srgb, var(--atl-amber) 40%, transparent); min-height:50px; text-align:center;"></div>
+                        </div>
+                        <div class="dk-field dk-field--wide"><label class="dk-label" for="socUrl">Profile URL</label>
+                            <input type="text" id="socUrl" class="atl-input" placeholder="e.g. https://facebook.com/mhlongo" required></div>
+                        <div class="dk-field dk-field--wide" style="flex-direction:row; align-items:center; justify-content:space-between; gap:12px;">
+                            <label class="dk-label" style="margin:0;">Status</label>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <label class="um-toggle"><input type="checkbox" id="socActive" checked onchange="document.getElementById('socActiveLabel').textContent = this.checked ? 'Active (visible on site)' : 'Inactive (hidden)';"><span class="um-toggle__track"><span class="um-toggle__thumb"></span></span></label>
+                                <span id="socActiveLabel" style="font-size:13px; color:var(--atl-muted);">Active (visible on site)</span>
+                            </div>
+                        </div>
+                    </div></div>
+                </section>
             </form>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('socialLinkDrawer')">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="socialIconSubmitBtn" form="socialIconForm">
+                <i class="fa-solid fa-plus-circle"></i> Add Social Link
+            </button>
         </div>
     </div>
 
     <!-- Media Embed side drawer (atl-drawer pattern) -->
     <div id="socialEmbedDrawerBackdrop" class="atl-drawer-backdrop" onclick="closeAtlDrawer('socialEmbedDrawer')"></div>
-    <div id="socialEmbedDrawer" class="atl-drawer atl-drawer--480" role="dialog" aria-labelledby="socialEmbedDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="socialEmbedDrawer" class="atl-drawer atl-drawer--dk atl-drawer--480" role="dialog" aria-labelledby="socialEmbedDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="socialEmbedDrawerTitle"><i class="fa-solid fa-code"></i> Add Media Embed</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="socialEmbedDrawerTitle" class="dk-title">Add Media Embed</h5>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" onclick="closeAtlDrawer('socialEmbedDrawer')" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
-            <form id="socialEmbedForm" class="um-form">
-                <div class="um-field-group">
-                    <label class="um-label" for="embedPlatform">Platform Name</label>
-                    <select id="embedPlatform" class="um-input" required>
-                        <option value="">Select Platform</option>
-                        <option value="YouTube">YouTube</option>
-                        <option value="Vimeo">Vimeo</option>
-                        <option value="Facebook">Facebook</option>
-                        <option value="Instagram">Instagram</option>
-                        <option value="TikTok">TikTok</option>
-                        <option value="X (Twitter)">X (Twitter)</option>
-                        <option value="Twitch">Twitch</option>
-                        <option value="Dailymotion">Dailymotion</option>
-                        <option value="LinkedIn">LinkedIn</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-                <div class="um-field-group" style="text-align:center;">
-                    <div id="embedIconPreviewDisplay" style="font-size:40px; margin:8px 0; color: var(--atl-amber); text-shadow:0 0 12px color-mix(in srgb, var(--atl-amber) 40%, transparent); min-height:50px;"></div>
-                </div>
-                <div class="um-field-group" id="apiKeyGroup" style="display:none;">
-                    <label class="um-label" for="platformApiKey">API Key (Optional)</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-key um-input-icon"></i>
-                        <input type="text" id="platformApiKey" class="um-input" placeholder="Paste Platform API Key here (for rich stats)">
-                    </div>
-                </div>
-                <div id="fbTokenGenerator" style="display:none; background:var(--atl-amber-dim); border:1px solid var(--atl-amber-border); border-radius:8px; padding:16px; margin-bottom:16px;">
-                    <p style="margin-top:0; font-size:13px; color:var(--atl-ink-dim);"><strong style="color: var(--atl-amber);">Generate Facebook Access Token:</strong> Enter your Meta App ID and App Secret to generate an access token. <a href="https://developers.facebook.com/apps" target="_blank" style="color: var(--atl-amber);">Create an App Here</a>.</p>
-                    <div style="display:flex; gap:10px; margin-bottom:10px;">
-                        <div class="um-input-wrap" style="flex:1;">
-                            <i class="fa-solid fa-fingerprint um-input-icon"></i>
-                            <input type="text" id="fbAppId" class="um-input" placeholder="App ID">
+            <form id="socialEmbedForm">
+                <div class="dk-msg" id="socialEmbedFeedback"></div>
+                <section class="dk-panel" aria-labelledby="embedPanelLabel">
+                    <div class="dk-panel__head"><i class="fa-solid fa-film dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="embedPanelLabel">Embed details</span></div>
+                    <div class="dk-panel__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide"><label class="dk-label" for="embedPlatform">Platform Name</label>
+                            <select id="embedPlatform" class="atl-input" required>
+                                <option value="">Select Platform</option>
+                                <option value="YouTube">YouTube</option>
+                                <option value="Vimeo">Vimeo</option>
+                                <option value="Facebook">Facebook</option>
+                                <option value="Instagram">Instagram</option>
+                                <option value="TikTok">TikTok</option>
+                                <option value="X (Twitter)">X (Twitter)</option>
+                                <option value="Twitch">Twitch</option>
+                                <option value="Dailymotion">Dailymotion</option>
+                                <option value="LinkedIn">LinkedIn</option>
+                                <option value="Other">Other</option>
+                            </select></div>
+                        <div class="dk-field dk-field--wide" style="align-items:center;">
+                            <div id="embedIconPreviewDisplay" style="font-size:40px; margin:8px 0; color: var(--atl-amber); text-shadow:0 0 12px color-mix(in srgb, var(--atl-amber) 40%, transparent); min-height:50px; text-align:center;"></div>
                         </div>
-                        <div class="um-input-wrap" style="flex:1;">
-                            <i class="fa-solid fa-lock um-input-icon"></i>
-                            <input type="password" id="fbAppSecret" class="um-input" placeholder="App Secret">
+                        <div class="dk-field dk-field--wide" id="apiKeyGroup" style="display:none;"><label class="dk-label" for="platformApiKey">API Key (Optional)</label>
+                            <input type="text" id="platformApiKey" class="atl-input" placeholder="Paste Platform API Key here (for rich stats)"></div>
+                    </div></div>
+                </section>
+                <div id="fbTokenGenerator" style="display:none;" class="dk-notice dk-notice--warn">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <div>
+                        <p style="margin:0 0 10px; font-size:13px;"><strong>Generate Facebook Access Token:</strong> Enter your Meta App ID and App Secret. <a href="https://developers.facebook.com/apps" target="_blank" style="color: var(--atl-amber);">Create an App Here</a>.</p>
+                        <div style="display:flex; gap:10px; margin-bottom:10px;">
+                            <input type="text" id="fbAppId" class="atl-input" placeholder="App ID" style="flex:1;">
+                            <input type="password" id="fbAppSecret" class="atl-input" placeholder="App Secret" style="flex:1;">
+                        </div>
+                        <button type="button" class="atl-btn atl-btn--ghost" id="generateFbTokenBtn" style="font-size:12px;">Generate Token</button>
+                    </div>
+                </div>
+                <section class="dk-panel" aria-labelledby="embedUrlPanelLabel">
+                    <div class="dk-panel__head"><i class="fa-solid fa-link dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="embedUrlPanelLabel">Source</span></div>
+                    <div class="dk-panel__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide"><label class="dk-label" for="embedUrlCode">Platform URL / Embed Code</label>
+                            <input type="text" id="embedUrlCode" class="atl-input" placeholder="Paste embed code or URL here" required></div>
+                        <div class="dk-field dk-field--wide" style="flex-direction:row; align-items:center; justify-content:space-between; gap:12px;">
+                            <label class="dk-label" style="margin:0;">Status</label>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <label class="um-toggle"><input type="checkbox" id="embedActive" checked onchange="document.getElementById('embedActiveLabel').textContent = this.checked ? 'Active (visible on site)' : 'Inactive (hidden)';"><span class="um-toggle__track"><span class="um-toggle__thumb"></span></span></label>
+                                <span id="embedActiveLabel" style="font-size:13px; color:var(--atl-muted);">Active (visible on site)</span>
+                            </div>
+                        </div>
+                    </div></div>
+                </section>
+                <details class="dk-card" open>
+                    <summary class="dk-card__head">
+                        <i class="fa-solid fa-eye dk-card__icon" aria-hidden="true"></i>
+                        <span class="dk-card__title">Display options</span>
+                        <i class="fa-solid fa-chevron-down dk-card__chev" aria-hidden="true"></i>
+                    </summary>
+                    <div class="dk-card__body">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label">Shown on the public card</label>
+                            <div id="embedShowOptions" style="display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+                                <label class="dk-check"><input type="checkbox" data-show="channel" checked> Channel name</label>
+                                <label class="dk-check"><input type="checkbox" data-show="views" checked> View count</label>
+                                <label class="dk-check"><input type="checkbox" data-show="date" checked> Upload date</label>
+                                <label class="dk-check"><input type="checkbox" data-show="description" checked> Description</label>
+                            </div>
+                            <span class="dk-hint" style="margin-top:8px;">Views and the upload date are read from the platform where it shares them (YouTube: both; Vimeo: date only). Untick anything you would rather not show.</span>
                         </div>
                     </div>
-                    <button type="button" class="um-btn um-btn--ghost um-btn--sm" id="generateFbTokenBtn">Generate Token</button>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="embedUrlCode">Platform URL / Embed Code</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-code um-input-icon"></i>
-                        <input type="text" id="embedUrlCode" class="um-input" placeholder="Paste embed code or URL here" required>
-                    </div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label">Status</label>
-                    <div style="display:flex; align-items:center; gap:10px;">
-                        <label class="um-toggle"><input type="checkbox" id="embedActive" checked onchange="document.getElementById('embedActiveLabel').textContent = this.checked ? 'Active (visible on site)' : 'Inactive (hidden)';"><span class="um-toggle__track"><span class="um-toggle__thumb"></span></span></label>
-                        <span id="embedActiveLabel" style="font-size:13px; color:var(--atl-muted);">Active (visible on site)</span>
-                    </div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label">Shown on the public card</label>
-                    <div id="embedShowOptions" style="display:flex; flex-direction:column; gap:10px;">
-                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--atl-ink); cursor:pointer;"><input type="checkbox" class="um-check" data-show="channel" checked> Channel name</label>
-                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--atl-ink); cursor:pointer;"><input type="checkbox" class="um-check" data-show="views" checked> View count</label>
-                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--atl-ink); cursor:pointer;"><input type="checkbox" class="um-check" data-show="date" checked> Upload date</label>
-                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--atl-ink); cursor:pointer;"><input type="checkbox" class="um-check" data-show="description" checked> Description</label>
-                    </div>
-                    <small style="display:block; margin-top:8px; font-size:12px; color:var(--atl-muted);">Views and the upload date are read from the platform where it shares them (YouTube: both; Vimeo: date only). Untick anything you would rather not show.</small>
-                </div>
-                <button type="submit" class="atl-btn atl-btn--primary" id="socialEmbedSaveBtn" style="width:100%; justify-content:center;">
-                    <i class="fa-solid fa-plus-circle"></i> Add Media Embed
-                </button>
+                </details>
             </form>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('socialEmbedDrawer')">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="socialEmbedSaveBtn" form="socialEmbedForm">
+                <i class="fa-solid fa-plus-circle"></i> Add Media Embed
+            </button>
         </div>
     </div>
 
-    <!-- Add User / Edit User side drawer (atl-drawer pattern) -->
+    <!-- Add User / Edit User side drawer (dk pattern) -->
     <div id="umAddUserDrawerBackdrop" class="atl-drawer-backdrop" onclick="closeAtlDrawer('umAddUserDrawer')"></div>
-    <div id="umAddUserDrawer" class="atl-drawer atl-drawer--480" role="dialog" aria-labelledby="umDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="umAddUserDrawer" class="atl-drawer atl-drawer--dk atl-drawer--480" role="dialog" aria-labelledby="umDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="umDrawerTitle"><i class="fa-solid fa-user-plus"></i> Create New Admin Account</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-user-plus"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="umDrawerTitle" class="dk-title">Create New Admin Account</h5>
+                    <p class="dk-sub">Add a team member with admin portal access</p>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" id="umDrawerClose" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
-            <form id="umAddUserForm" class="um-form" autocomplete="off">
+            <form id="umAddUserForm" autocomplete="off">
                 <input type="hidden" id="umDrawerUserId" value="">
-                <div class="um-form-grid">
-                    <div class="um-field-group">
-                        <label class="um-label" for="umNewUserEmail">Email Address <span class="um-req">*</span></label>
-                        <div class="um-input-wrap">
-                            <i class="fa-regular fa-envelope um-input-icon"></i>
-                            <input type="email" class="um-input" id="umNewUserEmail" placeholder="admin@example.com" required autocomplete="off">
+                <div id="umAddUserFeedback" class="dk-msg" role="status" aria-live="polite"></div>
+
+                <section class="dk-panel" aria-labelledby="umPanelAccount">
+                    <div class="dk-panel__head"><i class="fa-solid fa-id-badge dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="umPanelAccount">Account details</span></div>
+                    <div class="dk-panel__body"><div class="dk-form">
+                        <div class="dk-field">
+                            <label class="dk-label" for="umNewUserEmail">Email address <span class="atl-req">*</span></label>
+                            <input type="email" class="atl-input" id="umNewUserEmail" placeholder="admin@example.com" required autocomplete="off">
+                            <div class="atl-field-error" id="errNewUserEmail" style="display:none;"></div>
                         </div>
-                        <div class="atl-field-error" id="errNewUserEmail" style="display:none;"></div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="umNewUserFullName">Full Name <span class="um-req">*</span></label>
-                        <div class="um-input-wrap">
-                            <i class="fa-regular fa-id-card um-input-icon"></i>
-                            <input type="text" class="um-input" id="umNewUserFullName" placeholder="Full name" required autocomplete="off">
+                        <div class="dk-field">
+                            <label class="dk-label" for="umNewUserFullName">Full name <span class="atl-req">*</span></label>
+                            <input type="text" class="atl-input" id="umNewUserFullName" placeholder="Full name" required autocomplete="off">
+                            <div class="atl-field-error" id="errNewUserFullName" style="display:none;"></div>
                         </div>
-                        <div class="atl-field-error" id="errNewUserFullName" style="display:none;"></div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="umNewUserPhone">Phone <span class="um-req">*</span></label>
-                        <div class="um-input-wrap">
-                            <input type="tel" class="um-input" id="umNewUserPhone" placeholder="Phone number" required>
+                        <div class="dk-field">
+                            <label class="dk-label" for="umNewUserPhone">Phone <span class="atl-req">*</span></label>
+                            <input type="tel" class="atl-input" id="umNewUserPhone" placeholder="Phone number" required>
+                            <div class="atl-field-error" id="errNewUserPhone" style="display:none;"></div>
                         </div>
-                        <div class="atl-field-error" id="errNewUserPhone" style="display:none;"></div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="umNewUserRole">Role</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-shield-halved um-input-icon"></i>
-                            <select class="um-input" id="umNewUserRole">
+                        <div class="dk-field">
+                            <label class="dk-label" for="umNewUserRole">Role</label>
+                            <select class="atl-input" id="umNewUserRole">
                                 <option value="assistant">Assistant</option>
                                 <option value="manager" selected>Manager</option>
                                 <option value="administrator">Administrator</option>
-                                <!-- Options are replaced dynamically by loadAndPopulateRoles() in user-management.js -->
                             </select>
                         </div>
-                    </div>
-                    <div class="um-field-group" id="umNewUserStatusGroup" style="display:none;">
-                        <label class="um-label" for="umNewUserStatus">Status</label>
-                        <div class="um-input-wrap">
-                            <select class="um-input" id="umNewUserStatus">
+                        <div class="dk-field" id="umNewUserStatusGroup" style="display:none;">
+                            <label class="dk-label" for="umNewUserStatus">Status</label>
+                            <select class="atl-input" id="umNewUserStatus">
                                 <option value="1" selected>Active</option>
                                 <option value="0">Suspended</option>
                             </select>
                         </div>
-                    </div>
-                    <div class="um-field-group" id="umNewUserPwdGroup">
-                        <label class="um-label" for="umNewUserPwd"><span id="umPwdLabelText">Password</span></label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-lock um-input-icon"></i>
-                            <input type="password" class="um-input" id="umNewUserPwd" placeholder="Minimum 8 characters" autocomplete="new-password">
-                            <button type="button" class="um-eye-btn" data-target="umNewUserPwd" aria-label="Toggle visibility"><i class="fa-regular fa-eye"></i></button>
-                        </div>
-                        <div class="atl-field-error" id="errNewUserPwd" style="display:none;"></div>
-                        <div class="um-strength-wrap">
-                            <div class="um-strength-bar">
-                                <span class="um-strength-seg" id="umDSeg1"></span>
-                                <span class="um-strength-seg" id="umDSeg2"></span>
-                                <span class="um-strength-seg" id="umDSeg3"></span>
-                                <span class="um-strength-seg" id="umDSeg4"></span>
+                        <div class="dk-field dk-field--wide" id="umNewUserPwdGroup">
+                            <label class="dk-label" for="umNewUserPwd"><span id="umPwdLabelText">Password</span></label>
+                            <div class="dk-field__row">
+                                <input type="password" class="atl-input" id="umNewUserPwd" placeholder="Minimum 8 characters" autocomplete="new-password" style="flex:1">
+                                <button type="button" class="um-eye-btn" data-target="umNewUserPwd" aria-label="Toggle visibility"><i class="fa-regular fa-eye"></i></button>
                             </div>
-                            <span class="um-strength-label" id="umDStrengthLabel">Enter a password</span>
+                            <div class="atl-field-error" id="errNewUserPwd" style="display:none;"></div>
+                            <div class="um-strength-wrap">
+                                <div class="um-strength-bar">
+                                    <span class="um-strength-seg" id="umDSeg1"></span>
+                                    <span class="um-strength-seg" id="umDSeg2"></span>
+                                    <span class="um-strength-seg" id="umDSeg3"></span>
+                                    <span class="um-strength-seg" id="umDSeg4"></span>
+                                </div>
+                                <span class="um-strength-label" id="umDStrengthLabel">Enter a password</span>
+                            </div>
                         </div>
+                    </div></div>
+                </section>
+
+                <div class="dk-notice dk-notice--info" id="umInviteNotice" style="display:none;">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                    <div>No password needed. An invitation email will be sent so the new user can securely set their own password. The link expires in 72 hours.</div>
+                </div>
+
+                <div class="dk-notice dk-notice--info" id="umDrawerPwdTips">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <div>
+                        <ul style="margin:0;padding-left:16px;">
+                            <li>Use at least 8 characters.</li>
+                            <li>Mix uppercase, lowercase, numbers, and symbols.</li>
+                            <li>Avoid using your username as your password.</li>
+                        </ul>
                     </div>
                 </div>
-                <!-- Audit Information (read-only, edit mode only) -->
-                <div id="umAuditGroup" style="display:none; margin-top:20px; padding:12px; background:var(--atl-surface2); border: 1px solid var(--atl-line); border-radius:6px; font-size:12px; color:var(--atl-muted);">
-                    <h5 style="color:var(--atl-amber); margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;"><i class="fa-solid fa-clock-rotate-left"></i> Audit Trail</h5>
-                    <div style="display:flex; flex-direction:column; gap:6px;">
-                        <div><strong>Created By:</strong> <span id="umAuditCreatedBy">-</span></div>
-                        <div><strong>Created On:</strong> <span id="umAuditCreatedOn">-</span></div>
-                        <div><strong>Modified By:</strong> <span id="umAuditModifiedBy">-</span></div>
-                        <div><strong>Modified On:</strong> <span id="umAuditModifiedOn">-</span></div>
+
+                <details class="dk-card" id="umAuditGroup" style="display:none;">
+                    <summary>
+                        <i class="dk-card__icon fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                        <span class="dk-card__title">Audit trail</span>
+                        <i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i>
+                    </summary>
+                    <div class="dk-card__body">
+                        <dl class="dk-rows">
+                            <div class="dk-row"><dt class="dk-k">Created by</dt><dd class="dk-v" id="umAuditCreatedBy">-</dd></div>
+                            <div class="dk-row"><dt class="dk-k">Created on</dt><dd class="dk-v" id="umAuditCreatedOn">-</dd></div>
+                            <div class="dk-row"><dt class="dk-k">Modified by</dt><dd class="dk-v" id="umAuditModifiedBy">-</dd></div>
+                            <div class="dk-row"><dt class="dk-k">Modified on</dt><dd class="dk-v" id="umAuditModifiedOn">-</dd></div>
+                        </dl>
                     </div>
-                </div>
-                <!-- Change History (read-only, edit mode only) — full audit_log trail for this account -->
-                <div id="umChangeHistoryGroup" style="display:none; margin-top:14px; padding:12px; background:var(--atl-surface2); border: 1px solid var(--atl-line); border-radius:6px; font-size:12px; color:var(--atl-muted);">
-                    <h5 style="color:var(--atl-amber); margin:0 0 8px; font-size:12px; text-transform:uppercase; letter-spacing:0.5px;"><i class="fa-solid fa-timeline"></i> Change History</h5>
-                    <div id="umChangeHistoryList"></div>
-                </div><br>
-                <!-- Create-mode notice: the new user sets their own password via an emailed invite link -->
-                <div class="um-invite-notice" id="umInviteNotice" style="display:none;">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    <span>No password needed. An invitation email will be sent so the new user can securely set their own password. The link expires in 72 hours.</span>
-                </div>
-                <div class="um-security-tips" id="umDrawerPwdTips">
-                    <i class="fa-solid fa-circle-info"></i>
-                    <ul>
-                        <li>Use at least 8 characters.</li>
-                        <li>Mix uppercase, lowercase, numbers, and symbols.</li>
-                        <li>Avoid using your username as your password.</li>
-                    </ul>
-                 </div>
-                <div class="um-form-actions">
-                    <button type="submit" class="atl-btn atl-btn--primary" id="umAddUserSubmit">
-                        <i class="fa-solid fa-user-plus"></i> Create Account
-                    </button>
-                    <button type="button" class="atl-btn atl-btn--ghost" id="umAddUserCancel">Cancel</button>
-                </div>
-                <div class="um-feedback" id="umAddUserFeedback" role="status" aria-live="polite"></div>
+                </details>
+
+                <details class="dk-card" id="umChangeHistoryGroup" style="display:none;">
+                    <summary>
+                        <i class="dk-card__icon fa-solid fa-timeline" aria-hidden="true"></i>
+                        <span class="dk-card__title">Change history</span>
+                        <i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i>
+                    </summary>
+                    <div class="dk-card__body">
+                        <div id="umChangeHistoryList"></div>
+                    </div>
+                </details>
             </form>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" id="umAddUserCancel">Cancel</button>
+            <button type="submit" form="umAddUserForm" class="atl-btn atl-btn--primary" id="umAddUserSubmit">
+                <i class="fa-solid fa-user-plus" aria-hidden="true"></i> Create Account
+            </button>
         </div>
     </div>
 
     <!-- Edit Subscriber side drawer (atl-drawer pattern, matches umAddUserDrawer) -->
     <div id="editSubscriberDrawerBackdrop" class="atl-drawer-backdrop" onclick="closeAtlDrawer('editSubscriberDrawer')"></div>
-    <div id="editSubscriberDrawer" class="atl-drawer atl-drawer--480" role="dialog" aria-labelledby="editSubscriberDrawerTitle" aria-modal="true" aria-hidden="true">
+    <div id="editSubscriberDrawer" class="atl-drawer atl-drawer--dk atl-drawer--480" role="dialog" aria-labelledby="editSubscriberDrawerTitle" aria-modal="true" aria-hidden="true">
         <div class="atl-drawer__header">
-            <h5 id="editSubscriberDrawerTitle"><i class="fa-solid fa-user-pen"></i> Edit Subscriber</h5>
+            <div class="dk-head">
+                <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-user-pen"></i></span>
+                <div class="dk-head__text">
+                    <h5 id="editSubscriberDrawerTitle" class="dk-title">Edit Subscriber</h5>
+                </div>
+            </div>
             <button type="button" class="atl-drawer__close" onclick="closeAtlDrawer('editSubscriberDrawer')" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
-            <form id="editSubscriberForm" class="um-form" autocomplete="off">
+            <form id="editSubscriberForm" autocomplete="off">
                 <input type="hidden" id="editSubscriberId" value="">
-                <div class="um-form-grid">
-                    <div class="um-field-group">
-                        <label class="um-label">Email</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-regular fa-envelope um-input-icon"></i>
-                            <input type="text" class="um-input" id="editSubscriberEmail" disabled>
-                        </div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="editSubscriberFirstName">First Name</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-regular fa-user um-input-icon"></i>
-                            <input type="text" class="um-input" id="editSubscriberFirstName" placeholder="First name" maxlength="100">
-                        </div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label">Birthday <span style="color:var(--atl-muted); font-weight:400;">(day &amp; month only, no year)</span></label>
-                        <div style="display:flex; gap:10px;">
-                            <div class="um-input-wrap" style="flex:1;">
-                                <select class="um-input" id="editSubscriberBirthdayDay" aria-label="Birthday day">
+                <div class="dk-msg" id="editSubscriberFeedback" role="status" aria-live="polite"></div>
+                <section class="dk-panel" aria-labelledby="editSubPanelLabel">
+                    <div class="dk-panel__head"><i class="fa-solid fa-address-card dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="editSubPanelLabel">Subscriber details</span></div>
+                    <div class="dk-panel__body"><div class="dk-form">
+                        <div class="dk-field"><label class="dk-label">Email</label>
+                            <input type="text" class="atl-input" id="editSubscriberEmail" disabled></div>
+                        <div class="dk-field"><label class="dk-label" for="editSubscriberFirstName">First Name</label>
+                            <input type="text" class="atl-input" id="editSubscriberFirstName" placeholder="First name" maxlength="100"></div>
+                        <div class="dk-field dk-field--wide"><label class="dk-label">Birthday <span class="dk-hint">(day &amp; month only, no year)</span></label>
+                            <div class="dk-field__row">
+                                <select class="atl-input" id="editSubscriberBirthdayDay" aria-label="Birthday day">
                                     <option value="">Day</option>
                                 </select>
-                            </div>
-                            <div class="um-input-wrap" style="flex:1.4;">
-                                <select class="um-input" id="editSubscriberBirthdayMonth" aria-label="Birthday month">
+                                <select class="atl-input" id="editSubscriberBirthdayMonth" aria-label="Birthday month">
                                     <option value="">Month</option>
                                 </select>
                             </div>
-                        </div>
-                        <div class="atl-field-error" id="errEditSubscriberBirthday" style="display:none;"></div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="editSubscriberTags">Tags <span style="color:var(--atl-muted); font-weight:400;">(comma-separated)</span></label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-tags um-input-icon"></i>
-                            <input type="text" class="um-input" id="editSubscriberTags" placeholder="e.g. vip, booking-client">
-                        </div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="editSubscriberNotes">Internal Notes</label>
-                        <textarea class="um-input" id="editSubscriberNotes" rows="3" placeholder="Not visible to the subscriber" maxlength="2000"></textarea>
-                    </div>
-                </div>
-                <div class="um-form-actions">
-                    <button type="submit" class="atl-btn atl-btn--primary" id="editSubscriberSubmit">
-                        <i class="fa-solid fa-floppy-disk"></i> Save Changes
-                    </button>
-                    <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('editSubscriberDrawer')">Cancel</button>
-                </div>
-                <div class="um-feedback" id="editSubscriberFeedback" role="status" aria-live="polite"></div>
+                            <div class="atl-field-error" id="errEditSubscriberBirthday" style="display:none;"></div></div>
+                        <div class="dk-field dk-field--wide"><label class="dk-label" for="editSubscriberTags">Tags <span class="dk-hint">(comma-separated)</span></label>
+                            <input type="text" class="atl-input" id="editSubscriberTags" placeholder="e.g. vip, booking-client"></div>
+                        <div class="dk-field dk-field--wide"><label class="dk-label" for="editSubscriberNotes">Internal Notes</label>
+                            <textarea class="atl-input" id="editSubscriberNotes" rows="3" placeholder="Not visible to the subscriber" maxlength="2000"></textarea></div>
+                    </div></div>
+                </section>
             </form>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('editSubscriberDrawer')">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="editSubscriberSubmit" form="editSubscriberForm">
+                <i class="fa-solid fa-floppy-disk"></i> Save Changes
+            </button>
         </div>
     </div>
 
@@ -14061,8 +14262,8 @@
         }
         const allDayChk = document.getElementById('boAllDay');
         if (allDayChk) { allDayChk.checked = true; document.getElementById('boTimeFields').style.display = 'none'; }
-        const newCatForm = document.getElementById('boNewCategoryForm');
-        if (newCatForm) newCatForm.style.display = 'none';
+        var boCatCard = document.getElementById('btnBoSaveCategory');
+        if (boCatCard) { var boDet = boCatCard.closest('details'); if (boDet) boDet.removeAttribute('open'); }
         const nameInput = document.getElementById('boNewCategoryName');
         if (nameInput) nameInput.value = '';
         openAtlDrawer('blockOutDrawer');
@@ -14093,8 +14294,9 @@
         customs.push({ value: slug, label: '🎨 ' + name, color });
         boSaveCustomCategories(customs);
         boPopulateCategorySelect();
-        document.getElementById('boNewCategoryForm').style.display = 'none';
         document.getElementById('boNewCategoryName').value = '';
+        var catCard = document.getElementById('btnBoSaveCategory');
+        if (catCard) { var det = catCard.closest('details'); if (det) det.removeAttribute('open'); }
         window.notificationService && window.notificationService.showSuccess('Category "' + name + '" added.');
     });
 
@@ -15625,74 +15827,92 @@
 <!-- blockOutDrawer backdrop -->
 <div id="blockOutDrawerBackdrop" class="atl-drawer-backdrop" onclick="closeAtlDrawer('blockOutDrawer')"></div>
 <!-- blockOutDrawer -->
-<div id="blockOutDrawer" class="atl-drawer atl-drawer--480" role="dialog" aria-labelledby="blockOutDrawerLabel" aria-modal="true">
+<div id="blockOutDrawer" class="atl-drawer atl-drawer--dk atl-drawer--480" role="dialog" aria-labelledby="blockOutDrawerLabel" aria-modal="true">
     <div class="atl-drawer__header">
-        <h5 id="blockOutDrawerLabel">Block Out Time</h5>
+        <div class="dk-head">
+            <span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-calendar-xmark"></i></span>
+            <div class="dk-head__text">
+                <h5 id="blockOutDrawerLabel" class="dk-title">Block Out Time</h5>
+                <p class="dk-sub">Reserve calendar dates</p>
+            </div>
+        </div>
         <button type="button" class="atl-drawer__close" onclick="closeAtlDrawer('blockOutDrawer')" aria-label="Close">×</button>
     </div>
     <div class="atl-drawer__body">
-                            <!-- Date -->
-                            <div class="form-group" style="margin-bottom:14px;">
-                                <label class="mb-label" for="boDate">Start Date <span class="atl-req">*</span></label>
-                                <input type="date" id="boDate" class="atl-input" style="background: var(--atl-paper);color: var(--atl-ink);border-radius:6px;">
-                            </div>
-                            <!-- End Date (optional, for multi-day blocks) -->
-                            <div class="form-group" style="margin-bottom:14px;">
-                                <label class="mb-label" for="boEndDate">End Date <span style="font-weight:400;text-transform:none;letter-spacing:0;">(optional, for multi-day blocks)</span></label>
-                                <input type="date" id="boEndDate" class="atl-input" style="background: var(--atl-paper);color: var(--atl-ink);border-radius:6px;">
-                            </div>
-                            <!-- Category -->
-                            <div class="form-group" style="margin-bottom:14px;">
-                                <label class="mb-label" for="boCategory">Category</label>
-                                <select id="boCategory" class="atl-input" style="background: var(--atl-paper);color: var(--atl-ink);border-radius:6px;">
-                                    <option value="unavailable" data-color="var(--atl-clay)">🔴 Unavailable</option>
-                                    <option value="personal" data-color="var(--atl-blue)">🔵 Personal</option>
-                                    <option value="travel" data-color="var(--atl-sage)">🟢 Travel</option>
-                                    <option value="maintenance" data-color="var(--atl-orange)">🟡 Maintenance</option>
-                                </select>
-                            </div>
-                            <!-- All Day toggle -->
-                            <div class="form-group" style="margin-bottom:14px;">
-                                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;">
-                                    <input type="checkbox" id="boAllDay" checked style="width:16px;height:16px;cursor:pointer;">
-                                    All day
-                                </label>
-                            </div>
-                            <!-- Time + Duration (hidden when All Day) -->
-                            <div id="boTimeFields" style="display:none;">
-                                <div class="form-group" style="margin-bottom:14px;">
-                                    <label class="mb-label" for="boTime">Start Time</label>
-                                    <input type="time" id="boTime" class="atl-input" value="09:00" style="background: var(--atl-paper);color: var(--atl-ink);border-radius:6px;">
-                                </div>
-                                <div class="form-group" style="margin-bottom:14px;">
-                                    <label class="mb-label" for="boDuration">Duration</label>
-                                    <select id="boDuration" class="atl-input" style="background: var(--atl-paper);color: var(--atl-ink);border-radius:6px;">
-                                        <option value="1">1 hour</option>
-                                        <option value="2">2 hours</option>
-                                        <option value="3">3 hours</option>
-                                        <option value="4">4 hours</option>
-                                        <option value="6">6 hours</option>
-                                        <option value="8">8 hours</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <!-- Add Category -->
-                            <div style="border-top: 1px solid var(--atl-line);padding-top:12px;margin-top:4px;">
-                                <button type="button" id="btnBoAddCategory" style="background:none;border:1px dashed var(--atl-line-strong);color: var(--atl-muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;border-radius:6px;padding:6px 12px;width:100%;cursor:pointer;transition:border-color 0.2s,color 0.2s;">
-                                    <i class="fa-solid fa-plus"></i> Add New Category
-                                </button>
-                                <div id="boNewCategoryForm" style="display:none;margin-top:10px;">
-                                    <div style="display:flex;gap:8px;align-items:center;">
-                                        <input type="text" id="boNewCategoryName" class="atl-input" placeholder="Category name" style="flex:1;background: var(--atl-paper);border:1px solid var(--atl-line);color: var(--atl-ink);border-radius:6px;height:36px;">
-                                        <input type="color" id="boNewCategoryColor" value="#c084fc" title="Pick a colour" style="width:36px;height:36px;border-radius:6px;border:1px solid var(--atl-line);cursor:pointer;padding:2px;background: var(--atl-paper);">
-                                        <button type="button" id="btnBoSaveCategory" class="atl-btn atl-btn--primary" style="font-size:12px;height:36px;white-space:nowrap;padding:0 14px;">Add</button>
-                                    </div>
-                                </div>
-                            </div>
+        <div class="dk-msg" id="blockOutFeedback"></div>
+        <section class="dk-panel" aria-labelledby="boDateRangeHd">
+            <div class="dk-panel__head"><i class="fa-regular fa-calendar dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="boDateRangeHd">Date range</span></div>
+            <div class="dk-panel__body"><div class="dk-form">
+                <div class="dk-field">
+                    <label class="dk-label" for="boDate">Start Date <span style="color:var(--atl-clay);">*</span></label>
+                    <input type="date" id="boDate" class="atl-input">
+                </div>
+                <div class="dk-field">
+                    <label class="dk-label" for="boEndDate">End Date</label>
+                    <input type="date" id="boEndDate" class="atl-input">
+                    <span class="dk-hint">Optional, for multi-day blocks.</span>
+                </div>
+                <div class="dk-field dk-field--wide">
+                    <label class="dk-label" for="boCategory">Category</label>
+                    <select id="boCategory" class="atl-input">
+                        <option value="unavailable" data-color="var(--atl-clay)">🔴 Unavailable</option>
+                        <option value="personal" data-color="var(--atl-blue)">🔵 Personal</option>
+                        <option value="travel" data-color="var(--atl-sage)">🟢 Travel</option>
+                        <option value="maintenance" data-color="var(--atl-orange)">🟡 Maintenance</option>
+                    </select>
+                </div>
+                <div class="dk-field dk-field--wide">
+                    <label class="dk-check" for="boAllDay">
+                        <input type="checkbox" id="boAllDay" checked>
+                        <span>All day</span>
+                    </label>
+                </div>
+            </div></div>
+        </section>
+        <section class="dk-panel" id="boTimeFields" style="display:none;" aria-labelledby="boTimeHd">
+            <div class="dk-panel__head"><i class="fa-regular fa-clock dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="boTimeHd">Time</span></div>
+            <div class="dk-panel__body"><div class="dk-form">
+                <div class="dk-field">
+                    <label class="dk-label" for="boTime">Start Time</label>
+                    <input type="time" id="boTime" class="atl-input" value="09:00">
+                </div>
+                <div class="dk-field">
+                    <label class="dk-label" for="boDuration">Duration</label>
+                    <select id="boDuration" class="atl-input">
+                        <option value="1">1 hour</option>
+                        <option value="2">2 hours</option>
+                        <option value="3">3 hours</option>
+                        <option value="4">4 hours</option>
+                        <option value="6">6 hours</option>
+                        <option value="8">8 hours</option>
+                    </select>
+                </div>
+            </div></div>
+        </section>
+        <details class="dk-card">
+            <summary>
+                <i class="dk-card__icon fa-solid fa-palette" aria-hidden="true"></i>
+                <span class="dk-card__title">Custom category</span>
+                <i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i>
+            </summary>
+            <div class="dk-card__body"><div class="dk-form">
+                <div class="dk-field">
+                    <label class="dk-label" for="boNewCategoryName">Category name</label>
+                    <input type="text" id="boNewCategoryName" class="atl-input" placeholder="Category name">
+                </div>
+                <div class="dk-field">
+                    <label class="dk-label" for="boNewCategoryColor">Colour</label>
+                    <input type="color" id="boNewCategoryColor" value="#c084fc" title="Pick a colour" style="width:36px;height:36px;border-radius:6px;border:1px solid var(--atl-line);cursor:pointer;padding:2px;background:var(--atl-paper);">
+                </div>
+                <div class="dk-field dk-field--wide">
+                    <button type="button" id="btnBoSaveCategory" class="atl-btn atl-btn--primary" style="font-size:12px;height:36px;white-space:nowrap;padding:0 14px;">Add</button>
+                </div>
+            </div></div>
+        </details>
     </div>
     <div class="atl-drawer__footer">
-                            <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('blockOutDrawer')">Cancel</button>
-                            <button type="button" class="atl-btn atl-btn--primary" id="btnBlockOutSave">
+        <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('blockOutDrawer')">Cancel</button>
+        <button type="button" class="atl-btn atl-btn--primary" id="btnBlockOutSave">
                                 <i class="fa-solid fa-ban"></i> Block Out
                             </button>
     </div>

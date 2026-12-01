@@ -233,8 +233,9 @@ function resetTeamForm() {
     teamEditId = null;
     $('#team-tab-history').hide();
     window.atlActivateDrawerTab('teamDrawer', 'team-tab-edit');
-    $('#teamDrawerTitle').html('<i class="fa-solid fa-user-tie"></i> Add Team Member');
+    $('#teamDrawerTitle').text('Add Team Member');
     $('#teamSubmitBtn').html('<i class="fa-solid fa-plus-circle"></i> Add Team Member').prop('disabled', false);
+    var pc = document.getElementById('teamPreviewCard'); if (pc) pc.removeAttribute('open');
     refreshTeamPreview();
 }
 window.resetTeamForm = resetTeamForm;
@@ -262,8 +263,9 @@ function applyTeamToEditor(item) {
     if (text) text.textContent = 'Upload a new photo to replace';
     if (item.image_path) { $('#teamPreviewImg').attr('src', item.image_path); $('#teamPreview').show(); }
     else { $('#teamPreview').hide(); $('#teamPreviewImg').attr('src', ''); }
-    $('#teamDrawerTitle').html('<i class="fa-solid fa-user-tie"></i> Edit Team Member');
+    $('#teamDrawerTitle').text('Edit Team Member');
     $('#teamSubmitBtn').html('<i class="fa-solid fa-floppy-disk"></i> Update Team Member').prop('disabled', false);
+    var pc = document.getElementById('teamPreviewCard'); if (pc) pc.setAttribute('open', '');
     $('#team-tab-history').show();
     if (window.loadChangeHistoryCard) window.loadChangeHistoryCard('teamChangeHistoryList', 'team_members', item.id);
     refreshTeamPreview();
