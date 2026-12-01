@@ -55,7 +55,7 @@
         if (arrowL) arrowL.classList.toggle('is-visible', overflow && sl > 4);
         if (arrowR) arrowR.classList.toggle('is-visible', overflow && sl + cw < sw - 4);
     }
-    window._tabBarFade = _tabBarUpdateArrows;
+    window._tabBarFade = function(bar) { if (bar && bar.closest('.atl-tab-wrap')) _tabBarUpdateArrows(bar); };
 
     function _scrollTabIntoView(btn) {
         var bar = btn.closest('.atl-tab-bar') || btn.closest('.bnr-view-bar');
@@ -115,7 +115,7 @@
             btn.addEventListener('click', function() {
                 var target = this.dataset.umTab;
                 var tabBar = this.closest('.atl-tab-bar');
-                var container = tabBar ? tabBar.parentElement : null;
+                var container = tabBar ? (tabBar.closest('.atl-tab-wrap') || tabBar).parentElement : null;
                 // Deactivate buttons in the same tab bar only
                 var siblingBtns = tabBar ? tabBar.querySelectorAll('.atl-tab-btn') : qsa('.atl-tab-btn');
                 siblingBtns.forEach(function(b) { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
