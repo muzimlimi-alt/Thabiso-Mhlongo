@@ -221,6 +221,18 @@
         });
     }
 
+    var PERM_ICONS = {
+        dashboard:'fa-solid fa-gauge-high', notifications:'fa-solid fa-bell', bookings:'fa-solid fa-calendar-check',
+        calendar:'fa-solid fa-calendar-days', events:'fa-solid fa-champagne-glasses', finance:'fa-solid fa-coins',
+        payments:'fa-solid fa-credit-card', invoices:'fa-solid fa-file-invoice-dollar', services:'fa-solid fa-concierge-bell',
+        'payment-setup':'fa-solid fa-gear', inquiries:'fa-solid fa-inbox', newsletter:'fa-solid fa-envelope-open-text',
+        social:'fa-solid fa-share-nodes', contact:'fa-solid fa-address-book', 'site-content':'fa-solid fa-pen-nib',
+        'business-profile':'fa-solid fa-building', legal:'fa-solid fa-scale-balanced', branding:'fa-solid fa-palette',
+        integrations:'fa-solid fa-plug', settings:'fa-solid fa-sliders', users:'fa-solid fa-users-gear',
+        roles:'fa-solid fa-user-shield', security:'fa-solid fa-shield-halved', 'email-logs':'fa-solid fa-envelope',
+        'email-banners':'fa-solid fa-image', 'direct-email':'fa-solid fa-paper-plane'
+    };
+
     function renderPermEditor(d) {
         var container = document.getElementById('rbacPermGrid');
         if (!container) return;
@@ -230,7 +242,6 @@
 
         api('GET', '/api/admin/permissions').then(function (mx) {
             if (!mx.success) return;
-            // mx.modules: [{ key, label, actions }]; mx.permissions: flat [{key, module, action, label, is_sensitive}]
             var allPerms = mx.permissions || [];
             var html = '';
             (mx.modules || []).forEach(function (mod) {
@@ -239,17 +250,22 @@
                 var checkedCount = modPerms.filter(function (p) { return grantedKeys[p.key]; }).length;
                 var allSelected = checkedCount === modPerms.length;
                 var someSelected = checkedCount > 0 && !allSelected;
-                html += '<div class="rbac-perm-module">';
-                html += '<div class="rbac-perm-module__hd">';
-                html += '<h5 class="rbac-perm-module__title">' + esc(mod.label || mod.key).replace(/-/g, ' ') + '</h5>';
+                var icon = PERM_ICONS[mod.key] || 'fa-solid fa-shield-halved';
+                var title = esc(mod.label || mod.key).replace(/-/g, ' ');
+                var allLabel = '';
                 if (!isProtected) {
-                    html += '<label class="rbac-perm-select-all-label">' +
+                    allLabel = '<label class="rbac-perm-select-all-label" style="margin-left:auto;" onclick="event.stopPropagation();">' +
                         '<input type="checkbox" class="rbac-perm-select-all"' +
                         (allSelected ? ' checked' : '') +
                         (someSelected ? ' data-indeterminate="true"' : '') +
                         '> <span>All</span></label>';
                 }
-                html += '</div>';
+                html += '<details class="dk-card" open>';
+                html += '<summary><i class="' + icon + ' dk-card__icon" aria-hidden="true"></i>' +
+                    '<span class="dk-card__title">' + title + '</span>' +
+                    allLabel +
+                    '<i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>';
+                html += '<div class="dk-card__body">';
                 modPerms.forEach(function (p) {
                     var checked = grantedKeys[p.key] ? ' checked' : '';
                     var disabled = isProtected ? ' disabled' : '';
@@ -258,10 +274,9 @@
                     if (p.is_sensitive) html += '<span style="font-size:10px; color:var(--atl-orange); margin-left:auto;">SENSITIVE</span>';
                     html += '</div>';
                 });
-                html += '</div>';
+                html += '</div></details>';
             });
             container.innerHTML = html || '<p class="ntf-empty">No permissions found.</p>';
-            // indeterminate must be set via JS, not HTML attribute
             container.querySelectorAll('.rbac-perm-select-all[data-indeterminate="true"]').forEach(function (cb) {
                 cb.indeterminate = true;
             });
@@ -319,16 +334,16 @@
 
         // Select-all toggle: check/uncheck every perm in the module
         $(document).on('change', '#rbacPermGrid .rbac-perm-select-all', function () {
-            var $module = $(this).closest('.rbac-perm-module');
+            var $card = $(this).closest('.dk-card');
             var checked = this.checked;
             this.indeterminate = false;
-            $module.find('input[data-perm-key]:not(:disabled)').prop('checked', checked);
+            $card.find('input[data-perm-key]:not(:disabled)').prop('checked', checked);
         });
 
         // Individual perm change: sync the module's select-all state
         $(document).on('change', '#rbacPermGrid input[data-perm-key]', function () {
-            var $module = $(this).closest('.rbac-perm-module');
-            var $selectAll = $module.find('.rbac-perm-select-all');
+            var $card = $(this).closest('.dk-card');
+            var $selectAll = $card.find('.rbac-perm-select-all');
             if (!$selectAll.length) return;
             var $perms = $module.find('input[data-perm-key]:not(:disabled)');
             var total = $perms.length;

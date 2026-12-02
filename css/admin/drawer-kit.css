@@ -28,8 +28,8 @@
    (dark: #0a0a0a / #1a1a1a, light: #f2eee6 / #fffdf8, ember: #110c08 / #221a11) - the same relationship the Track drawer uses. */
 .atl-drawer--dk .atl-drawer__body {
     background: var(--atl-paper);
-    padding: var(--atl-sp-lg);
-    display: flex; flex-direction: column; gap: var(--atl-sp-md);
+    padding: var(--atl-sp-md) var(--atl-sp-lg);
+    display: flex; flex-direction: column; gap: var(--atl-sp-sm);
 }
 /* The body is a scrolling flex column: without this its children SHRINK to fit instead of scrolling (the facts band collapsed to a line, cards crushed their own rows). */
 .atl-drawer--dk .atl-drawer__body > * { flex: none; }
@@ -37,13 +37,16 @@
 .atl-drawer--dk .atl-drawer__footer { padding-left: var(--atl-sp-lg); padding-right: var(--atl-sp-lg); }
 
 /* A wrapper whose children are cards (a drawer whose content is written by JavaScript): same rhythm as the body itself.
-   Forms and tab-panels that wrap dk-cards/panels inherit the same flex gap so the spacing stays consistent. */
+   Forms and tab-panels that wrap dk-cards/panels inherit the same flex gap so the spacing stays consistent.
+   The > div > form selector handles mount wrapper divs (e.g. galleryFormHomeMount, eventsFormHomeMount). */
 .dk-stack,
 .atl-drawer--dk .atl-drawer__body > form,
-.atl-drawer--dk .dv-panel > form { display: flex; flex-direction: column; gap: var(--atl-sp-md); }
+.atl-drawer--dk .dv-panel > form,
+.atl-drawer--dk .dv-panel > div > form { display: flex; flex-direction: column; gap: var(--atl-sp-sm); }
 .dk-stack > *,
 .atl-drawer--dk .atl-drawer__body > form > *,
-.atl-drawer--dk .dv-panel > form > * { flex: none; }
+.atl-drawer--dk .dv-panel > form > *,
+.atl-drawer--dk .dv-panel > div > form > * { flex: none; }
 
 /* Header: icon tile + serif title (+ optional subtitle) on the left, round close button on the right. */
 .dk-head { display: flex; align-items: center; gap: var(--atl-sp-md); min-width: 0; }

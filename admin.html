@@ -8084,9 +8084,9 @@
                     <form id="rbacRoleForm" autocomplete="off">
                         <input type="hidden" id="rbacRoleId">
                         <div class="dk-msg" id="rbacRoleMsg"></div>
-                        <section class="dk-panel" aria-labelledby="rbacRolePanelLabel">
-                            <div class="dk-panel__head"><i class="fa-solid fa-id-badge dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="rbacRolePanelLabel">Role details</span></div>
-                            <div class="dk-panel__body"><div class="dk-form">
+                        <details class="dk-card" open>
+                            <summary><i class="fa-solid fa-id-badge dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="rbacRolePanelLabel">Role details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                            <div class="dk-card__body"><div class="dk-form">
                                 <div class="dk-field"><label class="dk-label" for="rbacRoleName">Role Name</label>
                                     <input type="text" class="atl-input" id="rbacRoleName" required placeholder="e.g. Finance Officer"></div>
                                 <div class="dk-field"><label class="dk-label" for="rbacRoleKey">Key <span class="dk-hint">(auto-filled from name)</span></label>
@@ -8099,7 +8099,7 @@
                                 <div class="dk-field dk-field--wide"><label class="dk-label" for="rbacRoleDesc">Description</label>
                                     <textarea class="atl-input" id="rbacRoleDesc" rows="2" placeholder="Optional description"></textarea></div>
                             </div></div>
-                        </section>
+                        </details>
                     </form>
                 </div>
                 <div class="atl-drawer__footer">
@@ -8122,7 +8122,7 @@
                 </div>
                 <div class="atl-drawer__body">
                     <div class="dk-msg" id="rbacPermMsg"></div>
-                    <div id="rbacPermGrid"><p class="ntf-empty">Loading…</p></div>
+                    <div id="rbacPermGrid" class="dk-stack"><p class="ntf-empty">Loading…</p></div>
                 </div>
                 <div class="atl-drawer__footer">
                     <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('rbacPermDrawer')">Cancel</button>
@@ -10358,71 +10358,71 @@
         <div class="atl-drawer__body">
           <section class="dv-panel" role="tabpanel" id="evt-panel-edit" aria-labelledby="evt-tab-edit" tabindex="0">
             <div id="eventsFormHomeMount">
-                <form id="eventsForm" class="um-form" autocomplete="off">
+                <div class="dk-msg" id="eventsFeedback"></div>
+                <form id="eventsForm" autocomplete="off">
                     <div class="form-group" style="display: none;" id="eventVideoWarning">
-                        <div class="alert alert-warning" style="padding: 10px; font-size: 12px; margin-bottom: 10px;">
-                            <strong>Video Upload Error!</strong><br>You cannot upload local videos. Please paste a YouTube/Vimeo URL below.
+                        <div class="dk-notice dk-notice--bad">
+                            <strong>Video Upload Error!</strong> You cannot upload local videos. Please paste a YouTube/Vimeo URL below.
                         </div>
                     </div>
 
-                    <div class="um-field-group">
-                        <label class="um-label" for="eventsTitle">Event Title</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-heading um-input-icon"></i>
-                            <input type="text" id="eventsTitle" class="um-input" placeholder="e.g. Soweto Comedy Festival" required>
-                        </div>
-                    </div>
+                    <details class="dk-card" open>
+                        <summary><i class="fa-solid fa-calendar-plus dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="evtDetailsHd">Event details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                        <div class="dk-card__body"><div class="dk-form">
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="eventsTitle">Event Title</label>
+                                <input type="text" id="eventsTitle" class="atl-input" placeholder="e.g. Soweto Comedy Festival" required>
+                            </div>
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="eventsDesc">Event Description</label>
+                                <textarea id="eventsDesc" class="atl-input" placeholder="Short description..." rows="5" style="resize: vertical;"></textarea>
+                            </div>
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="eventsTicketUrl">Ticket Sales Link</label>
+                                <input type="url" id="eventsTicketUrl" class="atl-input" placeholder="https://webtickets.co.za/...">
+                            </div>
+                        </div></div>
+                    </details>
 
-                    <div class="um-field-group">
-                        <label class="um-label" for="eventsDesc">Event Description</label>
-                        <textarea id="eventsDesc" class="um-input" placeholder="Short description..." rows="5" style="resize: vertical;"></textarea>
-                    </div>
-
-                    <div class="um-field-group">
-                        <label class="um-label">Event Poster Upload</label>
-                        <label for="eventsFile" id="eventsUploadZone" class="um-upload-zone">
-                            <i class="fa-solid fa-image um-upload-icon"></i>
-                            <p class="um-upload-text" id="eventsUploadText">Select or drop event poster</p>
-                            <input type="file" id="eventsFile" class="um-file-input" accept="image/*">
-                            <small class="help-block">High-resolution JPG/PNG recommended.</small>
-                        </label>
-                        <div id="evtPosterPreview" style="display:none; margin-top:10px; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:100%;">
-                            <img id="evtPosterPreviewImg" src="" alt="Poster preview" style="display:block; width:100%; max-height:200px; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
-                            <span style="position:absolute; top:8px; right:8px; background:var(--atl-scrim); color:#fff; font-size:11px; font-family:'Outfit',sans-serif; padding:2px 8px; border-radius:20px; pointer-events:none;">Preview</span>
-                        </div>
-                    </div>
-
-                    <div class="um-field-group">
-                        <label class="um-label" for="eventsTicketUrl">Ticket Sales Link</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-ticket um-input-icon"></i>
-                            <input type="url" id="eventsTicketUrl" class="um-input" placeholder="https://webtickets.co.za/...">
-                        </div>
-                    </div>
-
-                    <div class="um-form-grid">
-                        <div class="um-field-group">
-                            <label class="um-label" for="eventsDate">Start Date &amp; Time</label>
-                            <div class="um-input-wrap">
-                                <i class="fa-regular fa-clock um-input-icon"></i>
-                                <input type="text" id="eventsDate" class="um-input" placeholder="Select Date/Time" required>
+                    <details class="dk-card" open>
+                        <summary><i class="fa-solid fa-image dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="evtPosterHd">Event poster</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                        <div class="dk-card__body">
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label">Event Poster Upload</label>
+                                <label for="eventsFile" id="eventsUploadZone" class="um-upload-zone">
+                                    <i class="fa-solid fa-image um-upload-icon"></i>
+                                    <p class="um-upload-text" id="eventsUploadText">Select or drop event poster</p>
+                                    <input type="file" id="eventsFile" class="um-file-input" accept="image/*">
+                                    <small class="help-block">High-resolution JPG/PNG recommended.</small>
+                                </label>
+                                <div id="evtPosterPreview" style="display:none; margin-top:10px; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:100%;">
+                                    <img id="evtPosterPreviewImg" src="" alt="Poster preview" style="display:block; width:100%; max-height:200px; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
+                                    <span style="position:absolute; top:8px; right:8px; background:var(--atl-scrim); color:#fff; font-size:11px; font-family:'Outfit',sans-serif; padding:2px 8px; border-radius:20px; pointer-events:none;">Preview</span>
+                                </div>
                             </div>
                         </div>
-                        <div class="um-field-group">
-                            <label class="um-label" for="eventsEndTime">End Date &amp; Time <span style="font-weight:400;text-transform:none;letter-spacing:0;">(optional)</span></label>
-                            <div class="um-input-wrap">
-                                <i class="fa-regular fa-clock-rotate-left um-input-icon"></i>
-                                <input type="text" id="eventsEndTime" class="um-input" placeholder="Select End Date &amp; Time">
-                            </div>
-                        </div>
-                    </div>
+                    </details>
 
-                    <div class="um-form-grid">
-                        <div class="um-field-group">
-                            <label class="um-label" for="eventsType">Event Category</label>
-                            <div class="um-input-wrap">
-                                <i class="fa-solid fa-tag um-input-icon"></i>
-                                <select id="eventsType" class="um-input">
+                    <details class="dk-card" open>
+                        <summary><i class="fa-solid fa-clock dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="evtScheduleHd">Schedule</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                        <div class="dk-card__body"><div class="dk-form">
+                            <div class="dk-field">
+                                <label class="dk-label" for="eventsDate">Start Date &amp; Time</label>
+                                <input type="text" id="eventsDate" class="atl-input" placeholder="Select Date/Time" required>
+                            </div>
+                            <div class="dk-field">
+                                <label class="dk-label" for="eventsEndTime">End Date &amp; Time <span style="font-weight:400;text-transform:none;letter-spacing:0;">(optional)</span></label>
+                                <input type="text" id="eventsEndTime" class="atl-input" placeholder="Select End Date &amp; Time">
+                            </div>
+                        </div></div>
+                    </details>
+
+                    <details class="dk-card" open>
+                        <summary><i class="fa-solid fa-location-dot dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="evtVenueHd">Venue</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                        <div class="dk-card__body"><div class="dk-form">
+                            <div class="dk-field">
+                                <label class="dk-label" for="eventsType">Event Category</label>
+                                <select id="eventsType" class="atl-input">
                                     <option value="">Select Category</option>
                                     <option value="Corporate Event">Corporate Event</option>
                                     <option value="Festival / Concert">Festival / Concert</option>
@@ -10434,132 +10434,100 @@
                                     <option value="Other">Other</option>
                                 </select>
                             </div>
-                        </div>
-                        <div class="um-field-group">
-                            <label class="um-label" for="eventsVenue">Venue Name</label>
-                            <div class="um-input-wrap">
-                                <i class="fa-solid fa-location-dot um-input-icon"></i>
-                                <input type="text" id="eventsVenue" class="um-input" placeholder="Use Venue Search below to populate" required readonly>
+                            <div class="dk-field">
+                                <label class="dk-label" for="eventsVenue">Venue Name</label>
+                                <input type="text" id="eventsVenue" class="atl-input" placeholder="Use Venue Search below to populate" required readonly>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="um-field-group">
-                        <label class="um-label" for="eventsVenueSearch">Venue Search (Google Maps)</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-magnifying-glass-location um-input-icon"></i>
-                            <input type="text" id="eventsVenueSearch" class="um-input" placeholder="Search for a location...">
-                            <!-- Google Place data for the selected venue (2026-09-29 location-search consolidation)
-                                 — used to create/link a proper `venues` row, same as a booking's venue does;
-                                 previously this drawer never captured a place_id at all, so an Events venue could
-                                 never be linked to the venues table (parity fix, see js/admin/events.js). -->
-                            <input type="hidden" id="eventsVenuePlaceId">
-                            <input type="hidden" id="eventsVenueAddress">
-                            <input type="hidden" id="eventsVenueCity">
-                            <input type="hidden" id="eventsVenueState">
-                            <input type="hidden" id="eventsVenueCountry">
-                            <input type="hidden" id="eventsVenuePostalCode">
-                            <input type="hidden" id="eventsVenueLatitude">
-                            <input type="hidden" id="eventsVenueLongitude">
-                        </div>
-                        <small class="help-block">Select a location here to auto-fill the Venue Name above.</small>
-                    </div>
-
-                    <div class="um-field-group">
-                        <label class="um-label" for="eventsVenueMapLink">Map URL / Pin</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-map-location-dot um-input-icon"></i>
-                            <input type="url" id="eventsVenueMapLink" class="um-input" placeholder="https://maps.google.com/...">
-                        </div>
-                    </div>
-
-                    <div class="um-field-group">
-                        <label class="um-label" for="eventsCapacity">Capacity <span style="font-weight:400;color:var(--atl-muted);">(optional)</span></label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-users um-input-icon"></i>
-                            <input type="number" id="eventsCapacity" class="um-input" placeholder="e.g. 500" min="1">
-                        </div>
-                    </div>
-
-                    <!-- Shown in the public event pop-up's Featuring / Organiser panels; a panel is left out when its field is blank -->
-                    <div class="um-form-grid">
-                        <div class="um-field-group">
-                            <label class="um-label" for="eventsFeaturing">Featuring <span style="font-weight:400;color:var(--atl-muted);">(optional)</span></label>
-                            <div class="um-input-wrap">
-                                <i class="fa-solid fa-microphone um-input-icon"></i>
-                                <input type="text" id="eventsFeaturing" class="um-input" placeholder="e.g. Thabiso Mhlongo, Skhumba Hlophe" maxlength="200">
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="eventsVenueSearch">Venue Search (Google Maps)</label>
+                                <input type="text" id="eventsVenueSearch" class="atl-input" placeholder="Search for a location...">
+                                <input type="hidden" id="eventsVenuePlaceId">
+                                <input type="hidden" id="eventsVenueAddress">
+                                <input type="hidden" id="eventsVenueCity">
+                                <input type="hidden" id="eventsVenueState">
+                                <input type="hidden" id="eventsVenueCountry">
+                                <input type="hidden" id="eventsVenuePostalCode">
+                                <input type="hidden" id="eventsVenueLatitude">
+                                <input type="hidden" id="eventsVenueLongitude">
+                                <span class="dk-hint">Select a location here to auto-fill the Venue Name above.</span>
                             </div>
-                        </div>
-                        <div class="um-field-group">
-                            <label class="um-label" for="eventsOrganiser">Organiser <span style="font-weight:400;color:var(--atl-muted);">(optional)</span></label>
-                            <div class="um-input-wrap">
-                                <i class="fa-solid fa-user-tie um-input-icon"></i>
-                                <input type="text" id="eventsOrganiser" class="um-input" placeholder="e.g. Thabiso Mhlongo Management" maxlength="200">
+                            <div class="dk-field">
+                                <label class="dk-label" for="eventsVenueMapLink">Map URL / Pin</label>
+                                <input type="url" id="eventsVenueMapLink" class="atl-input" placeholder="https://maps.google.com/...">
                             </div>
-                        </div>
-                    </div>
+                            <div class="dk-field">
+                                <label class="dk-label" for="eventsCapacity">Capacity <span style="font-weight:400;color:var(--atl-muted);">(optional)</span></label>
+                                <input type="number" id="eventsCapacity" class="atl-input" placeholder="e.g. 500" min="1">
+                            </div>
+                        </div></div>
+                    </details>
 
-                    <div class="um-field-group">
-                        <label class="um-label" for="eventsStatus">Publishing Status</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-circle-info um-input-icon"></i>
-                            <select id="eventsStatus" class="um-input">
-                                <option value="upcoming">Published (Visible on main site)</option>
-                                <option value="draft">Draft (Hidden from main site)</option>
-                                <option value="sold_out">Sold Out (Visible, tickets unavailable)</option>
-                                <option value="postponed">Postponed (Visible, new date TBD)</option>
-                                <option value="live">Live (Active / In-Progress)</option>
-                                <option value="completed">Completed (Archived)</option>
-                                <option value="cancelled">Cancelled</option>
-                            </select>
-                        </div>
-                    </div>
+                    <details class="dk-card" open>
+                        <summary><i class="fa-solid fa-microphone dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="evtPeopleHd">People</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                        <div class="dk-card__body"><div class="dk-form">
+                            <div class="dk-field">
+                                <label class="dk-label" for="eventsFeaturing">Featuring <span style="font-weight:400;color:var(--atl-muted);">(optional)</span></label>
+                                <input type="text" id="eventsFeaturing" class="atl-input" placeholder="e.g. Thabiso Mhlongo, Skhumba Hlophe" maxlength="200">
+                            </div>
+                            <div class="dk-field">
+                                <label class="dk-label" for="eventsOrganiser">Organiser <span style="font-weight:400;color:var(--atl-muted);">(optional)</span></label>
+                                <input type="text" id="eventsOrganiser" class="atl-input" placeholder="e.g. Thabiso Mhlongo Management" maxlength="200">
+                            </div>
+                        </div></div>
+                    </details>
 
-                    <!-- Hidden fields -->
-                    <input type="hidden" id="eventsId">
-                    <input type="hidden" id="eventsFallbackUrl">
-                    <input type="hidden" id="eventsBookingId">
+                    <details class="dk-card" open>
+                        <summary><i class="fa-solid fa-eye dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="evtPublishHd">Publishing</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                        <div class="dk-card__body"><div class="dk-form">
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="eventsStatus">Publishing Status</label>
+                                <select id="eventsStatus" class="atl-input">
+                                    <option value="upcoming">Published (Visible on main site)</option>
+                                    <option value="draft">Draft (Hidden from main site)</option>
+                                    <option value="sold_out">Sold Out (Visible, tickets unavailable)</option>
+                                    <option value="postponed">Postponed (Visible, new date TBD)</option>
+                                    <option value="live">Live (Active / In-Progress)</option>
+                                    <option value="completed">Completed (Archived)</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
 
-                    <div class="um-field-group" id="eventsConflictResolutionGroup">
-                        <label class="um-label" for="eventsBlockType">Calendar Conflict Resolution</label>
-                        <div class="um-input-wrap">
-                            <select id="eventsBlockType" class="um-input">
-                                <option value="none">Do not block calendar</option>
-                                <option value="hold">Reserve this date for the event only (Soft Hold)</option>
-                                <option value="booking">Create a full booking placeholder</option>
-                            </select>
-                        </div>
-                    </div>
+                            <input type="hidden" id="eventsId">
+                            <input type="hidden" id="eventsFallbackUrl">
+                            <input type="hidden" id="eventsBookingId">
 
-                    <div id="eventsLinkedBookingBadge" style="display:none; margin-bottom: 20px; padding: 12px; background: var(--atl-amber-dim); border: 1px solid var(--atl-amber-border); border-radius: 4px;">
-                        <span style="color: var(--atl-amber); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;"><i class="fa-solid fa-link"></i> Promoted from Booking</span>
-                        <div style="margin-top: 5px; font-size: 13px; color: var(--atl-ink);">This event is linked to a private booking. <a href="#" id="eventsLinkedBookingLink" style="color: var(--atl-amber); text-decoration: underline;">View Booking</a></div>
-                    </div>
+                            <div class="dk-field dk-field--wide" id="eventsConflictResolutionGroup">
+                                <label class="dk-label" for="eventsBlockType">Calendar Conflict Resolution</label>
+                                <select id="eventsBlockType" class="atl-input">
+                                    <option value="none">Do not block calendar</option>
+                                    <option value="hold">Reserve this date for the event only (Soft Hold)</option>
+                                    <option value="booking">Create a full booking placeholder</option>
+                                </select>
+                            </div>
 
-                    <div class="um-field-group" style="display:flex;align-items:center;gap:10px;padding:8px 0;">
-                        <input type="checkbox" id="eventsGcalSync" checked style="accent-color: var(--atl-amber);width:15px;height:15px;cursor:pointer;">
-                        <label for="eventsGcalSync" style="margin:0;cursor:pointer;font-size:12px;color:var(--atl-muted);display:flex;align-items:center;gap:6px;">
-                            <i class="fa-brands fa-google" style="color: var(--atl-amber);font-size:11px;"></i>
-                            Sync to Google Calendar
-                        </label>
-                    </div>
+                            <div id="eventsLinkedBookingBadge" class="dk-field dk-field--wide" style="display:none;">
+                                <div style="padding: 12px; background: var(--atl-amber-dim); border: 1px solid var(--atl-amber-border); border-radius: 4px;">
+                                    <span style="color: var(--atl-amber); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;"><i class="fa-solid fa-link"></i> Promoted from Booking</span>
+                                    <div style="margin-top: 5px; font-size: 13px; color: var(--atl-ink);">This event is linked to a private booking. <a href="#" id="eventsLinkedBookingLink" style="color: var(--atl-amber); text-decoration: underline;">View Booking</a></div>
+                                </div>
+                            </div>
 
-                    <div id="eventsGcalLinkBadge" style="display:none;margin-bottom:14px;padding:8px 12px;background:color-mix(in srgb, var(--atl-blue) 8%, transparent);border:1px solid color-mix(in srgb, var(--atl-blue) 25%, transparent);border-radius:6px;font-size:12px;color:var(--atl-blue);">
-                        <i class="fa-brands fa-google" style="margin-right:6px;"></i>
-                        Synced to Google Calendar &mdash; <a id="eventsGcalLink" href="#" target="_blank" style="color:var(--atl-blue);text-decoration:underline;">View Event</a>
-                    </div>
+                            <div class="dk-field dk-field--wide dk-check">
+                                <input type="checkbox" id="eventsGcalSync" checked style="accent-color: var(--atl-amber);width:15px;height:15px;cursor:pointer;">
+                                <label for="eventsGcalSync" style="margin:0;cursor:pointer;font-size:12px;color:var(--atl-muted);display:flex;align-items:center;gap:6px;">
+                                    <i class="fa-brands fa-google" style="color: var(--atl-amber);font-size:11px;"></i>
+                                    Sync to Google Calendar
+                                </label>
+                            </div>
 
-                    <div class="um-form-actions" style="justify-content:flex-end; gap:10px;">
-                        <button type="button" class="atl-btn um-btn--danger evt-form-action-btn" id="evtCancelEventBtn" style="display:none; margin-right:auto;">
-                            <i class="fa-solid fa-ban"></i> Cancel Event
-                        </button>
-                        <button type="button" class="atl-btn atl-btn--ghost evt-form-action-btn" onclick="cancelEventEdit();">
-                            Cancel
-                        </button>
-                        <button type="submit" class="atl-btn atl-btn--primary evt-form-action-btn" id="eventsSubmitBtn">
-                            <i class="fa-solid fa-calendar-check"></i> Add Event
-                        </button>
-                    </div>
+                            <div id="eventsGcalLinkBadge" class="dk-field dk-field--wide" style="display:none;">
+                                <div style="padding:8px 12px;background:color-mix(in srgb, var(--atl-blue) 8%, transparent);border:1px solid color-mix(in srgb, var(--atl-blue) 25%, transparent);border-radius:6px;font-size:12px;color:var(--atl-blue);">
+                                    <i class="fa-brands fa-google" style="margin-right:6px;"></i>
+                                    Synced to Google Calendar &mdash; <a id="eventsGcalLink" href="#" target="_blank" style="color:var(--atl-blue);text-decoration:underline;">View Event</a>
+                                </div>
+                            </div>
+                        </div></div>
+                    </details>
                 </form>
             </div>
           </section>
@@ -10569,10 +10537,20 @@
                 <div id="evtChangeHistoryList"></div>
             </div>
           </section>
-          <!-- Event ticketing: tiers, capacity and the sales switch for THIS event (js/admin/ticketing.js) -->
           <section class="dv-panel" role="tabpanel" id="evt-panel-tickets" aria-labelledby="evt-tab-tickets" tabindex="0" hidden>
             <div id="tktEventMount" class="tkt-event"></div>
           </section>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn um-btn--danger evt-form-action-btn" id="evtCancelEventBtn" style="display:none; margin-right:auto;">
+                <i class="fa-solid fa-ban"></i> Cancel Event
+            </button>
+            <button type="button" class="atl-btn atl-btn--ghost evt-form-action-btn" onclick="cancelEventEdit();">
+                Cancel
+            </button>
+            <button type="submit" class="atl-btn atl-btn--primary evt-form-action-btn" id="eventsSubmitBtn" form="eventsForm">
+                <i class="fa-solid fa-calendar-check"></i> Add Event
+            </button>
         </div>
     </div>
 
@@ -10627,9 +10605,9 @@
         <div class="atl-drawer__body">
             <div class="dk-msg" id="heroFeedback"></div>
             <form id="heroForm">
-                <section class="dk-panel" aria-labelledby="heroDetailsHd">
-                    <div class="dk-panel__head"><i class="fa-solid fa-quote-left dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="heroDetailsHd">Hero content</span></div>
-                    <div class="dk-panel__body"><div class="dk-form">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-quote-left dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="heroDetailsHd">Hero content</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
                         <div class="dk-field dk-field--wide">
                             <label class="dk-label" for="taglineInput">Tagline</label>
                             <input type="text" id="taglineInput" class="atl-input" placeholder="Officially funny since 2014">
@@ -10641,7 +10619,7 @@
                             <span class="dk-hint">Plain text. To italicise a word, wrap it like <code>&lt;em&gt;word&lt;/em&gt;</code>.</span>
                         </div>
                     </div></div>
-                </section>
+                </details>
             </form>
         </div>
         <div class="atl-drawer__footer">
@@ -10668,9 +10646,9 @@
         <div class="atl-drawer__body">
             <div class="dk-msg" id="announceFeedback"></div>
             <form id="announceForm">
-                <section class="dk-panel" aria-labelledby="announceSettingsHd">
-                    <div class="dk-panel__head"><i class="fa-solid fa-toggle-on dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="announceSettingsHd">Display settings</span></div>
-                    <div class="dk-panel__body"><div class="dk-form">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-toggle-on dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="announceSettingsHd">Display settings</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
                         <div class="dk-field dk-field--wide">
                             <label class="dk-check" for="announceEnabled">
                                 <input type="checkbox" id="announceEnabled">
@@ -10694,17 +10672,17 @@
                             <span class="dk-hint" id="announceSpeedHelp">How fast the message crosses the bar (5 is the usual speed). It only applies while the text is set to scroll.</span>
                         </div>
                     </div></div>
-                </section>
-                <section class="dk-panel" aria-labelledby="announceContentHd">
-                    <div class="dk-panel__head"><i class="fa-solid fa-align-left dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="announceContentHd">Content</span></div>
-                    <div class="dk-panel__body"><div class="dk-form">
+                </details>
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-align-left dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="announceContentHd">Content</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
                         <div class="dk-field dk-field--wide">
                             <label class="dk-label" for="announceInput">Message</label>
                             <textarea id="announceInput" class="atl-input" rows="3" placeholder="Announcement message&hellip;"></textarea>
                             <span class="dk-hint">Plain text. Use <code>&lt;strong&gt;&hellip;&lt;/strong&gt;</code> to bold part of it.</span>
                         </div>
                     </div></div>
-                </section>
+                </details>
             </form>
         </div>
         <div class="atl-drawer__footer">
@@ -10731,13 +10709,13 @@
         <div class="atl-drawer__body">
             <div class="dk-msg" id="featuresFeedback"></div>
             <form id="featuresForm">
-                <section class="dk-panel" aria-labelledby="featCardsHd">
-                    <div class="dk-panel__head"><i class="fa-solid fa-hashtag dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="featCardsHd">Feature cards</span></div>
-                    <div class="dk-panel__body">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-hashtag dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="featCardsHd">Feature cards</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body">
                         <p style="font-size:12px; color:var(--atl-muted); margin:0 0 12px;">Each stat has a bold number/label and a short caption. Icons stay fixed.</p>
                         <div id="featCardsEditor"><!-- feature editors injected by JS --></div>
                     </div>
-                </section>
+                </details>
             </form>
         </div>
         <div class="atl-drawer__footer">
@@ -10764,9 +10742,9 @@
         <div class="atl-drawer__body">
             <div class="dk-msg" id="servicesFeedback"></div>
             <form id="servicesForm">
-                <section class="dk-panel" aria-labelledby="svcHeadingsHd">
-                    <div class="dk-panel__head"><i class="fa-solid fa-heading dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="svcHeadingsHd">Section headings</span></div>
-                    <div class="dk-panel__body"><div class="dk-form">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-heading dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="svcHeadingsHd">Section headings</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
                         <div class="dk-field dk-field--wide">
                             <label class="dk-label" for="svcEyebrow">Section eyebrow</label>
                             <input type="text" id="svcEyebrow" class="atl-input" placeholder="What I do">
@@ -10782,17 +10760,17 @@
                             <span class="dk-hint">The gold badge on one service card. Pick the card, or &ldquo;No card&rdquo; to show none.</span>
                         </div>
                     </div></div>
-                </section>
-                <section class="dk-panel" aria-labelledby="svcCardsHd">
-                    <div class="dk-panel__head"><i class="fa-solid fa-layer-group dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="svcCardsHd">Service cards</span><small id="svcCardCount" style="margin-left:auto; font-size:11px; color:var(--atl-muted);" aria-live="polite"></small></div>
-                    <div class="dk-panel__body">
+                </details>
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-layer-group dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="svcCardsHd">Service cards</span><small id="svcCardCount" style="margin-left:auto; font-size:11px; color:var(--atl-muted);" aria-live="polite"></small><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body">
                         <div id="svcCardsEditor"><!-- card editors injected by JS --></div>
                         <button type="button" class="atl-btn atl-btn--ghost" id="svcAddCard" style="width:100%; justify-content:center; margin-bottom:14px;">
                             <i class="fa-solid fa-plus"></i> Add card
                         </button>
                         <span class="dk-hint" style="display:block;">Add up to 12 cards; at least one must stay. New and deleted cards go live on the homepage when you Save &amp; Publish.</span>
                     </div>
-                </section>
+                </details>
             </form>
         </div>
         <div class="atl-drawer__footer">
@@ -10824,45 +10802,50 @@
         </div>
         <div class="atl-drawer__body">
           <section class="dv-panel" role="tabpanel" id="about-panel-edit" aria-labelledby="about-tab-edit" tabindex="0">
-            <p class="um-section-desc" style="margin:0 0 16px;">Upload a photo or enter a URL, then fill in the biography paragraphs. The Live Preview updates as you type.</p>
-            <form id="aboutForm" class="um-form">
-                <div class="um-field-group">
-                    <label class="um-label" for="aboutFile">Profile Photo (Upload)</label>
-                    <label for="aboutFile" id="aboutUploadZone" class="um-upload-zone">
-                        <i class="fa-solid fa-image um-upload-icon"></i>
-                        <p class="um-upload-text" id="aboutUploadText">Select or drop profile picture</p>
-                        <input type="file" id="aboutFile" class="um-file-input" accept="image/*">
-                        <small class="help-block">Recommended square ratio. Scale automatically.</small>
-                    </label>
-                    <small id="aboutVideoWarning" style="display:none; color:var(--atl-clay); font-size:12px; margin-top:4px;">Videos are not supported here. Please upload an image.</small>
-                </div>
-                <div style="display:flex; align-items:center; gap:12px; margin:20px 0;">
-                    <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
-                    <span style="color:var(--atl-muted-dim); font-size:11px; font-weight:700; letter-spacing:1px;">OR</span>
-                    <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="aboutUrl">Web URL Fallback</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-link um-input-icon"></i>
-                        <input type="text" id="aboutUrl" class="um-input" placeholder="e.g. images/image-slider-1.jpg">
+            <div class="dk-msg" id="aboutFeedback"></div>
+            <form id="aboutForm" autocomplete="off">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-camera dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="aboutPhotoHd">Profile photo</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="aboutFile">Upload photo</label>
+                            <label for="aboutFile" id="aboutUploadZone" class="um-upload-zone">
+                                <i class="fa-solid fa-image um-upload-icon"></i>
+                                <p class="um-upload-text" id="aboutUploadText">Select or drop profile picture</p>
+                                <input type="file" id="aboutFile" class="um-file-input" accept="image/*">
+                                <small class="help-block">Recommended square ratio. Scales automatically.</small>
+                            </label>
+                            <small id="aboutVideoWarning" style="display:none; color:var(--atl-clay); font-size:12px; margin-top:4px;">Videos are not supported here. Please upload an image.</small>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:12px; margin:4px 0 8px; grid-column:1/-1;">
+                            <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
+                            <span style="color:var(--atl-muted-dim); font-size:11px; font-weight:700; letter-spacing:1px;">OR</span>
+                            <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="aboutUrl">Web URL fallback</label>
+                            <input type="text" id="aboutUrl" class="atl-input" placeholder="e.g. images/image-slider-1.jpg">
+                        </div>
                     </div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label">Paragraph 1 (Lead)</label>
-                    <div class="about-quill-wrap atl-quill-wrap"><div id="aboutEditorP1"></div></div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label">Paragraph 2</label>
-                    <div class="about-quill-wrap atl-quill-wrap"><div id="aboutEditorP2"></div></div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label">Paragraph 3</label>
-                    <div class="about-quill-wrap atl-quill-wrap"><div id="aboutEditorP3"></div></div>
-                </div>
-                <button type="submit" class="atl-btn atl-btn--primary" id="aboutSubmitBtn" style="width:100%; justify-content:center;">
-                    <i class="fa-solid fa-floppy-disk"></i> Update
-                </button>
+                </details>
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-feather-pointed dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="aboutBioHd">Biography</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body">
+                        <p class="dk-hint" style="margin:0 0 12px;">Upload a photo or enter a URL, then fill in the biography paragraphs. The Live Preview updates as you type.</p>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label">Paragraph 1 (Lead)</label>
+                            <div class="about-quill-wrap atl-quill-wrap"><div id="aboutEditorP1"></div></div>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label">Paragraph 2</label>
+                            <div class="about-quill-wrap atl-quill-wrap"><div id="aboutEditorP2"></div></div>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label">Paragraph 3</label>
+                            <div class="about-quill-wrap atl-quill-wrap"><div id="aboutEditorP3"></div></div>
+                        </div>
+                    </div>
+                </details>
             </form>
           </section>
           <section class="dv-panel" role="tabpanel" id="about-panel-history" aria-labelledby="about-tab-history" tabindex="0" hidden>
@@ -10871,6 +10854,12 @@
                 <div id="aboutChangeHistoryList"></div>
             </div>
           </section>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" id="aboutCancelBtn" onclick="if(window.closeAtlDrawer)closeAtlDrawer('aboutDrawer')">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="aboutSubmitBtn" form="aboutForm">
+                <i class="fa-solid fa-floppy-disk"></i> Update
+            </button>
         </div>
     </div>
 
@@ -10896,71 +10885,62 @@
         <div class="atl-drawer__body">
           <section class="dv-panel" role="tabpanel" id="career-panel-edit" aria-labelledby="career-tab-edit" tabindex="0">
             <div id="careerFormHomeMount">
-                <form id="careerForm" class="um-form" autocomplete="off">
-                    <div class="um-field-group">
-                        <label class="um-label" for="careerYear">Year</label>
-                        <select id="careerYear" class="um-input" required></select>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="careerTitle">Event / Project Title</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-heading um-input-icon"></i>
-                            <input type="text" id="careerTitle" class="um-input" placeholder="e.g. One Man Special: 'Taxi Stories'" required>
+                <div class="dk-msg" id="careerFeedback"></div>
+                <form id="careerForm" autocomplete="off">
+                    <details class="dk-card" open>
+                        <summary><i class="fa-solid fa-star dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="careerDetailsHd">Highlight details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                        <div class="dk-card__body"><div class="dk-form">
+                            <div class="dk-field">
+                                <label class="dk-label" for="careerYear">Year</label>
+                                <select id="careerYear" class="atl-input" required></select>
+                            </div>
+                            <div class="dk-field">
+                                <label class="dk-label" for="careerBadge">Short Impact Label (Optional)</label>
+                                <input type="text" id="careerBadge" class="atl-input" placeholder="e.g. Sold Out">
+                            </div>
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="careerTitle">Event / Project Title</label>
+                                <input type="text" id="careerTitle" class="atl-input" placeholder="e.g. One Man Special: 'Taxi Stories'" required>
+                            </div>
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="careerLocation">Location (Optional)</label>
+                                <input type="text" id="careerLocation" class="atl-input" placeholder="e.g. Johannesburg">
+                            </div>
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="careerDesc">Long Description</label>
+                                <textarea id="careerDesc" class="atl-input" rows="4" placeholder="Tell the story behind this highlight..." required></textarea>
+                            </div>
+                        </div></div>
+                    </details>
+                    <details class="dk-card" open>
+                        <summary><i class="fa-solid fa-image dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="careerMediaHd">Media</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                        <div class="dk-card__body">
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="careerFile">Upload Highlight Image (Optional)</label>
+                                <label for="careerFile" id="careerUploadZone" class="um-upload-zone">
+                                    <i class="fa-solid fa-image um-upload-icon"></i>
+                                    <p class="um-upload-text" id="careerUploadText">Select or drop a highlight image</p>
+                                    <input type="file" id="careerFile" class="um-file-input" accept="image/*">
+                                    <small class="help-block">Will scale automatically. Huge files are perfectly fine!</small>
+                                </label>
+                                <small id="careerVideoWarning" style="display:none; color:var(--atl-clay); font-size:12px; margin-top:4px;">Videos cannot be uploaded directly. Please use the Web URL field below.</small>
+                                <div id="careerPosterPreview" style="display:none; margin-top:10px; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:100%;">
+                                    <img id="careerPosterPreviewImg" src="" alt="Highlight preview" style="display:block; width:100%; max-height:200px; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
+                                    <span style="position:absolute; top:8px; left:8px; background:rgba(0,0,0,0.55); color:#fff; font-size:11px; padding:2px 8px; border-radius:20px; pointer-events:none;">Current</span>
+                                    <button type="button" id="btnCareerClearImage" class="um-btn um-btn--danger um-btn--sm" style="position:absolute; top:8px; right:8px; font-size:11px; padding:3px 8px;"><i class="fa-solid fa-trash-can"></i> Remove Image</button>
+                                </div>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:12px; margin:4px 0 8px;">
+                                <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
+                                <span style="color:var(--atl-muted-dim); font-size:11px; font-weight:700; letter-spacing:1px;">OR</span>
+                                <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
+                            </div>
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="careerUrl">Web URL Fallback (YouTube / Images)</label>
+                                <input type="text" id="careerUrl" class="atl-input" placeholder="e.g. https://www.youtube.com/watch?v=...">
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="um-field-group">
-                        <label class="um-label" for="careerBadge">Short Impact Label (Optional)</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-tag um-input-icon"></i>
-                            <input type="text" id="careerBadge" class="um-input" placeholder="e.g. Sold Out">
-                        </div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="careerLocation">Location (Optional)</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-map-marker-alt um-input-icon"></i>
-                            <input type="text" id="careerLocation" class="um-input" placeholder="e.g. Johannesburg">
-                        </div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="careerDesc">Long Description</label>
-                        <textarea id="careerDesc" class="um-input" rows="4" placeholder="Tell the story behind this highlight..." required></textarea>
-                    </div>
-                    <hr class="um-divider">
-                    <div class="um-field-group">
-                        <label class="um-label" for="careerFile">Upload Highlight Image (Optional)</label>
-                        <label for="careerFile" id="careerUploadZone" class="um-upload-zone">
-                            <i class="fa-solid fa-image um-upload-icon"></i>
-                            <p class="um-upload-text" id="careerUploadText">Select or drop a highlight image</p>
-                            <input type="file" id="careerFile" class="um-file-input" accept="image/*">
-                            <small class="help-block">Will scale automatically. Huge files are perfectly fine!</small>
-                        </label>
-                        <small id="careerVideoWarning" style="display:none; color:var(--atl-clay); font-size:12px; margin-top:4px;">Videos cannot be uploaded directly. Please use the Web URL field below.</small>
-                        <div id="careerPosterPreview" style="display:none; margin-top:10px; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:100%;">
-                            <img id="careerPosterPreviewImg" src="" alt="Highlight preview" style="display:block; width:100%; max-height:200px; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
-                            <span style="position:absolute; top:8px; left:8px; background:rgba(0,0,0,0.55); color:#fff; font-size:11px; padding:2px 8px; border-radius:20px; pointer-events:none;">Current</span>
-                            <button type="button" id="btnCareerClearImage" class="um-btn um-btn--danger um-btn--sm" style="position:absolute; top:8px; right:8px; font-size:11px; padding:3px 8px;"><i class="fa-solid fa-trash-can"></i> Remove Image</button>
-                        </div>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:12px; margin:20px 0;">
-                        <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
-                        <span style="color:var(--atl-muted-dim); font-size:11px; font-weight:700; letter-spacing:1px;">OR</span>
-                        <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="careerUrl">Web URL Fallback (YouTube / Images)</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-link um-input-icon"></i>
-                            <input type="text" id="careerUrl" class="um-input" placeholder="e.g. https://www.youtube.com/watch?v=...">
-                        </div>
-                    </div>
-                    <div class="um-form-actions" style="justify-content:flex-end; gap:10px;">
-                        <button type="button" class="atl-btn atl-btn--ghost" onclick="careerCancelEdit();">Cancel</button>
-                        <button type="submit" class="atl-btn atl-btn--primary" id="careerSubmitBtn">
-                            <i class="fa-solid fa-plus-circle"></i> Add Highlight
-                        </button>
-                    </div>
+                    </details>
                 </form>
             </div>
           </section>
@@ -10970,6 +10950,12 @@
                 <div id="careerChangeHistoryList"></div>
             </div>
           </section>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" onclick="careerCancelEdit();">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="careerSubmitBtn" form="careerForm">
+                <i class="fa-solid fa-plus-circle"></i> Add Highlight
+            </button>
         </div>
     </div>
 
@@ -10995,27 +10981,23 @@
         </div>
         <div class="atl-drawer__body">
           <section class="dv-panel" role="tabpanel" id="footprint-panel-edit" aria-labelledby="footprint-tab-edit" tabindex="0">
-            <form id="footprintForm" class="um-form" autocomplete="off">
-                <div class="um-field-group">
-                    <label class="um-label" for="footprintCountrySelect">Country</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-earth-africa um-input-icon"></i>
-                        <select id="footprintCountrySelect" class="um-input" required>
-                            <option value="" disabled selected>Select a country&hellip;</option>
-                        </select>
-                    </div>
-                    <small class="help-block">The flag loads automatically. No image upload needed.</small>
-                </div>
-                <div id="footprintFlagPreview" style="display:none; margin-top:14px; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:180px;">
-                    <img id="footprintFlagPreviewImg" src="" alt="Flag preview" style="display:block; width:100%; aspect-ratio:3/2; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line); background:var(--atl-surface2);">
-                </div>
-                <div id="err-footprintForm" style="display:none;font-size:12px;color:var(--atl-clay);margin-top:4px;"></div>
-                <div class="um-form-actions" style="justify-content:flex-end; gap:10px;">
-                    <button type="button" class="atl-btn atl-btn--ghost" id="footprintCancelBtn">Cancel</button>
-                    <button type="submit" class="atl-btn atl-btn--primary" id="footprintSubmitBtn">
-                        <i class="fa-solid fa-plus-circle"></i> Add Country
-                    </button>
-                </div>
+            <div class="dk-msg" id="footprintFeedback"></div>
+            <form id="footprintForm" autocomplete="off">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-earth-africa dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="footprintCountryHd">Country details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="footprintCountrySelect">Country</label>
+                            <select id="footprintCountrySelect" class="atl-input" required>
+                                <option value="" disabled selected>Select a country&hellip;</option>
+                            </select>
+                            <span class="dk-hint">The flag loads automatically. No image upload needed.</span>
+                        </div>
+                        <div class="dk-field dk-field--wide" id="footprintFlagPreview" style="display:none; align-items:center;">
+                            <img id="footprintFlagPreviewImg" src="" alt="Flag preview" style="display:block; width:180px; aspect-ratio:3/2; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line); background:var(--atl-surface2);">
+                        </div>
+                    </div></div>
+                </details>
             </form>
           </section>
           <section class="dv-panel" role="tabpanel" id="footprint-panel-history" aria-labelledby="footprint-tab-history" tabindex="0" hidden>
@@ -11024,6 +11006,12 @@
                 <div id="footprintChangeHistoryList"></div>
             </div>
           </section>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" id="footprintCancelBtn">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="footprintSubmitBtn" form="footprintForm">
+                <i class="fa-solid fa-plus-circle"></i> Add Country
+            </button>
         </div>
     </div>
 
@@ -11049,47 +11037,44 @@
         </div>
         <div class="atl-drawer__body">
           <section class="dv-panel" role="tabpanel" id="testimonials-panel-edit" aria-labelledby="testimonials-tab-edit" tabindex="0">
-            <form id="testimonialsForm" class="um-form" autocomplete="off">
-                <div class="um-field-group">
-                    <label class="um-label" for="testimonialName">Name</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-user um-input-icon"></i>
-                        <input type="text" id="testimonialName" class="um-input" placeholder="e.g. Naledi Khumalo" required>
+            <div class="dk-msg" id="testimonialsFeedback"></div>
+            <form id="testimonialsForm" autocomplete="off">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-quote-left dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="testimonialInfoHd">Testimonial</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
+                        <div class="dk-field">
+                            <label class="dk-label" for="testimonialName">Name</label>
+                            <input type="text" id="testimonialName" class="atl-input" placeholder="e.g. Naledi Khumalo" required>
+                        </div>
+                        <div class="dk-field">
+                            <label class="dk-label" for="testimonialDesignation">Role / Designation (Optional)</label>
+                            <input type="text" id="testimonialDesignation" class="atl-input" placeholder="e.g. Corporate Events Lead">
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="testimonialQuote">Testimonial</label>
+                            <textarea id="testimonialQuote" class="atl-input" rows="4" placeholder="What did they say?" required></textarea>
+                        </div>
+                    </div></div>
+                </details>
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-camera dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="testimonialPhotoHd">Photo</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="testimonialFile">Photo (Optional)</label>
+                            <label for="testimonialFile" id="testimonialUploadZone" class="um-upload-zone">
+                                <i class="fa-solid fa-image um-upload-icon"></i>
+                                <p class="um-upload-text" id="testimonialUploadText">Select or drop a photo</p>
+                                <input type="file" id="testimonialFile" class="um-file-input" accept="image/*">
+                                <small class="help-block">A square headshot works best. Leave blank for a monogram avatar.</small>
+                            </label>
+                            <div id="testimonialPhotoPreview" style="display:none; margin-top:10px; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:100%;">
+                                <img id="testimonialPhotoPreviewImg" src="" alt="Photo preview" style="display:block; width:100%; max-height:160px; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
+                                <span style="position:absolute; top:8px; left:8px; background:rgba(0,0,0,0.55); color:#fff; font-size:11px; padding:2px 8px; border-radius:20px; pointer-events:none;">Current</span>
+                                <button type="button" id="btnTestimonialClearImage" class="um-btn um-btn--danger um-btn--sm" style="position:absolute; top:8px; right:8px; font-size:11px; padding:3px 8px;"><i class="fa-solid fa-trash-can"></i> Remove</button>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="testimonialDesignation">Role / Designation (Optional)</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-briefcase um-input-icon"></i>
-                        <input type="text" id="testimonialDesignation" class="um-input" placeholder="e.g. Corporate Events Lead">
-                    </div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="testimonialQuote">Testimonial</label>
-                    <textarea id="testimonialQuote" class="um-input" rows="4" placeholder="What did they say?" required></textarea>
-                </div>
-                <hr class="um-divider">
-                <div class="um-field-group">
-                    <label class="um-label" for="testimonialFile">Photo (Optional)</label>
-                    <label for="testimonialFile" id="testimonialUploadZone" class="um-upload-zone">
-                        <i class="fa-solid fa-image um-upload-icon"></i>
-                        <p class="um-upload-text" id="testimonialUploadText">Select or drop a photo</p>
-                        <input type="file" id="testimonialFile" class="um-file-input" accept="image/*">
-                        <small class="help-block">A square headshot works best. Leave blank for a monogram avatar.</small>
-                    </label>
-                    <div id="testimonialPhotoPreview" style="display:none; margin-top:10px; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:100%;">
-                        <img id="testimonialPhotoPreviewImg" src="" alt="Photo preview" style="display:block; width:100%; max-height:160px; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
-                        <span style="position:absolute; top:8px; left:8px; background:rgba(0,0,0,0.55); color:#fff; font-size:11px; padding:2px 8px; border-radius:20px; pointer-events:none;">Current</span>
-                        <button type="button" id="btnTestimonialClearImage" class="um-btn um-btn--danger um-btn--sm" style="position:absolute; top:8px; right:8px; font-size:11px; padding:3px 8px;"><i class="fa-solid fa-trash-can"></i> Remove</button>
-                    </div>
-                </div>
-                <div id="err-testimonialsForm" style="display:none;font-size:12px;color:var(--atl-clay);margin-top:4px;"></div>
-                <div class="um-form-actions" style="justify-content:flex-end; gap:10px;">
-                    <button type="button" class="atl-btn atl-btn--ghost" id="testimonialsCancelBtn">Cancel</button>
-                    <button type="submit" class="atl-btn atl-btn--primary" id="testimonialsSubmitBtn">
-                        <i class="fa-solid fa-plus-circle"></i> Add Testimonial
-                    </button>
-                </div>
+                </details>
             </form>
           </section>
           <section class="dv-panel" role="tabpanel" id="testimonials-panel-history" aria-labelledby="testimonials-tab-history" tabindex="0" hidden>
@@ -11098,6 +11083,12 @@
                 <div id="testimonialsChangeHistoryList"></div>
             </div>
           </section>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" id="testimonialsCancelBtn">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="testimonialsSubmitBtn" form="testimonialsForm">
+                <i class="fa-solid fa-plus-circle"></i> Add Testimonial
+            </button>
         </div>
     </div>
 
@@ -11138,9 +11129,9 @@
             <div class="dk-notice dk-notice--bad" style="margin-bottom:16px;">Creates a request, approves it and anonymizes the client's personal data immediately, in one step. Financial records are retained. This cannot be undone.</div>
             <div class="dk-msg" id="popiaAnonymizeNowFeedback"></div>
             <form id="popiaAnonymizeNowForm" autocomplete="off">
-                <section class="dk-panel" aria-labelledby="popiaAnonDetailsHd">
-                    <div class="dk-panel__head"><i class="fa-solid fa-shield-halved dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="popiaAnonDetailsHd">Erasure details</span></div>
-                    <div class="dk-panel__body"><div class="dk-form">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-shield-halved dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="popiaAnonDetailsHd">Erasure details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
                         <div class="dk-field dk-field--wide">
                             <label class="dk-label" for="popiaAnonEmail">Client Email Address</label>
                             <input type="email" id="popiaAnonEmail" class="atl-input" placeholder="client@example.com" required>
@@ -11161,7 +11152,7 @@
                             <textarea id="popiaAnonComments" class="atl-input" rows="3" placeholder="Internal note about why this is being processed directly"></textarea>
                         </div>
                     </div></div>
-                </section>
+                </details>
             </form>
         </div>
         <div class="atl-drawer__footer">
@@ -11194,48 +11185,45 @@
         <div class="atl-drawer__body">
           <section class="dv-panel" role="tabpanel" id="gallery-panel-edit" aria-labelledby="gallery-tab-edit" tabindex="0">
             <div id="galleryFormHomeMount">
-                <form id="addMediaForm" class="um-form" autocomplete="off">
-                    <div class="um-field-group">
-                        <label class="um-label" for="mediaAlt">Title</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-image um-input-icon"></i>
-                            <input type="text" class="um-input" id="mediaAlt" placeholder="Image title (applied to all if multiple files)">
-                        </div>
-                    </div>
+                <div class="dk-msg" id="galleryFeedback"></div>
+                <form id="addMediaForm" autocomplete="off">
+                    <details class="dk-card" open>
+                        <summary><i class="fa-solid fa-heading dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="galleryTitleHd">Details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                        <div class="dk-card__body"><div class="dk-form">
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="mediaAlt">Title</label>
+                                <input type="text" class="atl-input" id="mediaAlt" placeholder="Image title (applied to all if multiple files)">
+                            </div>
+                        </div></div>
+                    </details>
                     <div id="galleryPreview" style="display:none; margin-bottom:16px; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:100%;">
                         <img id="galleryPreviewImg" src="" alt="Current image" style="display:block; width:100%; max-height:200px; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
                         <span style="position:absolute; top:8px; right:8px; background:rgba(0,0,0,0.55); color:#fff; font-size:11px; padding:2px 8px; border-radius:20px; pointer-events:none;">Current</span>
                     </div>
-                    <div id="galleryImageFields">
-                        <div class="um-field-group">
-                            <label class="um-label" for="mediaFile">Upload Local Image(s)</label>
-                            <label for="mediaFile" id="galleryUploadZone" class="um-upload-zone">
-                                <i class="fa-solid fa-cloud-arrow-up um-upload-icon"></i>
-                                <p class="um-upload-text" id="galleryUploadText">Drag &amp; drop or select gallery images</p>
-                                <input type="file" id="mediaFile" class="um-file-input" accept="image/*" multiple>
-                                <small class="help-block">Multiple images allowed. Automatic compression.</small>
-                            </label>
-                            <small id="videoWarning" style="display:none; color:var(--atl-clay); font-size:12px; margin-top:4px;">Videos cannot be uploaded directly. Please use the Web URL field below.</small>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:12px; margin:20px 0;">
-                            <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
-                            <span style="color:var(--atl-muted-dim); font-size:11px; font-weight:700; letter-spacing:1px;">OR</span>
-                            <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
-                        </div>
-                        <div class="um-field-group">
-                            <label class="um-label" for="mediaUrl">Web URL / Path</label>
-                            <div class="um-input-wrap">
-                                <i class="fa-solid fa-link um-input-icon"></i>
-                                <input type="text" class="um-input" id="mediaUrl" placeholder="e.g. images/image-slider-2.jpg or https://...">
+                    <details class="dk-card" open id="galleryImageFields">
+                        <summary><i class="fa-solid fa-cloud-arrow-up dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="galleryUploadHd">Image upload</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                        <div class="dk-card__body">
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="mediaFile">Upload Local Image(s)</label>
+                                <label for="mediaFile" id="galleryUploadZone" class="um-upload-zone">
+                                    <i class="fa-solid fa-cloud-arrow-up um-upload-icon"></i>
+                                    <p class="um-upload-text" id="galleryUploadText">Drag &amp; drop or select gallery images</p>
+                                    <input type="file" id="mediaFile" class="um-file-input" accept="image/*" multiple>
+                                    <small class="help-block">Multiple images allowed. Automatic compression.</small>
+                                </label>
+                                <small id="videoWarning" style="display:none; color:var(--atl-clay); font-size:12px; margin-top:4px;">Videos cannot be uploaded directly. Please use the Web URL field below.</small>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:12px; margin:4px 0 8px;">
+                                <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
+                                <span style="color:var(--atl-muted-dim); font-size:11px; font-weight:700; letter-spacing:1px;">OR</span>
+                                <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
+                            </div>
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="mediaUrl">Web URL / Path</label>
+                                <input type="text" class="atl-input" id="mediaUrl" placeholder="e.g. images/image-slider-2.jpg or https://...">
                             </div>
                         </div>
-                    </div><!-- /#galleryImageFields -->
-                    <div class="um-form-actions" style="justify-content:flex-end; gap:10px;">
-                        <button type="button" class="atl-btn atl-btn--ghost" onclick="galleryCancelEdit();">Cancel</button>
-                        <button type="submit" class="atl-btn atl-btn--primary" id="submitBtn">
-                            <i class="fa-solid fa-plus-circle"></i> Add to Gallery
-                        </button>
-                    </div>
+                    </details>
                 </form>
             </div>
           </section>
@@ -11245,6 +11233,12 @@
                 <div id="galleryChangeHistoryList"></div>
             </div>
           </section>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" onclick="galleryCancelEdit();">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="submitBtn" form="addMediaForm">
+                <i class="fa-solid fa-plus-circle"></i> Add to Gallery
+            </button>
         </div>
     </div>
 
@@ -11442,9 +11436,9 @@
         <div class="atl-drawer__body">
             <form id="faqForm" autocomplete="off" novalidate>
 
-                <section class="dk-panel" aria-labelledby="faqPanelContent">
-                    <div class="dk-panel__head"><i class="fa-solid fa-pen-to-square dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="faqPanelContent">Content</span></div>
-                    <div class="dk-panel__body"><div class="dk-form">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-pen-to-square dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="faqPanelContent">Content</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
                         <div class="dk-field dk-field--wide">
                             <label class="dk-label" for="faqQuestion">Question <span class="atl-req" aria-hidden="true">*</span></label>
                             <input type="text" id="faqQuestion" class="atl-input" maxlength="200" aria-describedby="faqQuestionHelp faqQuestionErr" required>
@@ -11469,7 +11463,7 @@
                             </fieldset>
                         </div>
                     </div></div>
-                </section>
+                </details>
 
                 <details class="dk-card" open>
                     <summary>
@@ -11512,9 +11506,8 @@
         </div>
         <div class="atl-drawer__body">
           <section class="dv-panel" role="tabpanel" id="acl-panel-edit" aria-labelledby="acl-tab-edit" tabindex="0">
-            <form id="aclForm" class="um-form" autocomplete="off" novalidate>
-                <!-- Live preview: rendered by the SAME code as the website (js/accolades-view.js), from the
-                     fields the server publishes (lib/accolades.js PUBLIC_FIELDS). -->
+            <div class="dk-msg" id="aclFeedback"></div>
+            <form id="aclForm" autocomplete="off" novalidate>
                 <div class="acl-preview" id="aclPublicPreview">
                     <div class="acl-preview__hd">
                         <span class="acl-preview__title"><i class="fa-solid fa-eye" aria-hidden="true"></i> Public preview</span>
@@ -11530,176 +11523,150 @@
                     <p class="acl-preview__note">The &ldquo;View&rdquo; button only appears once there is more to show &mdash; a description, image, certificate, link, date or location.</p>
                 </div>
 
-                <h5 class="acl-group-title"><i class="fa-solid fa-award" aria-hidden="true"></i> Details</h5>
-                <div class="um-field-group">
-                    <label class="um-label" for="aclTitle">Title <span class="um-req">*</span></label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-heading um-input-icon" aria-hidden="true"></i>
-                        <input type="text" class="um-input" id="aclTitle" maxlength="160" required placeholder="e.g. Best Comedian" aria-describedby="aclTitleErr">
-                    </div>
-                    <small class="acl-field-error" id="aclTitleErr"></small>
-                </div>
-                <div class="um-form-grid">
-                    <div class="um-field-group">
-                        <label class="um-label" for="aclCategory">Category <span class="um-req">*</span></label>
-                        <select class="um-input atl-filter-select" id="aclCategory" required aria-describedby="aclCategoryHelp aclCategoryErr" style="width:100%;">
-                            <option value="win">Win &mdash; an award or competition won</option>
-                            <option value="nomination">Nomination &mdash; an official nomination</option>
-                            <option value="accolade">Accolade &mdash; an honour, selection or recognition</option>
-                            <option value="lineup">Lineup &mdash; billed on a big show or a great event's lineup</option>
-                        </select>
-                        <small class="help-block" id="aclCategoryHelp">Decides the label and the website filter it appears under.</small>
-                        <small class="acl-field-error" id="aclCategoryErr"></small>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="aclYear">Year <span class="um-req">*</span></label>
-                        <div class="um-input-wrap">
-                            <i class="fa-regular fa-calendar um-input-icon" aria-hidden="true"></i>
-                            <input type="number" class="um-input" id="aclYear" inputmode="numeric" min="1950" step="1" required placeholder="e.g. 2025" aria-describedby="aclYearErr">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-award dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="aclDetailsHd">Details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="aclTitle">Title <span class="um-req">*</span></label>
+                            <input type="text" class="atl-input" id="aclTitle" maxlength="160" required placeholder="e.g. Best Comedian" aria-describedby="aclTitleErr">
+                            <small class="acl-field-error" id="aclTitleErr"></small>
                         </div>
-                        <small class="acl-field-error" id="aclYearErr"></small>
-                    </div>
-                </div>
-                <div class="um-form-grid">
-                    <div class="um-field-group">
-                        <label class="um-label" for="aclDate">Date</label>
-                        <div class="acl-inline">
-                            <div class="um-input-wrap" style="flex:1;">
-                                <i class="fa-regular fa-calendar-check um-input-icon" aria-hidden="true"></i>
-                                <input type="text" class="um-input" id="aclDate" placeholder="Optional" aria-describedby="aclDateHelp aclDateErr">
+                        <div class="dk-field">
+                            <label class="dk-label" for="aclCategory">Category <span class="um-req">*</span></label>
+                            <select class="atl-input atl-filter-select" id="aclCategory" required aria-describedby="aclCategoryHelp aclCategoryErr" style="width:100%;">
+                                <option value="win">Win &mdash; an award or competition won</option>
+                                <option value="nomination">Nomination &mdash; an official nomination</option>
+                                <option value="accolade">Accolade &mdash; an honour, selection or recognition</option>
+                                <option value="lineup">Lineup &mdash; billed on a big show or a great event's lineup</option>
+                            </select>
+                            <span class="dk-hint" id="aclCategoryHelp">Decides the label and the website filter it appears under.</span>
+                            <small class="acl-field-error" id="aclCategoryErr"></small>
+                        </div>
+                        <div class="dk-field">
+                            <label class="dk-label" for="aclYear">Year <span class="um-req">*</span></label>
+                            <input type="number" class="atl-input" id="aclYear" inputmode="numeric" min="1950" step="1" required placeholder="e.g. 2025" aria-describedby="aclYearErr">
+                            <small class="acl-field-error" id="aclYearErr"></small>
+                        </div>
+                        <div class="dk-field">
+                            <label class="dk-label" for="aclDate">Date</label>
+                            <div class="acl-inline">
+                                <input type="text" class="atl-input" id="aclDate" placeholder="Optional" aria-describedby="aclDateHelp aclDateErr" style="flex:1;">
+                                <button type="button" class="atl-btn atl-btn--ghost um-btn--sm" id="aclDateClear" aria-label="Clear the date">Clear</button>
                             </div>
-                            <button type="button" class="atl-btn atl-btn--ghost um-btn--sm" id="aclDateClear" aria-label="Clear the date">Clear</button>
+                            <span class="dk-hint" id="aclDateHelp">The ceremony or announcement date, if known.</span>
+                            <small class="acl-field-error" id="aclDateErr"></small>
                         </div>
-                        <small class="help-block" id="aclDateHelp">The ceremony or announcement date, if known.</small>
-                        <small class="acl-field-error" id="aclDateErr"></small>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="aclResult">Result</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-medal um-input-icon" aria-hidden="true"></i>
-                            <input type="text" class="um-input" id="aclResult" maxlength="80" list="aclResultSuggestions" placeholder="e.g. Winner, Nominee, Finalist" aria-describedby="aclResultErr">
+                        <div class="dk-field">
+                            <label class="dk-label" for="aclResult">Result</label>
+                            <input type="text" class="atl-input" id="aclResult" maxlength="80" list="aclResultSuggestions" placeholder="e.g. Winner, Nominee, Finalist" aria-describedby="aclResultErr">
+                            <datalist id="aclResultSuggestions">
+                                <option value="Winner"></option><option value="Runner-up"></option><option value="Finalist"></option>
+                                <option value="Nominee"></option><option value="Shortlisted"></option><option value="Honouree"></option>
+                                <option value="Selected"></option><option value="Recipient"></option>
+                                <option value="Headliner"></option><option value="Feature Act"></option><option value="Opening Act"></option>
+                                <option value="Special Guest"></option><option value="Full Lineup"></option>
+                            </datalist>
+                            <small class="acl-field-error" id="aclResultErr"></small>
                         </div>
-                        <datalist id="aclResultSuggestions">
-                            <option value="Winner"></option><option value="Runner-up"></option><option value="Finalist"></option>
-                            <option value="Nominee"></option><option value="Shortlisted"></option><option value="Honouree"></option>
-                            <option value="Selected"></option><option value="Recipient"></option>
-                            <option value="Headliner"></option><option value="Feature Act"></option><option value="Opening Act"></option>
-                            <option value="Special Guest"></option><option value="Full Lineup"></option>
-                        </datalist>
-                        <small class="acl-field-error" id="aclResultErr"></small>
-                    </div>
-                </div>
-                <div class="um-form-grid">
-                    <div class="um-field-group">
-                        <label class="um-label" for="aclOrganisation">Organisation</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-building-columns um-input-icon" aria-hidden="true"></i>
-                            <input type="text" class="um-input" id="aclOrganisation" maxlength="160" placeholder="e.g. South African Comedy Awards" aria-describedby="aclOrganisationErr">
+                        <div class="dk-field">
+                            <label class="dk-label" for="aclOrganisation">Organisation</label>
+                            <input type="text" class="atl-input" id="aclOrganisation" maxlength="160" placeholder="e.g. South African Comedy Awards" aria-describedby="aclOrganisationErr">
+                            <small class="acl-field-error" id="aclOrganisationErr"></small>
                         </div>
-                        <small class="acl-field-error" id="aclOrganisationErr"></small>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="aclEvent">Event / Ceremony</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-champagne-glasses um-input-icon" aria-hidden="true"></i>
-                            <input type="text" class="um-input" id="aclEvent" maxlength="160" placeholder="e.g. Annual Awards Gala" aria-describedby="aclEventErr">
+                        <div class="dk-field">
+                            <label class="dk-label" for="aclEvent">Event / Ceremony</label>
+                            <input type="text" class="atl-input" id="aclEvent" maxlength="160" placeholder="e.g. Annual Awards Gala" aria-describedby="aclEventErr">
+                            <small class="acl-field-error" id="aclEventErr"></small>
                         </div>
-                        <small class="acl-field-error" id="aclEventErr"></small>
-                    </div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="aclLocation">Location</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-location-dot um-input-icon" aria-hidden="true"></i>
-                        <input type="text" class="um-input" id="aclLocation" maxlength="120" placeholder="Search a city or venue…" autocomplete="off" aria-describedby="aclLocationHelp aclLocationErr">
-                    </div>
-                    <small class="help-block" id="aclLocationHelp">Pick a suggestion, or type your own, e.g. Johannesburg.</small>
-                    <small class="acl-field-error" id="aclLocationErr"></small>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="aclDescription">Description</label>
-                    <textarea class="um-input" id="aclDescription" rows="4" maxlength="2000" placeholder="What the recognition was for (optional)" aria-describedby="aclDescriptionCount aclDescriptionErr"></textarea>
-                    <small class="help-block acl-counter" id="aclDescriptionCount" aria-live="polite">0 / 2000</small>
-                    <small class="acl-field-error" id="aclDescriptionErr"></small>
-                </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="aclLocation">Location</label>
+                            <input type="text" class="atl-input" id="aclLocation" maxlength="120" placeholder="Search a city or venue…" autocomplete="off" aria-describedby="aclLocationHelp aclLocationErr">
+                            <span class="dk-hint" id="aclLocationHelp">Pick a suggestion, or type your own, e.g. Johannesburg.</span>
+                            <small class="acl-field-error" id="aclLocationErr"></small>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="aclDescription">Description</label>
+                            <textarea class="atl-input" id="aclDescription" rows="4" maxlength="2000" placeholder="What the recognition was for (optional)" aria-describedby="aclDescriptionCount aclDescriptionErr"></textarea>
+                            <small class="dk-hint acl-counter" id="aclDescriptionCount" aria-live="polite">0 / 2000</small>
+                            <small class="acl-field-error" id="aclDescriptionErr"></small>
+                        </div>
+                    </div></div>
+                </details>
 
-                <h5 class="acl-group-title"><i class="fa-solid fa-photo-film" aria-hidden="true"></i> Media</h5>
-                <div class="um-field-group">
-                    <label class="um-label" for="aclImageFile">Achievement Image</label>
-                    <div class="acl-media" id="aclImagePreview" hidden></div>
-                    <label for="aclImageFile" class="um-upload-zone acl-upload-zone">
-                        <i class="fa-solid fa-cloud-arrow-up um-upload-icon" aria-hidden="true"></i>
-                        <p class="um-upload-text" id="aclImageText">Drag &amp; drop or select an image</p>
-                        <input type="file" id="aclImageFile" class="um-file-input" accept="image/*" aria-describedby="aclImageErr">
-                    </label>
-                    <small class="help-block">A photo of the moment or the award itself. JPG, PNG or WEBP, up to 15&nbsp;MB.</small>
-                    <small class="acl-field-error" id="aclImageErr"></small>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="aclLogoFile">Organisation Logo</label>
-                    <div class="acl-media" id="aclLogoPreview" hidden></div>
-                    <label for="aclLogoFile" class="um-upload-zone acl-upload-zone">
-                        <i class="fa-solid fa-cloud-arrow-up um-upload-icon" aria-hidden="true"></i>
-                        <p class="um-upload-text" id="aclLogoText">Drag &amp; drop or select a logo</p>
-                        <input type="file" id="aclLogoFile" class="um-file-input" accept="image/*" aria-describedby="aclLogoErr">
-                    </label>
-                    <small class="help-block">Shown small beside the organisation name. A transparent PNG or SVG works best.</small>
-                    <small class="acl-field-error" id="aclLogoErr"></small>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="aclCertFile">Certificate / PDF</label>
-                    <div class="acl-media" id="aclCertPreview" hidden></div>
-                    <label for="aclCertFile" class="um-upload-zone acl-upload-zone">
-                        <i class="fa-solid fa-cloud-arrow-up um-upload-icon" aria-hidden="true"></i>
-                        <p class="um-upload-text" id="aclCertText">Drag &amp; drop or select a PDF or image</p>
-                        <input type="file" id="aclCertFile" class="um-file-input" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp" aria-describedby="aclCertErr">
-                    </label>
-                    <small class="help-block">Visitors can open it from the &ldquo;View&rdquo; panel. PDF, JPG, PNG or WEBP, up to 15&nbsp;MB.</small>
-                    <small class="acl-field-error" id="aclCertErr"></small>
-                </div>
-
-                <h5 class="acl-group-title"><i class="fa-solid fa-link" aria-hidden="true"></i> Links</h5>
-                <div class="um-field-group">
-                    <label class="um-label" for="aclExternalUrl">External URL</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-arrow-up-right-from-square um-input-icon" aria-hidden="true"></i>
-                        <input type="url" class="um-input" id="aclExternalUrl" maxlength="500" placeholder="https://… (the official award page)" aria-describedby="aclExternalUrlErr">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-photo-film dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="aclMediaHd">Media</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="aclImageFile">Achievement Image</label>
+                            <div class="acl-media" id="aclImagePreview" hidden></div>
+                            <label for="aclImageFile" class="um-upload-zone acl-upload-zone">
+                                <i class="fa-solid fa-cloud-arrow-up um-upload-icon" aria-hidden="true"></i>
+                                <p class="um-upload-text" id="aclImageText">Drag &amp; drop or select an image</p>
+                                <input type="file" id="aclImageFile" class="um-file-input" accept="image/*" aria-describedby="aclImageErr">
+                            </label>
+                            <span class="dk-hint">A photo of the moment or the award itself. JPG, PNG or WEBP, up to 15&nbsp;MB.</span>
+                            <small class="acl-field-error" id="aclImageErr"></small>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="aclLogoFile">Organisation Logo</label>
+                            <div class="acl-media" id="aclLogoPreview" hidden></div>
+                            <label for="aclLogoFile" class="um-upload-zone acl-upload-zone">
+                                <i class="fa-solid fa-cloud-arrow-up um-upload-icon" aria-hidden="true"></i>
+                                <p class="um-upload-text" id="aclLogoText">Drag &amp; drop or select a logo</p>
+                                <input type="file" id="aclLogoFile" class="um-file-input" accept="image/*" aria-describedby="aclLogoErr">
+                            </label>
+                            <span class="dk-hint">Shown small beside the organisation name. A transparent PNG or SVG works best.</span>
+                            <small class="acl-field-error" id="aclLogoErr"></small>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="aclCertFile">Certificate / PDF</label>
+                            <div class="acl-media" id="aclCertPreview" hidden></div>
+                            <label for="aclCertFile" class="um-upload-zone acl-upload-zone">
+                                <i class="fa-solid fa-cloud-arrow-up um-upload-icon" aria-hidden="true"></i>
+                                <p class="um-upload-text" id="aclCertText">Drag &amp; drop or select a PDF or image</p>
+                                <input type="file" id="aclCertFile" class="um-file-input" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp" aria-describedby="aclCertErr">
+                            </label>
+                            <span class="dk-hint">Visitors can open it from the &ldquo;View&rdquo; panel. PDF, JPG, PNG or WEBP, up to 15&nbsp;MB.</span>
+                            <small class="acl-field-error" id="aclCertErr"></small>
+                        </div>
                     </div>
-                    <small class="acl-field-error" id="aclExternalUrlErr"></small>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="aclSourceUrl">Source / Reference URL</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-newspaper um-input-icon" aria-hidden="true"></i>
-                        <input type="url" class="um-input" id="aclSourceUrl" maxlength="500" placeholder="https://… (a news story or announcement)" aria-describedby="aclSourceUrlErr">
-                    </div>
-                    <small class="acl-field-error" id="aclSourceUrlErr"></small>
-                </div>
+                </details>
 
-                <h5 class="acl-group-title"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Publishing</h5>
-                <div class="um-field-group acl-switch-row">
-                    <label class="um-label" for="aclActiveSwitch">Status: Active <span class="acl-switch-hint">(shown on the website)</span></label>
-                    <button type="button" class="atl-switch" role="switch" id="aclActiveSwitch" aria-checked="false" aria-label="Active: shown on the website"></button>
-                </div>
-                <div class="um-field-group acl-switch-row">
-                    <label class="um-label" for="aclFeaturedSwitch">Featured <span class="acl-switch-hint">(a large framed panel on the website)</span></label>
-                    <button type="button" class="atl-switch" role="switch" id="aclFeaturedSwitch" aria-checked="false" aria-label="Featured accolade"></button>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="aclDisplayOrder">Display Order</label>
-                    <div class="um-input-wrap">
-                        <input type="number" class="um-input" id="aclDisplayOrder" min="0" step="1" placeholder="Automatic" aria-describedby="aclDisplayOrderHelp aclDisplayOrderErr">
-                    </div>
-                    <small class="help-block" id="aclDisplayOrderHelp">Lower numbers come first among accolades from the same year. Leave blank to add it at the end; you can also drag cards in website order.</small>
-                    <small class="acl-field-error" id="aclDisplayOrderErr"></small>
-                </div>
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-link dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="aclLinksHd">Links</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="aclExternalUrl">External URL</label>
+                            <input type="url" class="atl-input" id="aclExternalUrl" maxlength="500" placeholder="https://… (the official award page)" aria-describedby="aclExternalUrlErr">
+                            <small class="acl-field-error" id="aclExternalUrlErr"></small>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="aclSourceUrl">Source / Reference URL</label>
+                            <input type="url" class="atl-input" id="aclSourceUrl" maxlength="500" placeholder="https://… (a news story or announcement)" aria-describedby="aclSourceUrlErr">
+                            <small class="acl-field-error" id="aclSourceUrlErr"></small>
+                        </div>
+                    </div></div>
+                </details>
 
-                <div class="um-form-actions" style="justify-content:flex-end; gap:10px;">
-                    <button type="button" class="atl-btn atl-btn--ghost" id="aclCancelBtn">Cancel</button>
-                    <button type="submit" class="atl-btn atl-btn--primary" id="aclSubmitBtn">
-                        <i class="fa-solid fa-plus-circle"></i> Add Accolade
-                    </button>
-                </div>
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-sliders dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="aclPublishHd">Publishing</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide acl-switch-row">
+                            <label class="dk-label" for="aclActiveSwitch">Status: Active <span class="acl-switch-hint">(shown on the website)</span></label>
+                            <button type="button" class="atl-switch" role="switch" id="aclActiveSwitch" aria-checked="false" aria-label="Active: shown on the website"></button>
+                        </div>
+                        <div class="dk-field dk-field--wide acl-switch-row">
+                            <label class="dk-label" for="aclFeaturedSwitch">Featured <span class="acl-switch-hint">(a large framed panel on the website)</span></label>
+                            <button type="button" class="atl-switch" role="switch" id="aclFeaturedSwitch" aria-checked="false" aria-label="Featured accolade"></button>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="aclDisplayOrder">Display Order</label>
+                            <input type="number" class="atl-input" id="aclDisplayOrder" min="0" step="1" placeholder="Automatic" aria-describedby="aclDisplayOrderHelp aclDisplayOrderErr">
+                            <span class="dk-hint" id="aclDisplayOrderHelp">Lower numbers come first among accolades from the same year. Leave blank to add it at the end; you can also drag cards in website order.</span>
+                            <small class="acl-field-error" id="aclDisplayOrderErr"></small>
+                        </div>
+                    </div></div>
+                </details>
             </form>
           </section>
           <section class="dv-panel" role="tabpanel" id="acl-panel-history" aria-labelledby="acl-tab-history" tabindex="0" hidden>
@@ -11708,6 +11675,12 @@
                 <div id="aclChangeHistoryList"></div>
             </div>
           </section>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" id="aclCancelBtn">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="aclSubmitBtn" form="aclForm">
+                <i class="fa-solid fa-plus-circle"></i> Add Accolade
+            </button>
         </div>
     </div>
 
@@ -11725,63 +11698,62 @@
             <button type="button" class="atl-drawer__close" onclick="closeAtlDrawer('bnrDrawer')" aria-label="Close">&times;</button>
         </div>
         <div class="atl-drawer__body">
-            <form id="bnrForm" class="um-form" autocomplete="off">
-                <div class="um-field-group">
-                    <label class="um-label" for="bnrName">Name <span style="color:var(--atl-clay);">*</span></label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-tag um-input-icon"></i>
-                        <input type="text" class="um-input" id="bnrName" placeholder="e.g. Confirmations: Gold Spotlight" required>
+            <div class="dk-msg" id="bnrFeedback"></div>
+            <form id="bnrForm" autocomplete="off">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-tag dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="bnrDetailsHd">Banner details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="bnrName">Name <span style="color:var(--atl-clay);">*</span></label>
+                            <input type="text" class="atl-input" id="bnrName" placeholder="e.g. Confirmations: Gold Spotlight" required>
+                        </div>
+                        <div class="dk-field">
+                            <label class="dk-label" for="bnrCategory">Category <span style="color:var(--atl-clay);">*</span></label>
+                            <select id="bnrCategory" class="atl-input" required></select>
+                        </div>
+                        <div class="dk-field">
+                            <label class="dk-label" for="bnrAltText">Alt Text <span style="color:var(--atl-clay);">*</span></label>
+                            <input type="text" class="atl-input" id="bnrAltText" placeholder="Describe the image for accessibility" required>
+                        </div>
+                        <div class="dk-field">
+                            <label class="dk-label" for="bnrHeadline">Headline (optional)</label>
+                            <input type="text" class="atl-input" id="bnrHeadline" placeholder="Shown only as a text fallback if unassigned/archived">
+                        </div>
+                        <div class="dk-field">
+                            <label class="dk-label" for="bnrSubtitle">Subtitle (optional)</label>
+                            <input type="text" class="atl-input" id="bnrSubtitle" placeholder="Small supporting line">
+                        </div>
+                    </div></div>
+                </details>
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-image dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="bnrImageHd">Image</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body">
+                        <div id="bnrExistingImageRow" style="display:none; margin-bottom:16px; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:100%;">
+                            <img id="bnrExistingImagePreview" src="" alt="Current banner" style="display:block; width:100%; max-height:160px; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
+                            <span style="position:absolute; top:8px; right:8px; background:rgba(0,0,0,0.55); color:#fff; font-size:11px; padding:2px 8px; border-radius:20px; pointer-events:none;">Current</span>
+                        </div>
+                        <div class="dk-field dk-field--wide">
+                            <label class="dk-label" for="bnrImageFile">Upload <span id="bnrImageRequiredMark" style="color:var(--atl-clay);">*</span></label>
+                            <label for="bnrImageFile" class="um-upload-zone">
+                                <i class="fa-solid fa-cloud-arrow-up um-upload-icon"></i>
+                                <p class="um-upload-text">Drag &amp; drop or click to upload</p>
+                                <input type="file" id="bnrImageFile" class="um-file-input" accept="image/jpeg,image/png" onchange="onBnrImageFileChange()">
+                                <small class="help-block">JPG or PNG, 1200&ndash;1400px wide, &le;100KB.</small>
+                            </label>
+                            <div id="bnrImageError" style="display:none; color:var(--atl-clay); font-size:12px; margin-top:6px;"></div>
+                            <div id="bnrNewImagePreviewWrap" style="display:none; margin-top:10px; text-align:center;">
+                                <img id="bnrNewImagePreview" src="" alt="New image preview" style="max-width:100%; max-height:160px; object-fit:contain; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="bnrCategory">Category <span style="color:var(--atl-clay);">*</span></label>
-                    <select id="bnrCategory" class="atl-filter-select" style="width:100%;" required></select>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="bnrAltText">Alt Text <span style="color:var(--atl-clay);">*</span></label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-closed-captioning um-input-icon"></i>
-                        <input type="text" class="um-input" id="bnrAltText" placeholder="Describe the image for accessibility" required>
-                    </div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="bnrHeadline">Headline (optional)</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-heading um-input-icon"></i>
-                        <input type="text" class="um-input" id="bnrHeadline" placeholder="Shown only as a text fallback if unassigned/archived">
-                    </div>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="bnrSubtitle">Subtitle (optional)</label>
-                    <div class="um-input-wrap">
-                        <i class="fa-solid fa-align-left um-input-icon"></i>
-                        <input type="text" class="um-input" id="bnrSubtitle" placeholder="Small supporting line">
-                    </div>
-                </div>
-                <div id="bnrExistingImageRow" style="display:none; margin-bottom:16px; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:100%;">
-                    <img id="bnrExistingImagePreview" src="" alt="Current banner" style="display:block; width:100%; max-height:160px; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
-                    <span style="position:absolute; top:8px; right:8px; background:rgba(0,0,0,0.55); color:#fff; font-size:11px; padding:2px 8px; border-radius:20px; pointer-events:none;">Current</span>
-                </div>
-                <div class="um-field-group">
-                    <label class="um-label" for="bnrImageFile">Image <span id="bnrImageRequiredMark" style="color:var(--atl-clay);">*</span></label>
-                    <label for="bnrImageFile" class="um-upload-zone">
-                        <i class="fa-solid fa-cloud-arrow-up um-upload-icon"></i>
-                        <p class="um-upload-text">Drag &amp; drop or click to upload</p>
-                        <input type="file" id="bnrImageFile" class="um-file-input" accept="image/jpeg,image/png" onchange="onBnrImageFileChange()">
-                        <small class="help-block">JPG or PNG, 1200&ndash;1400px wide, &le;100KB.</small>
-                    </label>
-                    <div id="bnrImageError" style="display:none; color:var(--atl-clay); font-size:12px; margin-top:6px;"></div>
-                    <div id="bnrNewImagePreviewWrap" style="display:none; margin-top:10px; text-align:center;">
-                        <img id="bnrNewImagePreview" src="" alt="New image preview" style="max-width:100%; max-height:160px; object-fit:contain; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
-                    </div>
-                </div>
-                <div class="um-form-actions" style="justify-content:flex-end; gap:10px;">
-                    <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('bnrDrawer')">Cancel</button>
-                    <button type="submit" class="atl-btn atl-btn--primary" id="bnrSubmitBtn">
-                        <i class="fa-solid fa-plus-circle"></i> Create Banner
-                    </button>
-                </div>
+                </details>
             </form>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('bnrDrawer')">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="bnrSubmitBtn" form="bnrForm">
+                <i class="fa-solid fa-plus-circle"></i> Create Banner
+            </button>
         </div>
     </div>
 
@@ -11807,17 +11779,22 @@
                     <div id="bnrAssignCategory" style="font-size:12px; color:var(--atl-muted);"></div>
                 </div>
             </div>
-            <p class="um-section-desc" style="width:100%; margin-bottom:14px;">
-                Check the email templates that should use this banner. Assigning replaces any banner
-                a template already uses; unchecking falls back to that template's text headline.
-            </p>
-            <div id="bnrAssignList" style="max-height:50vh; overflow-y:auto;"></div>
-            <div class="um-form-actions" style="justify-content:flex-end; gap:10px; margin-top:18px;">
-                <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('bnrAssignDrawer')">Cancel</button>
-                <button type="button" class="atl-btn atl-btn--primary" id="bnrAssignApplyBtn" onclick="applyBnrAssignments()">
-                    <i class="fa-solid fa-check"></i> Apply
-                </button>
-            </div>
+            <details class="dk-card" open>
+                <summary><i class="fa-solid fa-envelopes-bulk dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="bnrAssignTemplatesHd">Email templates</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                <div class="dk-card__body">
+                    <p style="font-size:12px; color:var(--atl-muted); margin:0 0 14px;">
+                        Check the email templates that should use this banner. Assigning replaces any banner
+                        a template already uses; unchecking falls back to that template's text headline.
+                    </p>
+                    <div id="bnrAssignList" style="max-height:50vh; overflow-y:auto;"></div>
+                </div>
+            </details>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('bnrAssignDrawer')">Cancel</button>
+            <button type="button" class="atl-btn atl-btn--primary" id="bnrAssignApplyBtn" onclick="applyBnrAssignments()">
+                <i class="fa-solid fa-check"></i> Apply
+            </button>
         </div>
     </div>
 
@@ -11843,45 +11820,44 @@
         <div class="atl-drawer__body">
           <section class="dv-panel" role="tabpanel" id="home-panel-edit" aria-labelledby="home-tab-edit" tabindex="0">
             <div id="homeFormHomeMount">
-                <form id="homeForm" class="um-form" autocomplete="off">
-                    <div class="um-field-group">
-                        <label class="um-label" for="homeFile">Upload Image(s)</label>
-                        <label for="homeFile" id="homeUploadZone" class="um-upload-zone">
-                            <i class="fas fa-cloud-upload-alt um-upload-icon" id="homeUploadIcon"></i>
-                            <p class="um-upload-text" id="homeUploadText">Drag &amp; drop or click to upload</p>
-                            <input type="file" id="homeFile" name="homeFile" class="um-file-input" accept="image/*" multiple>
-                        </label>
-                        <small style="color:var(--atl-muted-dim); font-size:12px; margin-top:6px; display:block;">Images resized automatically (max 1200px). Multiple files add multiple slides; on edit, a new file replaces the image.</small>
-                    </div>
-                    <div id="homePreview" style="display:none; margin:12px 0; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:100%;">
-                        <img id="homePreviewImg" src="" alt="Current slide" style="display:block; width:100%; max-height:200px; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
-                        <span style="position:absolute; top:8px; right:8px; background:rgba(0,0,0,0.55); color:#fff; font-size:11px; padding:2px 8px; border-radius:20px; pointer-events:none;">Current</span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap:12px; margin:20px 0;">
-                        <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
-                        <span style="color:var(--atl-muted-dim); font-size:11px; font-weight:700; letter-spacing:1px;">OR</span>
-                        <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="homeUrl">Direct Image URL</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-link um-input-icon"></i>
-                            <input type="text" id="homeUrl" class="um-input" placeholder="e.g. images/slider-new.jpg">
+                <div class="dk-msg" id="homeFeedback"></div>
+                <form id="homeForm" autocomplete="off">
+                    <details class="dk-card" open>
+                        <summary><i class="fa-solid fa-cloud-arrow-up dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="homeUploadHd">Image upload</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                        <div class="dk-card__body">
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="homeFile">Upload Image(s)</label>
+                                <label for="homeFile" id="homeUploadZone" class="um-upload-zone">
+                                    <i class="fas fa-cloud-upload-alt um-upload-icon" id="homeUploadIcon"></i>
+                                    <p class="um-upload-text" id="homeUploadText">Drag &amp; drop or click to upload</p>
+                                    <input type="file" id="homeFile" name="homeFile" class="um-file-input" accept="image/*" multiple>
+                                </label>
+                                <span class="dk-hint">Images resized automatically (max 1200px). Multiple files add multiple slides; on edit, a new file replaces the image.</span>
+                            </div>
+                            <div id="homePreview" style="display:none; margin:12px 0; border-radius:var(--atl-r-md); overflow:hidden; position:relative; max-width:100%;">
+                                <img id="homePreviewImg" src="" alt="Current slide" style="display:block; width:100%; max-height:200px; object-fit:cover; border-radius:var(--atl-r-md); border:1px solid var(--atl-line);">
+                                <span style="position:absolute; top:8px; right:8px; background:rgba(0,0,0,0.55); color:#fff; font-size:11px; padding:2px 8px; border-radius:20px; pointer-events:none;">Current</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:12px; margin:4px 0 8px;">
+                                <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
+                                <span style="color:var(--atl-muted-dim); font-size:11px; font-weight:700; letter-spacing:1px;">OR</span>
+                                <hr style="flex:1; border:0; border-top:1px solid var(--atl-line);">
+                            </div>
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="homeUrl">Direct Image URL</label>
+                                <input type="text" id="homeUrl" class="atl-input" placeholder="e.g. images/slider-new.jpg">
+                            </div>
                         </div>
-                    </div>
-                    <div class="um-field-group">
-                        <label class="um-label" for="homeAlt">Alt Text (Recommended)</label>
-                        <div class="um-input-wrap">
-                            <i class="fa-solid fa-image um-input-icon"></i>
-                            <input type="text" id="homeAlt" class="um-input" placeholder="Applied to all selected files">
-                        </div>
-                    </div>
-                    <div class="um-form-actions" style="justify-content:flex-end; gap:10px;">
-                        <button type="button" class="atl-btn atl-btn--ghost" onclick="homeCancelEdit();">Cancel</button>
-                        <button type="submit" class="atl-btn atl-btn--primary" id="homeSubmitBtn">
-                            <i class="fas fa-plus-circle"></i> Add to Slider
-                        </button>
-                    </div>
+                    </details>
+                    <details class="dk-card" open>
+                        <summary><i class="fa-solid fa-tag dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="homeMetaHd">Metadata</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                        <div class="dk-card__body"><div class="dk-form">
+                            <div class="dk-field dk-field--wide">
+                                <label class="dk-label" for="homeAlt">Alt Text (Recommended)</label>
+                                <input type="text" id="homeAlt" class="atl-input" placeholder="Applied to all selected files">
+                            </div>
+                        </div></div>
+                    </details>
                 </form>
             </div>
           </section>
@@ -11891,6 +11867,12 @@
                 <div id="homeChangeHistoryList"></div>
             </div>
           </section>
+        </div>
+        <div class="atl-drawer__footer">
+            <button type="button" class="atl-btn atl-btn--ghost" onclick="homeCancelEdit();">Cancel</button>
+            <button type="submit" class="atl-btn atl-btn--primary" id="homeSubmitBtn" form="homeForm">
+                <i class="fas fa-plus-circle"></i> Add to Slider
+            </button>
         </div>
     </div>
 
@@ -12171,9 +12153,9 @@
         <div class="atl-drawer__body">
             <form id="socialIconForm">
                 <div class="dk-msg" id="socialLinkFeedback"></div>
-                <section class="dk-panel" aria-labelledby="socialLinkPanelLabel">
-                    <div class="dk-panel__head"><i class="fa-solid fa-share-nodes dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="socialLinkPanelLabel">Platform details</span></div>
-                    <div class="dk-panel__body"><div class="dk-form">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-share-nodes dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="socialLinkPanelLabel">Platform details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
                         <div class="dk-field dk-field--wide"><label class="dk-label" for="socName">Platform Name</label>
                             <select id="socName" class="atl-input" required>
                                 <option value="">Select Platform</option>
@@ -12211,7 +12193,7 @@
                             </div>
                         </div>
                     </div></div>
-                </section>
+                </details>
             </form>
         </div>
         <div class="atl-drawer__footer">
@@ -12237,9 +12219,9 @@
         <div class="atl-drawer__body">
             <form id="socialEmbedForm">
                 <div class="dk-msg" id="socialEmbedFeedback"></div>
-                <section class="dk-panel" aria-labelledby="embedPanelLabel">
-                    <div class="dk-panel__head"><i class="fa-solid fa-film dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="embedPanelLabel">Embed details</span></div>
-                    <div class="dk-panel__body"><div class="dk-form">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-film dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="embedPanelLabel">Embed details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
                         <div class="dk-field dk-field--wide"><label class="dk-label" for="embedPlatform">Platform Name</label>
                             <select id="embedPlatform" class="atl-input" required>
                                 <option value="">Select Platform</option>
@@ -12260,7 +12242,7 @@
                         <div class="dk-field dk-field--wide" id="apiKeyGroup" style="display:none;"><label class="dk-label" for="platformApiKey">API Key (Optional)</label>
                             <input type="text" id="platformApiKey" class="atl-input" placeholder="Paste Platform API Key here (for rich stats)"></div>
                     </div></div>
-                </section>
+                </details>
                 <div id="fbTokenGenerator" style="display:none;" class="dk-notice dk-notice--warn">
                     <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
                     <div>
@@ -12272,9 +12254,9 @@
                         <button type="button" class="atl-btn atl-btn--ghost" id="generateFbTokenBtn" style="font-size:12px;">Generate Token</button>
                     </div>
                 </div>
-                <section class="dk-panel" aria-labelledby="embedUrlPanelLabel">
-                    <div class="dk-panel__head"><i class="fa-solid fa-link dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="embedUrlPanelLabel">Source</span></div>
-                    <div class="dk-panel__body"><div class="dk-form">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-link dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="embedUrlPanelLabel">Source</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
                         <div class="dk-field dk-field--wide"><label class="dk-label" for="embedUrlCode">Platform URL / Embed Code</label>
                             <input type="text" id="embedUrlCode" class="atl-input" placeholder="Paste embed code or URL here" required></div>
                         <div class="dk-field dk-field--wide" style="flex-direction:row; align-items:center; justify-content:space-between; gap:12px;">
@@ -12285,7 +12267,7 @@
                             </div>
                         </div>
                     </div></div>
-                </section>
+                </details>
                 <details class="dk-card" open>
                     <summary class="dk-card__head">
                         <i class="fa-solid fa-eye dk-card__icon" aria-hidden="true"></i>
@@ -12333,9 +12315,9 @@
                 <input type="hidden" id="umDrawerUserId" value="">
                 <div id="umAddUserFeedback" class="dk-msg" role="status" aria-live="polite"></div>
 
-                <section class="dk-panel" aria-labelledby="umPanelAccount">
-                    <div class="dk-panel__head"><i class="fa-solid fa-id-badge dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="umPanelAccount">Account details</span></div>
-                    <div class="dk-panel__body"><div class="dk-form">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-id-badge dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="umPanelAccount">Account details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
                         <div class="dk-field">
                             <label class="dk-label" for="umNewUserEmail">Email address <span class="atl-req">*</span></label>
                             <input type="email" class="atl-input" id="umNewUserEmail" placeholder="admin@example.com" required autocomplete="off">
@@ -12384,7 +12366,7 @@
                             </div>
                         </div>
                     </div></div>
-                </section>
+                </details>
 
                 <div class="dk-notice dk-notice--info" id="umInviteNotice" style="display:none;">
                     <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
@@ -12454,9 +12436,9 @@
             <form id="editSubscriberForm" autocomplete="off">
                 <input type="hidden" id="editSubscriberId" value="">
                 <div class="dk-msg" id="editSubscriberFeedback" role="status" aria-live="polite"></div>
-                <section class="dk-panel" aria-labelledby="editSubPanelLabel">
-                    <div class="dk-panel__head"><i class="fa-solid fa-address-card dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="editSubPanelLabel">Subscriber details</span></div>
-                    <div class="dk-panel__body"><div class="dk-form">
+                <details class="dk-card" open>
+                    <summary><i class="fa-solid fa-address-card dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="editSubPanelLabel">Subscriber details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                    <div class="dk-card__body"><div class="dk-form">
                         <div class="dk-field"><label class="dk-label">Email</label>
                             <input type="text" class="atl-input" id="editSubscriberEmail" disabled></div>
                         <div class="dk-field"><label class="dk-label" for="editSubscriberFirstName">First Name</label>
@@ -12476,7 +12458,7 @@
                         <div class="dk-field dk-field--wide"><label class="dk-label" for="editSubscriberNotes">Internal Notes</label>
                             <textarea class="atl-input" id="editSubscriberNotes" rows="3" placeholder="Not visible to the subscriber" maxlength="2000"></textarea></div>
                     </div></div>
-                </section>
+                </details>
             </form>
         </div>
         <div class="atl-drawer__footer">
@@ -12505,9 +12487,9 @@
             <input type="hidden" id="rpBookingId">
             <div class="dk-notice dk-notice--info"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><div>Recording a payment for <strong id="rpBookingLabel"></strong>. Use this only when the payment gateway's webhook (PayFast / Ozow) did not update the booking automatically.</div></div>
 
-            <section class="dk-panel" aria-labelledby="rpPanelPayment">
-                <div class="dk-panel__head"><i class="fa-solid fa-coins dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="rpPanelPayment">Payment</span></div>
-                <div class="dk-panel__body"><div class="dk-form">
+            <details class="dk-card" open>
+                <summary><i class="fa-solid fa-coins dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="rpPanelPayment">Payment</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                <div class="dk-card__body"><div class="dk-form">
                     <div class="dk-field"><label class="dk-label" for="rpAmountPaid">Amount paid (R) <span class="atl-req">*</span></label>
                         <input type="number" id="rpAmountPaid" class="atl-input" min="0" step="0.01" placeholder="e.g. 17500.00"></div>
                     <div class="dk-field"><label class="dk-label" for="rpPaymentStatus">Payment status</label>
@@ -12517,16 +12499,16 @@
                             <option value="PARTIALLY_PAID">Partially paid</option>
                         </select></div>
                 </div></div>
-            </section>
+            </details>
 
-            <section class="dk-panel" aria-labelledby="rpPanelProof">
-                <div class="dk-panel__head"><i class="fa-solid fa-file-circle-check dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="rpPanelProof">Proof of payment</span></div>
-                <div class="dk-panel__body"><div class="dk-field">
+            <details class="dk-card" open>
+                <summary><i class="fa-solid fa-file-circle-check dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="rpPanelProof">Proof of payment</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                <div class="dk-card__body"><div class="dk-field">
                     <label class="dk-label" for="rpProofOfPayment">Attach the proof <span class="atl-req">*</span></label>
                     <input type="file" id="rpProofOfPayment" class="atl-input" accept=".pdf,.jpg,.jpeg,.png,.webp">
                     <span class="dk-hint">PDF, JPEG, PNG or WEBP. A bank app screenshot or EFT confirmation is fine. Required to save.</span>
                 </div></div>
-            </section>
+            </details>
         </div>
         <div class="atl-drawer__footer">
             <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('recordPaymentDrawer')">Cancel</button>
@@ -12596,15 +12578,15 @@
         <div class="atl-drawer__body">
             <input type="hidden" id="contractBookingId">
 
-            <section class="dk-panel" aria-labelledby="ctPanelCurrent">
-                <div class="dk-panel__head"><i class="fa-solid fa-file-contract dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="ctPanelCurrent">Current contract</span></div>
+            <details class="dk-card" open>
+                <summary><i class="fa-solid fa-file-contract dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="ctPanelCurrent">Current contract</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
                 <!-- written by js/admin/bookings-contracts.js (renderContractStatus) -->
-                <div class="dk-panel__body" id="contractCurrentStatus"><div class="dk-empty"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Loading&hellip;</div></div>
-            </section>
+                <div class="dk-card__body" id="contractCurrentStatus"><div class="dk-empty"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Loading&hellip;</div></div>
+            </details>
 
-            <section class="dk-panel" id="contractUploadSection" aria-labelledby="ctPanelUpload">
-                <div class="dk-panel__head"><i class="fa-solid fa-upload dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="ctPanelUpload">Upload contract PDF</span></div>
-                <div class="dk-panel__body">
+            <details class="dk-card" open id="contractUploadSection">
+                <summary><i class="fa-solid fa-upload dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="ctPanelUpload">Upload contract PDF</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                <div class="dk-card__body">
                     <div id="contractDropZone" class="dk-drop" role="button" tabindex="0" aria-label="Choose a PDF contract, or drop one here">
                         <i class="fa-solid fa-file-pdf dk-drop__icon" aria-hidden="true"></i>
                         <p class="dk-drop__text">Drag and drop your PDF here, or <strong>choose a file</strong></p>
@@ -12617,12 +12599,12 @@
                         <button type="button" id="contractFileClear" class="dk-filechip__clear" aria-label="Remove the chosen file"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Remove</button>
                     </div>
                 </div>
-            </section>
+            </details>
 
             <!-- shown by renderContractStatus once a contract exists and is not yet signed -->
-            <section class="dk-panel" id="contractSignForm" style="display:none;" aria-labelledby="ctPanelSign">
-                <div class="dk-panel__head"><i class="fa-solid fa-signature dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="ctPanelSign">Record signature</span></div>
-                <div class="dk-panel__body">
+            <details class="dk-card" open id="contractSignForm" style="display:none;">
+                <summary><i class="fa-solid fa-signature dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="ctPanelSign">Record signature</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                <div class="dk-card__body">
                     <div class="dk-form">
                         <div class="dk-field"><label class="dk-label" for="contractSignatoryName">Signatory full name <span class="atl-req">*</span></label>
                             <input type="text" id="contractSignatoryName" class="atl-input" placeholder="e.g. Thabiso Victor Mhlongo"></div>
@@ -12634,7 +12616,7 @@
                         <button type="button" id="contractConfirmSignBtn" class="atl-btn atl-btn--ghost dk-actions__primary"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Confirm &amp; mark as signed</button>
                     </div>
                 </div>
-            </section>
+            </details>
 
             <div id="contractModalMsg" class="dk-msg" aria-live="polite"></div>
         </div>
@@ -12664,9 +12646,9 @@
             <input type="hidden" id="expenseModalBookingId">
             <input type="hidden" id="expenseEditId" value="">
 
-            <section class="dk-panel" aria-labelledby="expPanelWhat">
-                <div class="dk-panel__head"><i class="fa-solid fa-tag dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="expPanelWhat">What was it?</span></div>
-                <div class="dk-panel__body"><div class="dk-form">
+            <details class="dk-card" open>
+                <summary><i class="fa-solid fa-tag dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="expPanelWhat">What was it?</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                <div class="dk-card__body"><div class="dk-form">
                     <div class="dk-field"><label class="dk-label" for="expenseCategory">Category <span class="atl-req">*</span></label>
                         <select id="expenseCategory" class="atl-input">
                             <option value="">Select category…</option>
@@ -12687,41 +12669,41 @@
                     <div class="dk-field dk-field--wide"><label class="dk-label" for="expenseVendor">Vendor / supplier <span class="dk-hint">(optional)</span></label>
                         <input type="text" id="expenseVendor" class="atl-input" placeholder="e.g. Computicket, Bidvest, Pep"></div>
                 </div></div>
-            </section>
+            </details>
 
             <!-- Mileage calculator (shown when the category is Mileage) -->
-            <section id="expMileageBlock" class="dk-panel" style="display:none;" aria-labelledby="expPanelMileage">
-                <div class="dk-panel__head"><i class="fa-solid fa-gauge-high dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="expPanelMileage">Mileage calculator (SARS)</span></div>
-                <div class="dk-panel__body"><div class="dk-form">
+            <details id="expMileageBlock" class="dk-card" open style="display:none;">
+                <summary><i class="fa-solid fa-gauge-high dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="expPanelMileage">Mileage calculator (SARS)</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                <div class="dk-card__body"><div class="dk-form">
                     <div class="dk-field"><label class="dk-label" for="expStartOdo">Start odometer (km)</label><input type="number" id="expStartOdo" class="atl-input" placeholder="e.g. 45200" min="0"></div>
                     <div class="dk-field"><label class="dk-label" for="expEndOdo">End odometer (km)</label><input type="number" id="expEndOdo" class="atl-input" placeholder="e.g. 45520" min="0"></div>
                     <div class="dk-field"><label class="dk-label" for="expTotalKm">Total km <span class="dk-hint">(automatic)</span></label><input type="number" id="expTotalKm" class="atl-input" placeholder="Auto" readonly></div>
                     <div class="dk-field"><label class="dk-label" for="expRatePerKm">Rate per km (R)</label><input type="number" id="expRatePerKm" class="atl-input" placeholder="4.84" min="0" step="0.01" value="4.84"></div>
                 </div></div>
-            </section>
+            </details>
 
             <!-- Per diem calculator (shown when the category is Per diem) -->
-            <section id="expPerDiemBlock" class="dk-panel" style="display:none;" aria-labelledby="expPanelPerDiem">
-                <div class="dk-panel__head"><i class="fa-solid fa-calendar-days dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="expPanelPerDiem">Per diem calculator (SARS)</span></div>
-                <div class="dk-panel__body"><div class="dk-form">
+            <details id="expPerDiemBlock" class="dk-card" open style="display:none;">
+                <summary><i class="fa-solid fa-calendar-days dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="expPanelPerDiem">Per diem calculator (SARS)</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                <div class="dk-card__body"><div class="dk-form">
                     <div class="dk-field"><label class="dk-label" for="expPerDiemDays">Number of days</label><input type="number" id="expPerDiemDays" class="atl-input" placeholder="e.g. 3" min="0.5" step="0.5"></div>
                     <div class="dk-field"><label class="dk-label" for="expPerDiemRate">Daily rate (R)</label><input type="number" id="expPerDiemRate" class="atl-input" placeholder="522.00" min="0" step="0.01"></div>
                 </div></div>
-            </section>
+            </details>
 
-            <section class="dk-panel" aria-labelledby="expPanelWhen">
-                <div class="dk-panel__head"><i class="fa-solid fa-calendar-check dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="expPanelWhen">When &amp; for which booking</span></div>
-                <div class="dk-panel__body"><div class="dk-form">
+            <details class="dk-card" open>
+                <summary><i class="fa-solid fa-calendar-check dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="expPanelWhen">When &amp; for which booking</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                <div class="dk-card__body"><div class="dk-form">
                     <div class="dk-field"><label class="dk-label" for="expenseDate">Date <span class="atl-req">*</span></label>
                         <input type="date" id="expenseDate" class="atl-input"></div>
                     <div class="dk-field"><label class="dk-label" for="expenseBookingSelect">Link to booking <span class="dk-hint">(optional)</span></label>
                         <select id="expenseBookingSelect" class="atl-input"><option value="">General overhead (no booking)</option></select></div>
                 </div></div>
-            </section>
+            </details>
 
-            <section class="dk-panel" aria-labelledby="expPanelReceipt">
-                <div class="dk-panel__head"><i class="fa-solid fa-paperclip dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="expPanelReceipt">Receipt &amp; VAT</span></div>
-                <div class="dk-panel__body"><div class="dk-form">
+            <details class="dk-card" open>
+                <summary><i class="fa-solid fa-paperclip dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="expPanelReceipt">Receipt &amp; VAT</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                <div class="dk-card__body"><div class="dk-form">
                     <div class="dk-field dk-field--wide"><label class="dk-label" for="expenseReceiptUrl">Receipt <span class="dk-hint">(optional: paste a link or upload a file)</span></label>
                         <div class="dk-field__row">
                             <input type="text" id="expenseReceiptUrl" class="atl-input" placeholder="https://… or upload a file →">
@@ -12734,7 +12716,7 @@
                     <div class="dk-field"><label class="dk-label" for="expVatRate">VAT rate (%)</label>
                         <input type="number" id="expVatRate" class="atl-input" placeholder="15" min="0" max="100" step="0.5" value="15"></div>
                 </div></div>
-            </section>
+            </details>
             <div id="expenseModalMsg" class="dk-msg" aria-live="polite"></div>
         </div>
         <div class="atl-drawer__footer">
@@ -12758,9 +12740,9 @@
             <button type="button" class="atl-drawer__close" onclick="closeAtlDrawer('manualTxDrawer')" aria-label="Close">×</button>
         </div>
         <div class="atl-drawer__body">
-            <section class="dk-panel" aria-labelledby="mtPanelWhat">
-                <div class="dk-panel__head"><i class="fa-solid fa-right-left dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="mtPanelWhat">Transaction</span></div>
-                <div class="dk-panel__body"><div class="dk-form">
+            <details class="dk-card" open>
+                <summary><i class="fa-solid fa-right-left dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="mtPanelWhat">Transaction</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                <div class="dk-card__body"><div class="dk-form">
                     <div class="dk-field"><label class="dk-label" for="manualTxType">Type <span class="atl-req">*</span></label>
                         <select id="manualTxType" class="atl-input">
                             <option value="payment">Payment received</option>
@@ -12784,11 +12766,11 @@
                             <option value="other">Other</option>
                         </select></div>
                 </div></div>
-            </section>
+            </details>
 
-            <section class="dk-panel" aria-labelledby="mtPanelDetails">
-                <div class="dk-panel__head"><i class="fa-solid fa-list-check dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="mtPanelDetails">Details</span></div>
-                <div class="dk-panel__body"><div class="dk-form">
+            <details class="dk-card" open>
+                <summary><i class="fa-solid fa-list-check dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="mtPanelDetails">Details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+                <div class="dk-card__body"><div class="dk-form">
                     <div class="dk-field"><label class="dk-label" for="manualTxDate">Date <span class="atl-req">*</span></label>
                         <input type="date" id="manualTxDate" class="atl-input"></div>
                     <div class="dk-field"><label class="dk-label" for="manualTxReference">Reference / proof no.</label>
@@ -12799,7 +12781,7 @@
                     <div class="dk-field dk-field--wide"><label class="dk-label" for="manualTxNotes">Notes</label>
                         <textarea id="manualTxNotes" class="atl-input" rows="3" placeholder="Optional notes about this transaction…"></textarea></div>
                 </div></div>
-            </section>
+            </details>
             <div id="manualTxMsg" class="dk-msg" aria-live="polite"></div>
         </div>
         <div class="atl-drawer__footer">
@@ -15840,9 +15822,9 @@
     </div>
     <div class="atl-drawer__body">
         <div class="dk-msg" id="blockOutFeedback"></div>
-        <section class="dk-panel" aria-labelledby="boDateRangeHd">
-            <div class="dk-panel__head"><i class="fa-regular fa-calendar dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="boDateRangeHd">Date range</span></div>
-            <div class="dk-panel__body"><div class="dk-form">
+        <details class="dk-card" open>
+            <summary><i class="fa-regular fa-calendar dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="boDateRangeHd">Date range</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+            <div class="dk-card__body"><div class="dk-form">
                 <div class="dk-field">
                     <label class="dk-label" for="boDate">Start Date <span style="color:var(--atl-clay);">*</span></label>
                     <input type="date" id="boDate" class="atl-input">
@@ -15868,10 +15850,10 @@
                     </label>
                 </div>
             </div></div>
-        </section>
-        <section class="dk-panel" id="boTimeFields" style="display:none;" aria-labelledby="boTimeHd">
-            <div class="dk-panel__head"><i class="fa-regular fa-clock dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="boTimeHd">Time</span></div>
-            <div class="dk-panel__body"><div class="dk-form">
+        </details>
+        <details class="dk-card" open id="boTimeFields" style="display:none;">
+            <summary><i class="fa-regular fa-clock dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="boTimeHd">Time</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+            <div class="dk-card__body"><div class="dk-form">
                 <div class="dk-field">
                     <label class="dk-label" for="boTime">Start Time</label>
                     <input type="time" id="boTime" class="atl-input" value="09:00">
@@ -15888,7 +15870,7 @@
                     </select>
                 </div>
             </div></div>
-        </section>
+        </details>
         <details class="dk-card">
             <summary>
                 <i class="dk-card__icon fa-solid fa-palette" aria-hidden="true"></i>
@@ -16166,9 +16148,9 @@
     </div>
     <div class="atl-drawer__body">
         <input type="hidden" id="be-booking-id">
-        <section class="dk-panel" aria-labelledby="bePanelTo">
-            <div class="dk-panel__head"><i class="fa-solid fa-paper-plane dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="bePanelTo">Recipient</span></div>
-            <div class="dk-panel__body">
+        <details class="dk-card" open>
+            <summary><i class="fa-solid fa-paper-plane dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="bePanelTo">Recipient</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+            <div class="dk-card__body">
                 <dl class="dk-rows"><div class="dk-row"><dt class="dk-k">To</dt><dd class="dk-v" id="be-to"></dd></div></dl>
                 <div class="dk-form" style="margin-top:var(--atl-sp-md);"><div class="dk-field dk-field--wide">
                     <label class="dk-label" for="be-template">Start from a template <span class="dk-hint">(optional)</span></label>
@@ -16181,16 +16163,16 @@
                     </select>
                 </div></div>
             </div>
-        </section>
-        <section class="dk-panel" aria-labelledby="bePanelMsg">
-            <div class="dk-panel__head"><i class="fa-solid fa-pen-to-square dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="bePanelMsg">Message</span></div>
-            <div class="dk-panel__body"><div class="dk-form">
+        </details>
+        <details class="dk-card" open>
+            <summary><i class="fa-solid fa-pen-to-square dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="bePanelMsg">Message</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+            <div class="dk-card__body"><div class="dk-form">
                 <div class="dk-field dk-field--wide"><label class="dk-label" for="be-subject">Subject <span class="atl-req">*</span></label>
                     <input type="text" id="be-subject" class="atl-input"></div>
                 <div class="dk-field dk-field--wide"><label class="dk-label" id="beMessageLabel">Message <span class="atl-req">*</span></label>
                     <div class="atl-quill-wrap"><div id="be-quill-container"></div></div></div>
             </div></div>
-        </section>
+        </details>
         <div id="be-alert" class="dk-msg" aria-live="polite"></div>
     </div>
     <div class="atl-drawer__footer">
@@ -16257,9 +16239,9 @@
         <div id="manualBookingAlert" class="dk-msg" aria-live="polite"></div>
         <input type="hidden" id="mbSourceInquiryId" value="">
 
-        <section class="dk-panel" aria-labelledby="mbPanelClient">
-            <div class="dk-panel__head"><i class="fa-solid fa-user dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="mbPanelClient">Client</span></div>
-            <div class="dk-panel__body"><div class="dk-form">
+        <details class="dk-card" open>
+            <summary><i class="fa-solid fa-user dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="mbPanelClient">Client</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+            <div class="dk-card__body"><div class="dk-form">
                 <div class="dk-field"><label class="dk-label" for="mbName">Client name <span class="atl-req">*</span></label>
                     <input type="text" class="atl-input" id="mbName" placeholder="Full name" autocomplete="name"></div>
                 <div class="dk-field"><label class="dk-label" for="mbEmail">Email <span class="atl-req">*</span></label>
@@ -16269,11 +16251,11 @@
                 <div class="dk-field"><label class="dk-label" for="mbCompany">Company <span class="dk-hint">(optional)</span></label>
                     <input type="text" class="atl-input" id="mbCompany" placeholder="Organisation" autocomplete="organization"></div>
             </div></div>
-        </section>
+        </details>
 
-        <section class="dk-panel" aria-labelledby="mbPanelEvent">
-            <div class="dk-panel__head"><i class="fa-solid fa-calendar-days dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="mbPanelEvent">Event</span></div>
-            <div class="dk-panel__body"><div class="dk-form">
+        <details class="dk-card" open>
+            <summary><i class="fa-solid fa-calendar-days dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="mbPanelEvent">Event</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+            <div class="dk-card__body"><div class="dk-form">
                 <div class="dk-field"><label class="dk-label" for="mbEventName">Event name <span class="atl-req">*</span></label>
                     <input type="text" class="atl-input" id="mbEventName" placeholder="e.g. Annual Gala 2026"></div>
                 <div class="dk-field"><label class="dk-label" for="mbEventType">Event type <span class="atl-req">*</span></label>
@@ -16313,11 +16295,11 @@
                         <input type="hidden" id="mbLongitude">
                     </div></div>
             </div></div>
-        </section>
+        </details>
 
-        <section class="dk-panel" aria-labelledby="mbPanelServices">
-            <div class="dk-panel__head"><i class="fa-solid fa-list-check dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="mbPanelServices">Services &amp; budget</span></div>
-            <div class="dk-panel__body"><div class="dk-form">
+        <details class="dk-card" open>
+            <summary><i class="fa-solid fa-list-check dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="mbPanelServices">Services &amp; budget</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+            <div class="dk-card__body"><div class="dk-form">
                 <div class="dk-field dk-field--wide">
                     <label class="dk-label" id="mbServicesLabel">Services <span class="atl-req">*</span></label>
                     <!-- one row per service, added by js (addMbServiceRow in this file's inline script) -->
@@ -16343,16 +16325,16 @@
                         <option value="CONFIRMED">Confirmed</option>
                     </select></div>
             </div></div>
-        </section>
+        </details>
 
-        <section class="dk-panel" aria-labelledby="mbPanelNotes">
-            <div class="dk-panel__head"><i class="fa-solid fa-comment-dots dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="mbPanelNotes">Notes</span></div>
-            <div class="dk-panel__body"><div class="dk-field">
+        <details class="dk-card" open>
+            <summary><i class="fa-solid fa-comment-dots dk-card__icon" aria-hidden="true"></i><span class="dk-card__title" id="mbPanelNotes">Notes</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>
+            <div class="dk-card__body"><div class="dk-field">
                 <label class="dk-label" for="mbMessage">Notes / details <span class="atl-req">*</span></label>
                 <textarea class="atl-input" id="mbMessage" rows="5" placeholder="Event details, special requirements, audience size…"></textarea>
                 <span class="dk-hint">Required: it is what the quote and the team work from.</span>
             </div></div>
-        </section>
+        </details>
     </div>
     <div class="atl-drawer__footer">
         <button type="button" class="atl-btn atl-btn--ghost" onclick="closeAtlDrawer('manualBookingDrawer')">Cancel</button>

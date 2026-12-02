@@ -124,7 +124,7 @@
 
 /* ── Perm-edit drawer grid ── */
 .rbac-perm-module {
-    margin-bottom: 16px;
+    margin-bottom: 10px;
 }
 .rbac-perm-module__hd {
     display: flex;

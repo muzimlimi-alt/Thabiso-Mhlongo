@@ -12,7 +12,7 @@ function resetTestimonialsForm() {
     $('#testimonialFile').val('');
     $('#testimonialPhotoPreview').hide();
     $('#testimonialPhotoPreviewImg').attr('src', '');
-    $('#err-testimonialsForm').hide();
+    if (window.dkMessage) dkMessage('testimonialsFeedback', '', '');
     editingTestimonialId = null;
     testimonialImageCleared = false;
     var text = document.getElementById('testimonialUploadText');
@@ -250,10 +250,10 @@ $(document).on('submit', '#testimonialsForm', async function (e) {
     var isEdit = editingTestimonialId !== null;
 
     if (!name || !quote) {
-        $('#err-testimonialsForm').text('Name and testimonial text are required.').show();
+        if (window.dkMessage) dkMessage('testimonialsFeedback', 'bad', 'Name and testimonial text are required.');
         return;
     }
-    $('#err-testimonialsForm').hide();
+    if (window.dkMessage) dkMessage('testimonialsFeedback', '', '');
 
     var $btn = $('#testimonialsSubmitBtn');
     $btn.prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin"></i> Saving...');
