@@ -9119,8 +9119,8 @@
 
         function bnrStatusBadgeHtml(status) {
             return status === 'active'
-                ? '<span class="um-status-badge um-status-badge--active">Active</span>'
-                : '<span class="um-status-badge um-status-badge--archived">Archived</span>';
+                ? '<span class="atl-badge atl-badge--confirmed">Active</span>'
+                : '<span class="atl-badge atl-badge--unpaid">Archived</span>';
         }
 
         // "booking_confirmation" -> "Booking confirmation": the stored key, made readable
@@ -9647,31 +9647,44 @@
                     ['Event', it.event_name], ['Date', it.event_date], ['Type', it.event_type],
                     ['Venue', it.event_location], ['City', it.city], ['Country', it.country], ['Source', it.source]
                 ].filter(function (f) { return f[1]; });
-                var rowsHtml = fields.map(function (f) {
-                    return '<tr><td style="padding:8px 0; color:var(--atl-muted); width:36%; vertical-align:top; font-size:13px;">' + abEsc(f[0]) + '</td><td style="padding:8px 0; color:var(--atl-ink-dim); font-size:13px;">' + abEsc(f[1]) + '</td></tr>';
-                }).join('');
                 var svc = (it.services || []).map(function (s) { return abEsc(s.name); }).filter(Boolean).join(', ');
                 var canResend = !it.opt_out && it.email && ['ABANDONED', 'REMINDED'].indexOf(it.status) !== -1;
+                var dkRowsHtml = fields.map(function (f) {
+                    return '<div class="dk-row"><span class="dk-k">' + abEsc(f[0]) + '</span><span class="dk-v">' + abEsc(f[1]) + '</span></div>';
+                }).join('');
                 var html =
                     '<div id="abDrawerWrap">'
                     + '<div class="atl-drawer-backdrop" style="display:block;" onclick="abCloseDrawer()"></div>'
-                    + '<aside class="atl-drawer atl-drawer--520">'
-                    + '<div class="atl-drawer__header"><h5><i class="fa-solid fa-arrow-rotate-left" style="color:var(--atl-amber);"></i> Abandoned Booking</h5><button class="atl-drawer__close" onclick="abCloseDrawer()">&times;</button></div>'
+                    + '<aside class="atl-drawer atl-drawer--dk atl-drawer--520">'
+                    + '<div class="atl-drawer__header">'
+                    + '<div class="dk-head"><span class="dk-icon" aria-hidden="true"><i class="fa-solid fa-arrow-rotate-left"></i></span>'
+                    + '<div class="dk-head__text"><span class="dk-title">Abandoned Booking</span>'
+                    + '<span class="dk-sub">' + abEsc(it.name || 'Unknown') + '</span></div></div>'
+                    + '<button class="atl-drawer__close" onclick="abCloseDrawer()">&times;</button></div>'
                     + '<div class="atl-drawer__body">'
-                    + '<div style="margin-bottom:14px;">' + abStatusBadge(it.status) + ' <span style="margin-left:6px; font-size:12px; color:var(--atl-muted);">Reached: ' + abEsc(abStageLabel(it.furthest_step)) + (it.consent_given ? ' • consented' : ' • no consent') + '</span></div>'
-                    + '<table style="width:100%; border-collapse:collapse;">' + rowsHtml + '</table>'
-                    + (svc ? '<div style="margin-top:14px;"><div style="color:var(--atl-muted); font-size:12px; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px;">Services</div><div style="color:var(--atl-ink-dim); font-size:13px;">' + svc + '</div></div>' : '')
-                    + '<div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--atl-line); font-size:12px; color:var(--atl-muted); line-height:1.9;">'
-                    + '<div>Reminders sent: <strong style="color:var(--atl-ink-dim);">' + (it.reminders_sent || 0) + '</strong>' + (it.last_reminder_at ? ' (last ' + abTimeAgo(it.last_reminder_at) + ')' : '') + '</div>'
-                    + '<div>Est. value: <strong style="color:var(--atl-ink-dim);">R ' + Number(it.est_value || 0).toLocaleString() + '</strong></div>'
-                    + '<div>Last activity: <strong style="color:var(--atl-ink-dim);">' + abTimeAgo(it.last_activity_at) + '</strong></div>'
-                    + (it.converted_booking_id ? '<div style="color:var(--atl-green);">Converted to booking #' + abEsc(it.converted_booking_id) + '</div>' : '')
-                    + (it.opt_out ? '<div style="color:var(--atl-clay);">Opted out of reminders</div>' : '')
+                    + '<div class="dk-facts" style="grid-template-columns:repeat(3,1fr);">'
+                    + '<div class="dk-fact"><span class="dk-fact__k">Status</span><span class="dk-fact__v">' + abStatusBadge(it.status) + '</span></div>'
+                    + '<div class="dk-fact"><span class="dk-fact__k">Reached</span><span class="dk-fact__v">' + abEsc(abStageLabel(it.furthest_step)) + '</span></div>'
+                    + '<div class="dk-fact"><span class="dk-fact__k">Consent</span><span class="dk-fact__v' + (it.consent_given ? ' dk-fact__v--ok' : ' dk-fact__v--bad') + '">' + (it.consent_given ? 'Yes' : 'No') + '</span></div>'
                     + '</div>'
-                    + '</div>'
-                    + '<div class="atl-drawer__footer" style="display:flex; gap:10px; padding:16px 24px; border-top:1px solid var(--atl-line);">'
-                    + (canResend ? '<button class="atl-btn atl-btn--primary ab-resend-btn" data-id="' + it.id + '" style="flex:1; justify-content:center;"><i class="fa-solid fa-paper-plane"></i> Resend reminder</button>' : '')
-                    + '<button class="atl-btn atl-btn--ghost" onclick="abCloseDrawer()" style="flex:1; justify-content:center;">Close</button>'
+                    + '<details class="dk-card" open>'
+                    + '<summary><i class="fa-solid fa-user dk-card__icon" aria-hidden="true"></i><span class="dk-card__title">Client details</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>'
+                    + '<div class="dk-card__body"><div class="dk-rows">' + dkRowsHtml + '</div></div>'
+                    + '</details>'
+                    + (svc ? '<details class="dk-card" open>'
+                    + '<summary><i class="fa-solid fa-concierge-bell dk-card__icon" aria-hidden="true"></i><span class="dk-card__title">Services</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>'
+                    + '<div class="dk-card__body"><p style="color:var(--atl-ink-dim); font-size:13px; margin:0;">' + svc + '</p></div>'
+                    + '</details>' : '')
+                    + '<details class="dk-card" open>'
+                    + '<summary><i class="fa-solid fa-chart-line dk-card__icon" aria-hidden="true"></i><span class="dk-card__title">Recovery stats</span><i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>'
+                    + '<div class="dk-card__body"><div class="dk-rows">'
+                    + '<div class="dk-row"><span class="dk-k">Reminders sent</span><span class="dk-v">' + (it.reminders_sent || 0) + (it.last_reminder_at ? ' (last ' + abTimeAgo(it.last_reminder_at) + ')' : '') + '</span></div>'
+                    + '<div class="dk-row"><span class="dk-k">Est. value</span><span class="dk-v dk-v--money">R ' + Number(it.est_value || 0).toLocaleString() + '</span></div>'
+                    + '<div class="dk-row"><span class="dk-k">Last activity</span><span class="dk-v">' + abTimeAgo(it.last_activity_at) + '</span></div>'
+                    + (it.converted_booking_id ? '<div class="dk-row"><span class="dk-k">Converted</span><span class="dk-v" style="color:var(--atl-green);">Booking #' + abEsc(it.converted_booking_id) + '</span></div>' : '')
+                    + (it.opt_out ? '<div class="dk-row"><span class="dk-k">Opt-out</span><span class="dk-v" style="color:var(--atl-clay);">Opted out of reminders</span></div>' : '')
+                    + (canResend ? '<div class="dk-row"><span class="dk-k">Action</span><span class="dk-v"><button type="button" class="atl-btn atl-btn--ghost um-btn--sm ab-resend-btn" data-id="' + it.id + '" style="font-size:11px;"><i class="fa-solid fa-paper-plane"></i> Resend reminder</button></span></div>' : '')
+                    + '</div></div></details>'
                     + '</div>'
                     + '</aside></div>';
                 $('body').append(html);

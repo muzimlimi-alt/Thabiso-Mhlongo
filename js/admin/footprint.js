@@ -241,6 +241,7 @@ async function loadFootprint() {
                 <article class="atl-edit-card" data-id="${item.id}">
                     <div class="atl-card-inner">
                         <div class="atl-edit-card__header">
+                            <span class="atl-drag-handle" draggable="true" title="Drag to reorder" aria-label="Drag to reorder"><i class="fa-solid fa-grip-vertical"></i></span>
                             <div class="atl-edit-card__thumb">
                                 <img src="${safeThumb}" alt="Flag of ${safeName}" onerror="this.style.opacity='0.2';">
                             </div>
@@ -249,19 +250,68 @@ async function loadFootprint() {
                             </div>
                             <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0;">
                                 ${(!window.can || window.can('site-content.edit') ? `<button type="button" class="atl-btn atl-btn--ghost um-btn--sm footprint-edit-btn" data-id="${item.id}" title="Edit" aria-label="Edit ${safeName}"><i class="fa-solid fa-pen"></i></button>` : '')}
-                                ${(!window.can || window.can('site-content.delete') ? `<button type="button" class="um-btn um-btn--danger um-btn--sm footprint-delete-btn" data-id="${item.id}" title="Delete" aria-label="Delete ${safeName}"><i class="fa-solid fa-trash"></i></button>` : '')}
+                                ${(!window.can || window.can('site-content.delete') ? `<button type="button" class="um-btn um-btn--danger um-btn--sm footprint-delete-btn" data-id="${item.id}" title="Delete" aria-label="Delete ${safeName}"><i class="fa-solid fa-trash-can"></i></button>` : '')}
                             </div>
                         </div>
                     </div>
                 </article>`;
             $list.append(html);
         });
+        initDraggableFootprint();
     } catch (err) {
         console.error('Failed to load footprint countries:', err);
         $list.html('<div class="um-empty-state" style="grid-column:1/-1; padding:30px 20px;"><i class="fa-solid fa-triangle-exclamation" style="font-size:22px;color:var(--atl-clay);display:block;margin-bottom:8px;"></i>Could not load countries.</div>');
     }
 }
 window.loadFootprint = loadFootprint;
+
+function initDraggableFootprint() {
+    const list = document.getElementById('adminFootprintList');
+    if (!list || list.dataset.dragInit) return;
+    list.dataset.dragInit = '1';
+    let draggedItem = null;
+
+    list.addEventListener('dragstart', (e) => {
+        if (!e.target.closest('.atl-drag-handle')) { e.preventDefault(); return; }
+        draggedItem = e.target.closest('.atl-edit-card');
+        if (!draggedItem) return;
+        e.dataTransfer.effectAllowed = 'move';
+        setTimeout(() => { if (draggedItem) draggedItem.style.opacity = '0.4'; }, 0);
+    });
+
+    list.addEventListener('dragend', async () => {
+        if (!draggedItem) return;
+        draggedItem.style.opacity = '1';
+        const newOrder = Array.from(list.querySelectorAll('.atl-edit-card')).map(el => el.dataset.id);
+        try {
+            const res = await fetch('/api/admin/footprint/reorder', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ order: newOrder })
+            });
+            if (!res.ok) window.notificationService.showError('Reorder failed. Please refresh and try again.');
+        } catch (e) {
+            console.error('Reorder failed:', e);
+            window.notificationService.showError('Reorder failed. Please refresh and try again.');
+        }
+        draggedItem = null;
+    });
+
+    list.addEventListener('dragover', (e) => {
+        if (!draggedItem) return;
+        e.preventDefault();
+        const overItem = e.target.closest('.atl-edit-card');
+        if (overItem && overItem !== draggedItem) {
+            const rect = overItem.getBoundingClientRect();
+            const midpoint = rect.top + rect.height / 2;
+            if (e.clientY < midpoint) {
+                list.insertBefore(draggedItem, overItem);
+            } else {
+                list.insertBefore(draggedItem, overItem.nextSibling);
+            }
+        }
+    });
+}
 
 $(document).on('click', '#footprintAddNewBtn', function () {
     resetFootprintForm();

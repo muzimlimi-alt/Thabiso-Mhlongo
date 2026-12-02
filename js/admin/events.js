@@ -88,28 +88,28 @@ async function renderEventsList(highlightId) {
         var cardIdx = isUpcoming ? upcomingCount : pastCount;
 
         var statusBadgeMap = {
-            draft:     '<span class="evt-badge evt-badge--muted"><i class="fa-solid fa-file-pen"></i> <span>Draft</span></span>',
-            sold_out:  '<span class="evt-badge evt-badge--warn"><i class="fa-solid fa-ticket-slash"></i> <span>Sold Out</span></span>',
-            postponed: '<span class="evt-badge evt-badge--warn"><i class="fa-solid fa-clock-rotate-left"></i> <span>Postponed</span></span>',
-            completed: '<span class="evt-badge evt-badge--muted"><i class="fa-solid fa-flag-checkered"></i> <span>Completed</span></span>',
-            cancelled: '<span class="evt-badge evt-badge--danger"><i class="fa-solid fa-ban"></i> <span>Cancelled</span></span>',
-            live:      '<span class="evt-badge evt-badge--sage"><i class="fa-solid fa-circle-dot"></i> <span>Live</span></span>'
+            draft:     '<span class="atl-badge atl-badge--unpaid"><i class="fa-solid fa-file-pen"></i> <span>Draft</span></span>',
+            sold_out:  '<span class="atl-badge atl-badge--warning"><i class="fa-solid fa-ticket-slash"></i> <span>Sold Out</span></span>',
+            postponed: '<span class="atl-badge atl-badge--warning"><i class="fa-solid fa-clock-rotate-left"></i> <span>Postponed</span></span>',
+            completed: '<span class="atl-badge atl-badge--unpaid"><i class="fa-solid fa-flag-checkered"></i> <span>Completed</span></span>',
+            cancelled: '<span class="atl-badge atl-badge--cancelled"><i class="fa-solid fa-ban"></i> <span>Cancelled</span></span>',
+            live:      '<span class="atl-badge atl-badge--completed"><i class="fa-solid fa-circle-dot"></i> <span>Live</span></span>'
         };
         var badgeTimeline = isUpcoming
-            ? '<span class="evt-badge evt-badge--amber"><i class="fa-solid fa-bolt"></i> <span>Upcoming</span></span>'
-            : '<span class="evt-badge evt-badge--muted"><i class="fa-solid fa-clock-rotate-left"></i> <span>Past</span></span>';
+            ? '<span class="atl-badge atl-badge--pending"><i class="fa-solid fa-bolt"></i> <span>Upcoming</span></span>'
+            : '<span class="atl-badge atl-badge--unpaid"><i class="fa-solid fa-clock-rotate-left"></i> <span>Past</span></span>';
         var badgeDraft = (statusBadgeMap[item.event_status] && item.event_status !== 'upcoming') ? statusBadgeMap[item.event_status] : '';
         var badgeLinked = item.booking_id
-            ? '<span class="evt-badge evt-badge--amber-dim"><i class="fa-solid fa-link"></i> <span>Booking #' + item.booking_id + '</span></span>'
+            ? '<span class="atl-badge atl-badge--info"><i class="fa-solid fa-link"></i> <span>Booking #' + item.booking_id + '</span></span>'
             : '';
         var badgeGcal = item.google_calendar_event_id
-            ? '<span class="evt-badge evt-badge--blue"><i class="fa-brands fa-google"></i> <span>GCal</span></span>'
+            ? '<span class="atl-badge atl-badge--accepted"><i class="fa-brands fa-google"></i> <span>GCal</span></span>'
             : '';
         var badgeVideo = isVideo
-            ? '<span class="evt-badge evt-badge--red"><i class="fa-brands fa-youtube"></i> <span>Video</span></span>'
+            ? '<span class="atl-badge atl-badge--overdue"><i class="fa-brands fa-youtube"></i> <span>Video</span></span>'
             : '';
         var badgeCategory = item.event_type
-            ? '<span class="evt-badge evt-badge--muted"><i class="fa-solid fa-tag"></i> <span>' + item.event_type + '</span></span>'
+            ? '<span class="atl-badge atl-badge--unpaid"><i class="fa-solid fa-tag"></i> <span>' + item.event_type + '</span></span>'
             : '';
 
         var html = `

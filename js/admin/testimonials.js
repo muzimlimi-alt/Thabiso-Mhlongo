@@ -99,10 +99,12 @@ async function loadTestimonials() {
                    <button type="button" class="atl-btn atl-btn--ghost um-btn--sm testimonial-reject-btn" data-id="${item.id}" title="Reject" style="color:var(--atl-clay);"><i class="fa-solid fa-xmark"></i></button>`
                     : `<button type="button" class="atl-btn atl-btn--ghost um-btn--sm testimonial-retract-btn" data-id="${item.id}" title="${item.status === 'approved' ? 'Retract from public site (back to Pending Review)' : 'Move back to Pending Review'}" style="color:var(--atl-amber);"><i class="fa-solid fa-rotate-left"></i></button>`)
                 : '';
+            var isFiltered = !!$('#testimonialsStatusFilter').val();
             var html = `
                 <article class="atl-edit-card" data-id="${item.id}">
                     <div class="atl-card-inner">
                         <div class="atl-edit-card__header">
+                            <span class="atl-drag-handle" draggable="true" title="Drag to reorder" aria-label="Drag to reorder" ${isFiltered ? 'style="display:none;"' : ''}><i class="fa-solid fa-grip-vertical"></i></span>
                             <div class="atl-edit-card__thumb">${thumbHtml}</div>
                             <div style="flex:1; min-width:0;">
                                 <h3 class="atl-edit-card__title">${safeName}</h3>
@@ -112,19 +114,68 @@ async function loadTestimonials() {
                             <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0;">
                                 ${moderationBtns}
                                 ${(!window.can || window.can('site-content.edit') ? `<button type="button" class="atl-btn atl-btn--ghost um-btn--sm testimonial-edit-btn" data-id="${item.id}" title="Edit" aria-label="Edit ${safeName}"><i class="fa-solid fa-pen"></i></button>` : '')}
-                                ${(!window.can || window.can('site-content.delete') ? `<button type="button" class="um-btn um-btn--danger um-btn--sm testimonial-delete-btn" data-id="${item.id}" title="Delete" aria-label="Delete ${safeName}"><i class="fa-solid fa-trash"></i></button>` : '')}
+                                ${(!window.can || window.can('site-content.delete') ? `<button type="button" class="um-btn um-btn--danger um-btn--sm testimonial-delete-btn" data-id="${item.id}" title="Delete" aria-label="Delete ${safeName}"><i class="fa-solid fa-trash-can"></i></button>` : '')}
                             </div>
                         </div>
                     </div>
                 </article>`;
             $list.append(html);
         });
+        initDraggableTestimonials();
     } catch (err) {
         console.error('Failed to load testimonials:', err);
         $list.html('<div class="um-empty-state" style="grid-column:1/-1; padding:30px 20px;"><i class="fa-solid fa-triangle-exclamation" style="font-size:22px;color:var(--atl-clay);display:block;margin-bottom:8px;"></i>Could not load testimonials.</div>');
     }
 }
 window.loadTestimonials = loadTestimonials;
+
+function initDraggableTestimonials() {
+    const list = document.getElementById('adminTestimonialsList');
+    if (!list || list.dataset.dragInit) return;
+    list.dataset.dragInit = '1';
+    let draggedItem = null;
+
+    list.addEventListener('dragstart', (e) => {
+        if (!e.target.closest('.atl-drag-handle')) { e.preventDefault(); return; }
+        draggedItem = e.target.closest('.atl-edit-card');
+        if (!draggedItem) return;
+        e.dataTransfer.effectAllowed = 'move';
+        setTimeout(() => { if (draggedItem) draggedItem.style.opacity = '0.4'; }, 0);
+    });
+
+    list.addEventListener('dragend', async () => {
+        if (!draggedItem) return;
+        draggedItem.style.opacity = '1';
+        const newOrder = Array.from(list.querySelectorAll('.atl-edit-card')).map(el => el.dataset.id);
+        try {
+            const res = await fetch('/api/admin/testimonials/reorder', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ order: newOrder })
+            });
+            if (!res.ok) window.notificationService.showError('Reorder failed. Please refresh and try again.');
+        } catch (e) {
+            console.error('Reorder failed:', e);
+            window.notificationService.showError('Reorder failed. Please refresh and try again.');
+        }
+        draggedItem = null;
+    });
+
+    list.addEventListener('dragover', (e) => {
+        if (!draggedItem) return;
+        e.preventDefault();
+        const overItem = e.target.closest('.atl-edit-card');
+        if (overItem && overItem !== draggedItem) {
+            const rect = overItem.getBoundingClientRect();
+            const midpoint = rect.top + rect.height / 2;
+            if (e.clientY < midpoint) {
+                list.insertBefore(draggedItem, overItem);
+            } else {
+                list.insertBefore(draggedItem, overItem.nextSibling);
+            }
+        }
+    });
+}
 
 $(document).on('change', '#testimonialsStatusFilter', function () { loadTestimonials(); });
 

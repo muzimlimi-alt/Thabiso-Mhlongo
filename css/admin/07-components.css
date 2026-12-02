@@ -322,6 +322,8 @@ code {
 .atl-tab-btn.active { color: var(--atl-amber); border-bottom-color: var(--atl-amber); }
 .atl-tab-btn:focus-visible { outline: 3px solid var(--atl-focus); outline-offset: 2px; }
 
+.atl-tab-arrow { display: none; }
+
 /* ── Mobile: single-row horizontal scroll with arrow navigation ── */
 @media (max-width: 767px) {
     .atl-tab-wrap {
@@ -1816,6 +1818,8 @@ input[type="checkbox"], input[type="radio"] {
 .atl-badge--new       { background: color-mix(in srgb, var(--atl-blue) 14%, transparent);  color: var(--atl-blue); }
 .atl-badge--info      { background: color-mix(in srgb, var(--atl-amber) 10%, transparent);  color: var(--atl-amber); }
 .atl-badge--warning   { background: color-mix(in srgb, var(--atl-orange) 14%, transparent);  color: var(--atl-orange); }
+
+.atl-btn--sm { padding: 6px 14px; font-size: 12px; }
 
 /* ── NOTIFICATIONS PANEL ── */
 .adm-noti-list { max-height: 320px; overflow-y: auto; }

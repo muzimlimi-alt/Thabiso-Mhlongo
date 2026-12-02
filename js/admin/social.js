@@ -18,7 +18,7 @@ async function renderSocialList() {
     try {
         globalSocialData = await apiCall('/api/admin/social_links');
         var $list = $('#adminSocialList');
-        $list.empty();
+        $list.empty().css({ display: 'flex', flexDirection: 'column', gap: '12px' });
 
         if (globalSocialData.length === 0) {
             $list.append('<p class="text-muted">No social links added yet.</p>');
@@ -28,27 +28,80 @@ async function renderSocialList() {
         globalSocialData.forEach(function (item, index) {
             var active = item.is_active != 0;
             var html = `
-            <div class="embed-list-item" data-platform="${(item.platform_name || '').toLowerCase()}" style="display:flex; justify-content:space-between; align-items:center; padding: 12px; background: var(--atl-card); border-radius: 8px; margin-bottom: 12px; border: 1px solid var(--atl-line); transition: background 0.2s;">
-                <div style="display:flex; gap:16px; align-items:center; flex: 1; overflow: hidden;">
-                    <div style="width:40px; text-align:center; font-size:24px; flex-shrink:0;">
-                        <i class="${item.icon_class}" title="${item.platform_name}" style="color: var(--atl-ink); text-shadow: 0px 0px 8px rgba(212, 175, 55,0.4);"></i>
-                    </div>
-                    <div style="display: flex; flex-direction: column; justify-content: center; flex: 1;">
-                        <strong style="font-size: 15px; color: var(--atl-ink); margin-bottom: 4px; display:flex; align-items:center; gap:8px; flex-wrap:wrap;">${item.platform_name} <span class="atl-badge ${active ? 'atl-badge--confirmed' : 'atl-badge--unpaid'}">${active ? 'Active' : 'Inactive'}</span></strong>
-                        <a href="${item.platform_url}" target="_blank" style="font-size:13px; color:var(--atl-muted); text-decoration:none;">${item.platform_url}</a>
-                    </div>
-                </div>
-                <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0; padding-left: 15px;">
+            <article class="atl-edit-card" data-id="${item.id}" data-platform="${(item.platform_name || '').toLowerCase()}">
+              <div class="atl-card-inner">
+                <div class="atl-edit-card__header">
+                  <span class="atl-drag-handle" draggable="true" title="Drag to reorder" aria-label="Drag to reorder"><i class="fa-solid fa-grip-vertical"></i></span>
+                  <div class="atl-edit-card__thumb" style="display:flex; align-items:center; justify-content:center; font-size:24px;">
+                    <i class="${item.icon_class}" title="${item.platform_name}" style="color:var(--atl-ink); text-shadow:0 0 8px rgba(212,175,55,0.4);"></i>
+                  </div>
+                  <div style="flex:1; min-width:0;">
+                    <h3 class="atl-edit-card__title">${item.platform_name}</h3>
+                    <p class="atl-edit-card__subtitle"><a href="${item.platform_url}" target="_blank" style="color:inherit; text-decoration:none;">${item.platform_url}</a></p>
+                    <div class="atl-edit-card__desc"><span class="atl-badge ${active ? 'atl-badge--confirmed' : 'atl-badge--unpaid'}">${active ? 'Active' : 'Inactive'}</span></div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0;">
                     ${!window.can || window.can('social.edit') ? `<button type="button" class="atl-btn atl-btn--ghost um-btn--sm edit-social-action" data-index="${index}" title="Edit ${item.platform_name}" aria-label="Edit ${item.platform_name}"><i class="fa-solid fa-pen"></i></button>` : ''}
                     ${!window.can || window.can('social.delete') ? `<button type="button" class="um-btn um-btn--danger um-btn--sm remove-social-action" data-id="${item.id}" title="Delete ${item.platform_name}" aria-label="Delete ${item.platform_name}"><i class="fa-solid fa-trash-can"></i></button>` : ''}
+                  </div>
                 </div>
-            </div>`;
+              </div>
+            </article>`;
             $list.append(html);
         });
+        initDraggableSocial();
     } catch (err) {
         console.error("Failed to render social list", err);
         if (window.notificationService) window.notificationService.showError('Could not load social links. Please refresh.');
     }
+}
+
+function initDraggableSocial() {
+    const list = document.getElementById('adminSocialList');
+    if (!list || list.dataset.dragInit) return;
+    list.dataset.dragInit = '1';
+    let draggedItem = null;
+
+    list.addEventListener('dragstart', (e) => {
+        if (!e.target.closest('.atl-drag-handle')) { e.preventDefault(); return; }
+        draggedItem = e.target.closest('.atl-edit-card');
+        if (!draggedItem) return;
+        e.dataTransfer.effectAllowed = 'move';
+        setTimeout(() => { if (draggedItem) draggedItem.style.opacity = '0.4'; }, 0);
+    });
+
+    list.addEventListener('dragend', async () => {
+        if (!draggedItem) return;
+        draggedItem.style.opacity = '1';
+        const newOrder = Array.from(list.querySelectorAll('.atl-edit-card')).map(el => el.dataset.id);
+        try {
+            const res = await fetch('/api/admin/social_links/reorder', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ order: newOrder })
+            });
+            if (!res.ok) window.notificationService.showError('Reorder failed. Please refresh and try again.');
+        } catch (e) {
+            console.error('Reorder failed:', e);
+            window.notificationService.showError('Reorder failed. Please refresh and try again.');
+        }
+        draggedItem = null;
+    });
+
+    list.addEventListener('dragover', (e) => {
+        if (!draggedItem) return;
+        e.preventDefault();
+        const overItem = e.target.closest('.atl-edit-card');
+        if (overItem && overItem !== draggedItem) {
+            const rect = overItem.getBoundingClientRect();
+            const midpoint = rect.top + rect.height / 2;
+            if (e.clientY < midpoint) {
+                list.insertBefore(draggedItem, overItem);
+            } else {
+                list.insertBefore(draggedItem, overItem.nextSibling);
+            }
+        }
+    });
 }
 
 const platformIconMap = {
@@ -175,7 +228,7 @@ $(document).on('click', '.edit-social-action', function(e) {
 // re-renders, so the data-index edit lookups still resolve against the full globalSocialData/globalEmbedData.
 function umFilterSocialList(listSel, query) {
     var q = (query || '').trim().toLowerCase();
-    $(listSel).find('.embed-list-item').each(function() {
+    $(listSel).find('[data-platform]').each(function() {
         var p = ($(this).data('platform') || '').toString();
         $(this).toggle(!q || p.indexOf(q) !== -1);
     });

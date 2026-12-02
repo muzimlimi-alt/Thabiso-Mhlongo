@@ -29,6 +29,12 @@
         });
     }
 
+    var ROLE_ICONS = {
+        administrator: 'fa-solid fa-crown',
+        manager: 'fa-solid fa-briefcase',
+        assistant: 'fa-solid fa-headset'
+    };
+
     function renderRoleCards(roles) {
         var grid = document.getElementById('rbacRolesGrid');
         if (!grid) return;
@@ -36,23 +42,32 @@
         grid.innerHTML = roles.map(function (r) {
             var badge = r.is_system ? 'system' : (r.status === 'active' ? 'custom' : 'inactive');
             var badgeLabel = r.is_system ? 'System' : (r.status === 'active' ? 'Custom' : 'Inactive');
-            var html = '<div class="rbac-role-card" data-role-id="' + r.id + '">';
-            html += '<div class="rbac-role-card__head">';
-            html += '<h4 class="rbac-role-card__name">' + esc(r.name) + '</h4>';
-            html += '<span class="rbac-role-card__badge rbac-role-card__badge--' + badge + '">' + badgeLabel + '</span>';
+            var icon = ROLE_ICONS[r.key] || 'fa-solid fa-user-shield';
+            var badgeClass = badge === 'system' ? 'atl-badge--info' : (badge === 'custom' ? 'atl-badge--confirmed' : 'atl-badge--unpaid');
+            var stats = [];
+            stats.push((r.active_user_count || 0) + ' users');
+            stats.push((r.permission_count || 0) + ' permissions');
+
+            var html = '<article class="atl-edit-card" data-role-id="' + r.id + '">';
+            html += '<div class="atl-card-inner" style="padding:16px 20px;">';
+            html += '<div class="atl-edit-card__header" style="cursor:default; align-items:center;">';
+            html += '<div class="rbac-role-icon"><i class="' + icon + '"></i></div>';
+            html += '<div style="flex:1; min-width:0;">';
+            html += '<h3 class="atl-edit-card__title">' + esc(r.name) + '</h3>';
+            html += '<p class="atl-edit-card__subtitle" style="color:var(--atl-muted); font-size:12px;">' + stats.join(' &middot; ') + '</p>';
+            html += '<div class="atl-edit-card__desc">';
+            html += '<span class="atl-badge ' + badgeClass + '">' + badgeLabel + '</span>';
+            if (r.description) html += ' &nbsp;<span style="color:var(--atl-muted); font-size:12px;">' + esc(r.description) + '</span>';
             html += '</div>';
-            if (r.description) html += '<p class="rbac-role-card__desc">' + esc(r.description) + '</p>';
-            html += '<div class="rbac-role-card__stats">';
-            html += '<span><i class="fa-solid fa-users"></i> ' + (r.active_user_count || 0) + ' users</span>';
-            html += '<span><i class="fa-solid fa-key"></i> ' + (r.permission_count || 0) + ' permissions</span>';
             html += '</div>';
-            html += '<div class="rbac-role-card__actions">';
-            if (!window.can || window.can('roles.manage')) html += '<button class="atl-btn atl-btn--ghost atl-btn--sm rbac-edit-perms" data-role-id="' + r.id + '"><i class="fa-solid fa-sliders"></i> Permissions</button>';
+            html += '<div style="display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0;">';
+            if (!window.can || window.can('roles.manage')) html += '<button class="atl-btn atl-btn--ghost atl-btn--sm rbac-edit-perms" data-role-id="' + r.id + '" title="Edit permissions"><i class="fa-solid fa-sliders"></i></button>';
             if (!r.is_system) {
-                if (!window.can || window.can('roles.edit')) html += '<button class="atl-btn atl-btn--ghost atl-btn--sm rbac-edit-role" data-role-id="' + r.id + '"><i class="fa-solid fa-pen"></i> Edit</button>';
-                if (!window.can || window.can('roles.delete')) html += '<button class="atl-btn atl-btn--ghost atl-btn--sm rbac-delete-role" data-role-id="' + r.id + '" data-role-name="' + esc(r.name) + '" style="color:var(--atl-clay);"><i class="fa-solid fa-trash"></i> Delete</button>';
+                if (!window.can || window.can('roles.edit')) html += '<button class="atl-btn atl-btn--ghost atl-btn--sm rbac-edit-role" data-role-id="' + r.id + '" title="Edit role"><i class="fa-solid fa-pen"></i></button>';
+                if (!window.can || window.can('roles.delete')) html += '<button class="um-btn um-btn--danger um-btn--sm rbac-delete-role" data-role-id="' + r.id + '" data-role-name="' + esc(r.name) + '" title="Delete role"><i class="fa-solid fa-trash-can"></i></button>';
             }
-            html += '</div></div>';
+            html += '</div>';
+            html += '</div></div></article>';
             return html;
         }).join('');
     }
@@ -254,17 +269,18 @@
                 var title = esc(mod.label || mod.key).replace(/-/g, ' ');
                 var allLabel = '';
                 if (!isProtected) {
-                    allLabel = '<label class="rbac-perm-select-all-label" style="margin-left:auto;" onclick="event.stopPropagation();">' +
+                    allLabel = '<label class="rbac-perm-select-all-label" onclick="event.stopPropagation();">' +
+                        '<span>All</span>' +
                         '<input type="checkbox" class="rbac-perm-select-all"' +
                         (allSelected ? ' checked' : '') +
                         (someSelected ? ' data-indeterminate="true"' : '') +
-                        '> <span>All</span></label>';
+                        '></label>';
                 }
                 html += '<details class="dk-card" open>';
                 html += '<summary><i class="' + icon + ' dk-card__icon" aria-hidden="true"></i>' +
                     '<span class="dk-card__title">' + title + '</span>' +
-                    allLabel +
-                    '<i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i></summary>';
+                    '<i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i>' +
+                    allLabel + '</summary>';
                 html += '<div class="dk-card__body">';
                 modPerms.forEach(function (p) {
                     var checked = grantedKeys[p.key] ? ' checked' : '';

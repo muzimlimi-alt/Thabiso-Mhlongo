@@ -51,6 +51,7 @@ body.admin-body .bp-card textarea.bp-textarea { min-height: 88px !important; res
 .bp-chip--muted { color: var(--atl-muted); }
 .bp-bbbee-chip { margin-bottom: 12px; }
 
+#bpCompanyOnly { margin-bottom: 18px; }
 .bp-preview-btns { display: flex; flex-wrap: wrap; gap: 10px; }
 .bp-preview-btns .atl-btn, #bpGoBank { min-height: 44px; }
 

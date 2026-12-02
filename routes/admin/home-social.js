@@ -111,6 +111,21 @@ router.post('/api/admin/social_links', requirePermission('social.create'), (req,
     }
 });
 
+router.put('/api/admin/social_links/reorder', requirePermission('social.edit'), (req, res) => {
+    const { order } = req.body;
+    db.serialize(() => {
+        const stmt = db.prepare("UPDATE social_links SET display_order = ? WHERE id = ?");
+        order.forEach((id, index) => {
+            stmt.run(index, id);
+        });
+        stmt.finalize((err) => {
+            if (err) return res.status(500).json({ error: err.message });
+            logAudit({ tableName: 'social_links', recordId: 0, action: 'reorder', req, oldValues: null, newValues: { order } }).catch(e => console.error('logAudit failed:', e));
+            res.json({ success: true });
+        });
+    });
+});
+
 router.delete('/api/admin/social_links/:id', requirePermission('social.delete'), (req, res) => {
     db.run("DELETE FROM social_links WHERE id = ?", [req.params.id], function(err) {
         if (err) return res.status(500).json({ error: err.message });

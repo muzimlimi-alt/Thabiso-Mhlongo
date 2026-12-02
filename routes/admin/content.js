@@ -99,6 +99,21 @@ router.post('/api/admin/footprint', requirePermission('site-content.create'), up
     });
 });
 
+router.put('/api/admin/footprint/reorder', requirePermission('site-content.edit'), (req, res) => {
+    const { order } = req.body;
+    db.serialize(() => {
+        const stmt = db.prepare("UPDATE footprint_countries SET display_order = ? WHERE id = ?");
+        order.forEach((id, index) => {
+            stmt.run(index, id);
+        });
+        stmt.finalize((err) => {
+            if (err) return res.status(500).json({ error: err.message });
+            logAudit({ tableName: 'footprint_countries', recordId: 0, action: 'reorder', req, oldValues: null, newValues: { order } }).catch(e => console.error('logAudit failed:', e));
+            res.json({ success: true });
+        });
+    });
+});
+
 router.put('/api/admin/footprint/:id', requirePermission('site-content.edit'), (req, res) => {
     const { country_name, display_order, fallback_url } = req.body;
     db.get("SELECT * FROM footprint_countries WHERE id = ?", [req.params.id], (selErr, existing) => {
@@ -154,6 +169,21 @@ router.post('/api/admin/testimonials', requirePermission('site-content.create'),
         const newId = this.lastID;
         logAudit({ tableName: 'testimonials', recordId: newId, action: 'create', req, oldValues: null, newValues: { name, designation, quote, image_path: imagePath, display_order: display_order || 0, status: 'approved' } }).catch(e => console.error('logAudit failed:', e));
         res.json({ success: true, id: newId });
+    });
+});
+
+router.put('/api/admin/testimonials/reorder', requirePermission('site-content.edit'), (req, res) => {
+    const { order } = req.body;
+    db.serialize(() => {
+        const stmt = db.prepare("UPDATE testimonials SET display_order = ? WHERE id = ?");
+        order.forEach((id, index) => {
+            stmt.run(index, id);
+        });
+        stmt.finalize((err) => {
+            if (err) return res.status(500).json({ error: err.message });
+            logAudit({ tableName: 'testimonials', recordId: 0, action: 'reorder', req, oldValues: null, newValues: { order } }).catch(e => console.error('logAudit failed:', e));
+            res.json({ success: true });
+        });
     });
 });
 
