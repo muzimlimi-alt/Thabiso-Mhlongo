@@ -41,10 +41,10 @@
         function renderInlineContractPanel(id, c) {
             var $panel = $('#atl-contract-' + id);
             if (!$panel.length) return;
+            var $body = $panel.find('.dk-card__body');
+            var $target = $body.length ? $body : $panel;
             var driftBk = (typeof allBookingsCache !== 'undefined') ? allBookingsCache.find(function(b){ return b.id == id; }) : null;
             var bkStatus = driftBk ? String(driftBk.status || '').toUpperCase() : null;
-            // If the booking isn't cached (shouldn't normally happen — the Deal View always loads it
-            // first), don't block on missing info; the server still enforces this either way.
             var isEligible = !bkStatus || CONTRACT_ELIGIBLE_STATUSES.indexOf(bkStatus) !== -1;
             var notEligibleNote = '<p class="atl-det-empty" style="font-size:12px;"><i class="fa-solid fa-circle-info" style="margin-right:4px;"></i>The client needs to accept the quote before a contract can be built or sent.</p>';
             var genBtn = function(label) {
@@ -59,7 +59,7 @@
                 var emptyActions = isEligible
                     ? ('<div class="atl-doc-actions-row" style="margin-top:10px;">' + genBtn('Build Contract') + '</div>')
                     : notEligibleNote;
-                $panel.html('<h5 class="atl-det-title">Contract</h5><p class="atl-det-empty">No contract on file.</p>' + emptyActions);
+                $target.html('<p class="atl-det-empty">No contract on file.</p>' + emptyActions);
                 return;
             }
             var states = {
@@ -68,8 +68,7 @@
                 signed: { color: 'var(--atl-sage)',   label: 'Signed ✓' }
             };
             var st = states[c.status] || states.draft;
-            var html = '<h5 class="atl-det-title">Contract</h5>';
-            html += '<p style="font-size:13px;margin:0 0 6px;">Status: <strong style="color:' + st.color + '">' + st.label + '</strong></p>';
+            var html = '<p style="font-size:13px;margin:0 0 6px;">Status: <strong style="color:' + st.color + '">' + st.label + '</strong></p>';
             // Amount-drift warning: the contract's snapshotted amount vs the booking's current total.
             // A mismatch means the quote changed (e.g. a re-quote) after this contract was generated —
             // regenerate so the contract reflects the current figure before sending/signing.
@@ -119,7 +118,7 @@
                     html += notEligibleNote;
                 }
             }
-            $panel.html(html);
+            $target.html(html);
         }
 
         // A labelled clause textarea bound to POST /contract/generate + /preview via data-field —
@@ -225,7 +224,9 @@
         $(document).on('click', '.bk-gen-contract', async function() {
             var id = $(this).data('id');
             var $panel = $('#atl-contract-' + id);
-            $panel.html('<h5 class="atl-det-title">Contract</h5><div class="atl-det-loading"><span class="atl-spinner"></span><span>Loading contract builder…</span></div>');
+            var $body = $panel.find('.dk-card__body');
+            var $target = $body.length ? $body : $panel;
+            $target.html('<div class="atl-det-loading"><span class="atl-spinner"></span><span>Loading contract builder…</span></div>');
             try {
                 var res = await apiCall('/api/admin/bookings/' + id + '/contract/builder-data', 'GET');
                 if (res && res.success) {
@@ -235,7 +236,8 @@
                         renderInlineContractPanel(id, lockedFresh && lockedFresh.contract);
                         return;
                     }
-                    $panel.html('<h5 class="atl-det-title">Contract</h5>' + buildContractEditorPanel(res, id));
+                    $target.html(buildContractEditorPanel(res, id));
+                    if (window._dvUpgradeCards) window._dvUpgradeCards();
                 } else if (window.notificationService) {
                     window.notificationService.showError((res && res.message) || 'Could not load the contract builder.');
                 }
@@ -322,14 +324,16 @@
             if (!$panel.length) return;
             var c = d.cancellation;
             if (!c) { $panel.remove(); return; }
-            var html = '<h5 class="atl-det-title">Cancellation</h5>';
+            var $body = $panel.find('.dk-card__body');
+            var $target = $body.length ? $body : $panel;
+            var html = '';
             if (c.reason) html += '<p style="font-size:13px;color:var(--atl-ink);margin:0 0 6px;">' + c.reason + '</p>';
             html += '<p style="font-size:12px;color:var(--atl-muted);margin:0 0 4px;">';
             if (c.cancelled_by) html += 'By <strong style="color:var(--atl-ink)">' + c.cancelled_by + '</strong>';
             if (c.refund_amount > 0) html += ' · Refund R ' + parseFloat(c.refund_amount).toFixed(2);
             html += '</p>';
             if (c.notes) html += '<p style="font-size:12px;color:var(--atl-muted);margin:0;font-style:italic;">' + c.notes + '</p>';
-            $panel.html(html);
+            $target.html(html);
         }
 
         // Once-only guards, keyed per booking id — mirror the old per-row $region.data('loaded'),
@@ -378,7 +382,7 @@
                                 ? '<div class="dv-filelist"><a class="dv-file dv-file--row" href="/api/admin/bookings/' + bookingId + '/advancing/download" target="_blank" rel="noopener"><span class="ico" style="background:rgba(var(--atl-amber-rgb), .14);color:var(--atl-amber);"><i class="fa-solid fa-clipboard-list"></i></span><span class="dv-file__info"><span class="fn">Advancing Pack</span><span class="fm">' + packStatusLbl + '</span></span><i class="fa-solid fa-arrow-up-right-from-square dv-file__ext"></i></a></div>'
                                 : '<p class="atl-det-empty">No advancing pack generated yet.</p>');
                         }
-                        if (window._dvInjectChevrons) window._dvInjectChevrons();
+                        if (window._dvUpgradeCards) window._dvUpgradeCards();
                     } else if (window.notificationService) window.notificationService.showError(d.message || 'Could not load the advancing pack.');
                 })
                 .catch(function(err) {
@@ -509,19 +513,61 @@
             window._dvUpdateTabArrows = updateArrows;
         })();
 
-        // ═══ Collapsible cards in Deal View ═══
-        function dvInjectChevrons() {
+        // ═══ Upgrade Deal View cards to dk-card <details> ═══
+        function dvUpgradeCards() {
             $('#dealViewDrawer .atl-det-card').each(function() {
-                var $title = $(this).children('.atl-det-title').first();
-                if (!$title.length || $title.find('.dv-chev').length) return;
-                $title.append('<i class="fa-solid fa-chevron-up dv-chev" aria-hidden="true"></i>');
+                var card = this;
+                if (card.tagName === 'DETAILS') return;
+                var $card = $(card);
+                var $title = $card.children('.atl-det-title').first();
+                if (!$title.length) return;
+
+                var details = document.createElement('details');
+                details.className = 'dk-card' + ($card.hasClass('atl-det-card--cancel') ? ' dk-card--cancel' : '');
+                details.open = true;
+                if (card.id) details.id = card.id;
+                $.each(card.attributes, function(_, a) {
+                    if (a.name.indexOf('data-') === 0) details.setAttribute(a.name, a.value);
+                });
+
+                var iconEl = $title.children('i').first();
+                var iconClass = iconEl.length ? iconEl.attr('class') : '';
+                var spanInTitle = $title.children('span').first();
+                var titleText = '';
+                if (spanInTitle.length) {
+                    var innerIcon = spanInTitle.children('i').first();
+                    if (innerIcon.length && !iconClass) iconClass = innerIcon.attr('class');
+                    titleText = spanInTitle.text().trim() || $title.clone().children('i, button, a').remove().end().text().trim();
+                } else {
+                    titleText = $title.clone().children('i, button, a').remove().end().text().trim();
+                }
+
+                var actionBtns = '';
+                $title.children('button, a').each(function() { actionBtns += this.outerHTML; });
+
+                var summary = document.createElement('summary');
+                summary.innerHTML =
+                    (iconClass ? '<i class="dk-card__icon ' + iconClass + '"></i>' : '')
+                    + '<span class="dk-card__title">' + titleText + '</span>'
+                    + actionBtns
+                    + '<i class="dk-card__chev fa-solid fa-chevron-up" aria-hidden="true"></i>';
+
+                var body = document.createElement('div');
+                body.className = 'dk-card__body';
+                while (card.firstChild) {
+                    if (card.firstChild === $title[0]) { card.removeChild(card.firstChild); continue; }
+                    body.appendChild(card.firstChild);
+                }
+
+                details.appendChild(summary);
+                details.appendChild(body);
+                card.parentNode.replaceChild(details, card);
             });
         }
-        $(document).on('click', '#dealViewDrawer .atl-det-title', function(e) {
-            if ($(e.target).closest('button, a, input, select').length) return;
-            $(this).closest('.atl-det-card').toggleClass('is-collapsed');
+        $(document).on('click', '#dealViewDrawer .dk-card > summary button, #dealViewDrawer .dk-card > summary a', function(e) {
+            e.stopPropagation();
         });
-        window._dvInjectChevrons = dvInjectChevrons;
+        window._dvUpgradeCards = dvUpgradeCards;
 
         // ═══ Advancing Pack — actions bar ═══
         $(document).on('click', '.adv-save-btn', async function() {
@@ -752,7 +798,7 @@
             $('#dv-panel-timeline').html(buildTimelinePanel(row));
             $('#dv-panel-files').html(buildFilesPanel(row));
             if (window.loadChangeHistoryCard) window.loadChangeHistoryCard('dv-change-history-' + row.id, 'bookings', row.id);
-            if (window._dvInjectChevrons) window._dvInjectChevrons();
+            if (window._dvUpgradeCards) window._dvUpgradeCards();
 
             if (!isRefresh) {
                 // Always land on Overview when opening (possibly a different) booking.
@@ -991,7 +1037,7 @@
                     invChips.push('<a class="dv-file dv-file--row" href="/api/admin/bookings/' + bookingId + '/invoice/download" target="_blank" rel="noopener"><span class="ico" style="background:rgba(var(--atl-blue-rgb), .14);color:var(--atl-blue);"><i class="fa-solid fa-file-invoice"></i></span><span class="dv-file__info"><span class="fn">Invoice ' + row.invoice_number + '</span><span class="fm">' + invStatusLbl + '</span></span><i class="fa-solid fa-arrow-up-right-from-square dv-file__ext"></i></a>');
                 }
                 $('#atl-filedocs-inv-' + bookingId).html(invChips.length ? '<div class="dv-filelist">' + invChips.join('') + '</div>' : '<p class="atl-det-empty">No invoice generated yet.</p>');
-                if (window._dvInjectChevrons) window._dvInjectChevrons();
+                if (window._dvUpgradeCards) window._dvUpgradeCards();
             }).catch(function(err) {
                 console.error("Error loading lazy details: ", err);
                 if (window.notificationService) window.notificationService.showError("Could not load this booking's financial details.");

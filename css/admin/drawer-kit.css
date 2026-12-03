@@ -304,24 +304,28 @@ body.admin-body .atl-drawer--dk .dk-field input[type="file"] {
    Opt in with .atl-drawer--dk-lite (NOT --dk, which also re-lays the body out). What it adds: the round close button (above), card titles that read as titles,
    and card edges in the kit's family. Every value is a token. Scoped to #dealViewDrawer because .atl-det-title/.atl-det-card are shared with the bookings
    list, whose small eyebrow titles stay as they are. body.admin-body + the id beat redesign.css's h1-h6 !important font/colour (the heading bleed). */
+/* Deal View cards that have NOT yet been upgraded to dk-card keep the old dk-lite finish
+   (font/border) until the DOM upgrade runs. Once upgraded they're real .dk-card elements
+   and inherit the standard dk-card rules above, so only breadcrumb + cancel-colour stay. */
 body.admin-body .atl-drawer--dk-lite .atl-det-title {
     font-family: 'Outfit', sans-serif !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: 0 !important;
     text-transform: none !important; color: var(--atl-ink) !important; margin-bottom: var(--atl-sp-md); gap: 10px;
 }
 body.admin-body .atl-drawer--dk-lite .atl-det-title i { width: 18px; text-align: center; font-size: 14px; }
-body.admin-body .atl-drawer--dk-lite .atl-det-title > span > i { margin-right: 10px; }   /* titles that wrap icon + label in a span (Overview cards): the title's own gap sits between the span and its Edit button */
+body.admin-body .atl-drawer--dk-lite .atl-det-title > span > i { margin-right: 10px; }
 body.admin-body .atl-drawer--dk-lite .atl-det-card--cancel .atl-det-title { color: var(--atl-clay) !important; }
 .atl-drawer--dk-lite .atl-det-card { border: 1px solid var(--atl-line-strong); border-radius: var(--atl-r-lg); }
 .atl-drawer--dk-lite .dv-breadcrumb, .atl-drawer--dk-lite .dv-breadcrumb .cur { font-size: 12px; }
 
-/* Collapsible cards in Deal View — mirrors the dk-card <details> look but works on the existing
-   .atl-det-card/.atl-det-title divs that lazy-loaded panels replace via .html(). */
-.atl-drawer--dk-lite .atl-det-title { cursor: pointer; display: flex; align-items: center; }
-.atl-drawer--dk-lite .atl-det-title:hover { opacity: .85; }
-.atl-drawer--dk-lite .atl-det-title .dv-chev { flex: none; margin-left: auto; color: var(--atl-amber); font-size: 12px; transition: transform var(--atl-t-fast, .2s); }
-.atl-drawer--dk-lite .atl-det-card.is-collapsed .atl-det-title { margin-bottom: 0 !important; }
-.atl-drawer--dk-lite .atl-det-card.is-collapsed .atl-det-title .dv-chev { transform: rotate(180deg); }
-.atl-drawer--dk-lite .atl-det-card.is-collapsed > :not(.atl-det-title) { display: none !important; }
+/* Deal View dk-cards: the standard dk-card rules apply; these overrides preserve the
+   dk-lite cancel-card colour and ensure the summary title matches the existing spec. */
+body.admin-body .atl-drawer--dk-lite .dk-card > summary .dk-card__title {
+    font-family: 'Outfit', sans-serif !important; font-size: 14px !important; font-weight: 700 !important;
+    letter-spacing: 0 !important; text-transform: none !important; color: var(--atl-ink) !important;
+}
+body.admin-body .atl-drawer--dk-lite .dk-card--cancel > summary .dk-card__title { color: var(--atl-clay) !important; }
+.atl-drawer--dk-lite .dk-card > summary button,
+.atl-drawer--dk-lite .dk-card > summary a { pointer-events: auto; }
 
 /* Ticket drawers (Manage tickets, Ticket order) on the light kit: their section titles are .tkt-h, their stat tiles are the dashboard's .db-stat-card. */
 body.admin-body .atl-drawer--dk-lite .tkt-h {
