@@ -378,6 +378,7 @@
                                 ? '<div class="dv-filelist"><a class="dv-file dv-file--row" href="/api/admin/bookings/' + bookingId + '/advancing/download" target="_blank" rel="noopener"><span class="ico" style="background:rgba(var(--atl-amber-rgb), .14);color:var(--atl-amber);"><i class="fa-solid fa-clipboard-list"></i></span><span class="dv-file__info"><span class="fn">Advancing Pack</span><span class="fm">' + packStatusLbl + '</span></span><i class="fa-solid fa-arrow-up-right-from-square dv-file__ext"></i></a></div>'
                                 : '<p class="atl-det-empty">No advancing pack generated yet.</p>');
                         }
+                        if (window._dvInjectChevrons) window._dvInjectChevrons();
                     } else if (window.notificationService) window.notificationService.showError(d.message || 'Could not load the advancing pack.');
                 })
                 .catch(function(err) {
@@ -507,6 +508,20 @@
             window.addEventListener('resize', updateArrows);
             window._dvUpdateTabArrows = updateArrows;
         })();
+
+        // ═══ Collapsible cards in Deal View ═══
+        function dvInjectChevrons() {
+            $('#dealViewDrawer .atl-det-card').each(function() {
+                var $title = $(this).children('.atl-det-title').first();
+                if (!$title.length || $title.find('.dv-chev').length) return;
+                $title.append('<i class="fa-solid fa-chevron-up dv-chev" aria-hidden="true"></i>');
+            });
+        }
+        $(document).on('click', '#dealViewDrawer .atl-det-title', function(e) {
+            if ($(e.target).closest('button, a, input, select').length) return;
+            $(this).closest('.atl-det-card').toggleClass('is-collapsed');
+        });
+        window._dvInjectChevrons = dvInjectChevrons;
 
         // ═══ Advancing Pack — actions bar ═══
         $(document).on('click', '.adv-save-btn', async function() {
@@ -737,6 +752,7 @@
             $('#dv-panel-timeline').html(buildTimelinePanel(row));
             $('#dv-panel-files').html(buildFilesPanel(row));
             if (window.loadChangeHistoryCard) window.loadChangeHistoryCard('dv-change-history-' + row.id, 'bookings', row.id);
+            if (window._dvInjectChevrons) window._dvInjectChevrons();
 
             if (!isRefresh) {
                 // Always land on Overview when opening (possibly a different) booking.
@@ -975,6 +991,7 @@
                     invChips.push('<a class="dv-file dv-file--row" href="/api/admin/bookings/' + bookingId + '/invoice/download" target="_blank" rel="noopener"><span class="ico" style="background:rgba(var(--atl-blue-rgb), .14);color:var(--atl-blue);"><i class="fa-solid fa-file-invoice"></i></span><span class="dv-file__info"><span class="fn">Invoice ' + row.invoice_number + '</span><span class="fm">' + invStatusLbl + '</span></span><i class="fa-solid fa-arrow-up-right-from-square dv-file__ext"></i></a>');
                 }
                 $('#atl-filedocs-inv-' + bookingId).html(invChips.length ? '<div class="dv-filelist">' + invChips.join('') + '</div>' : '<p class="atl-det-empty">No invoice generated yet.</p>');
+                if (window._dvInjectChevrons) window._dvInjectChevrons();
             }).catch(function(err) {
                 console.error("Error loading lazy details: ", err);
                 if (window.notificationService) window.notificationService.showError("Could not load this booking's financial details.");

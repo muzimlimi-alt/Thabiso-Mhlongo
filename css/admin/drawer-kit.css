@@ -314,6 +314,15 @@ body.admin-body .atl-drawer--dk-lite .atl-det-card--cancel .atl-det-title { colo
 .atl-drawer--dk-lite .atl-det-card { border: 1px solid var(--atl-line-strong); border-radius: var(--atl-r-lg); }
 .atl-drawer--dk-lite .dv-breadcrumb, .atl-drawer--dk-lite .dv-breadcrumb .cur { font-size: 12px; }
 
+/* Collapsible cards in Deal View — mirrors the dk-card <details> look but works on the existing
+   .atl-det-card/.atl-det-title divs that lazy-loaded panels replace via .html(). */
+.atl-drawer--dk-lite .atl-det-title { cursor: pointer; display: flex; align-items: center; }
+.atl-drawer--dk-lite .atl-det-title:hover { opacity: .85; }
+.atl-drawer--dk-lite .atl-det-title .dv-chev { flex: none; margin-left: auto; color: var(--atl-amber); font-size: 12px; transition: transform var(--atl-t-fast, .2s); }
+.atl-drawer--dk-lite .atl-det-card.is-collapsed .atl-det-title { margin-bottom: 0 !important; }
+.atl-drawer--dk-lite .atl-det-card.is-collapsed .atl-det-title .dv-chev { transform: rotate(180deg); }
+.atl-drawer--dk-lite .atl-det-card.is-collapsed > :not(.atl-det-title) { display: none !important; }
+
 /* Ticket drawers (Manage tickets, Ticket order) on the light kit: their section titles are .tkt-h, their stat tiles are the dashboard's .db-stat-card. */
 body.admin-body .atl-drawer--dk-lite .tkt-h {
     font-family: 'Outfit', sans-serif !important; font-size: 14px !important; font-weight: 700 !important; letter-spacing: 0 !important;
