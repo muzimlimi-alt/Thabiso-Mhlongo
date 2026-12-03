@@ -223,11 +223,25 @@
             return html;
         }
 
+        function invoiceActionButtons(bookingId, invoiceId, invoiceSentAt) {
+            var invSendLabel = invoiceSentAt ? 'Resend Invoice' : 'Send Invoice';
+            var invSendIcon  = invoiceSentAt ? 'fa-rotate-right' : 'fa-paper-plane';
+            return '<div class="atl-doc-actions-row">'
+                + '<a href="/api/admin/bookings/' + bookingId + '/invoice/download" target="_blank" class="atl-btn atl-btn--ghost">'
+                + '<i class="fa-solid fa-file-pdf" style="margin-right:6px;"></i>Download Invoice PDF</a>'
+                + (invoiceId
+                    ? '<button type="button" class="atl-btn atl-btn--ghost" onclick="sendOrResendInvoiceFromCard(' + invoiceId + ')" aria-label="' + invSendLabel + '">'
+                      + '<i class="fa-solid ' + invSendIcon + '" style="margin-right:6px;"></i>' + invSendLabel + '</button>'
+                    : '')
+                + '</div>';
+        }
+
         function formatInvoiceDetailsAtelier(json, totalAmount, invoiceNumber, invoiceStatus, bookingId, invoiceId, invoiceSentAt, bookingPaymentStatus) {
-            if (!json) return '<p class="atl-det-empty">No line items on record.</p>';
+            var fallbackButtons = invoiceActionButtons(bookingId, invoiceId, invoiceSentAt);
+            if (!json) return '<p class="atl-det-empty">No line items on record.</p>' + fallbackButtons;
             var qd;
-            try { qd = JSON.parse(json); } catch(e) { return '<p class="atl-det-empty">Invoice details unavailable.</p>'; }
-            if (!qd || !Array.isArray(qd.items)) return '<p class="atl-det-empty">Invoice details unavailable.</p>';
+            try { qd = JSON.parse(json); } catch(e) { return '<p class="atl-det-empty">Invoice details unavailable.</p>' + fallbackButtons; }
+            if (!qd || !Array.isArray(qd.items)) return '<p class="atl-det-empty">Invoice details unavailable.</p>' + fallbackButtons;
 
             var subtotal = 0;
             var rows = qd.items.map(function(item) {
@@ -302,18 +316,7 @@
                 + '<tfoot>' + tfoot + '</tfoot>'
                 + '</table>';
 
-            var invSendLabel = invoiceSentAt ? 'Resend Invoice' : 'Send Invoice';
-            var invSendIcon  = invoiceSentAt ? 'fa-rotate-right' : 'fa-paper-plane';
-            html += '<div class="atl-doc-actions-row">'
-                + '<a href="/api/admin/bookings/' + bookingId + '/invoice/download" target="_blank" class="atl-btn atl-btn--ghost">'
-                + '<i class="fa-solid fa-file-pdf" style="margin-right:6px;"></i>Download Invoice PDF'
-                + '</a>'
-                + (invoiceId
-                    ? '<button type="button" class="atl-btn atl-btn--ghost" onclick="sendOrResendInvoiceFromCard(' + invoiceId + ')" aria-label="' + invSendLabel + '">'
-                      + '<i class="fa-solid ' + invSendIcon + '" style="margin-right:6px;"></i>' + invSendLabel
-                      + '</button>'
-                    : '')
-                + '</div>';
+            html += invoiceActionButtons(bookingId, invoiceId, invoiceSentAt);
 
             // NOTE: the real payment schedule (actual milestones + statuses) is rendered separately by
             // loadBookingPaymentSchedule() into #atl-paymentschedule-<id>, loaded on drawer open. A
