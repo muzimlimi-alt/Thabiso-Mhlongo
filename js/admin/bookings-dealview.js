@@ -375,7 +375,7 @@
                         if ($advFiles.length) {
                             var packStatusLbl = { draft: 'Draft', sent: 'Sent', confirmed: 'Confirmed' }[d.pack && d.pack.status] || 'Draft';
                             $advFiles.html(d.pack && d.pack.pdf_url
-                                ? '<div class="dv-filegrid"><a class="dv-file" href="/api/admin/bookings/' + bookingId + '/advancing/download" target="_blank" rel="noopener"><span class="ico" style="background:rgba(var(--atl-amber-rgb), .14);color:var(--atl-amber);"><i class="fa-solid fa-clipboard-list"></i></span><span><span class="fn">Advancing Pack</span><span class="fm">' + packStatusLbl + '</span></span></a></div>'
+                                ? '<div class="dv-filelist"><a class="dv-file dv-file--row" href="/api/admin/bookings/' + bookingId + '/advancing/download" target="_blank" rel="noopener"><span class="ico" style="background:rgba(var(--atl-amber-rgb), .14);color:var(--atl-amber);"><i class="fa-solid fa-clipboard-list"></i></span><span class="dv-file__info"><span class="fn">Advancing Pack</span><span class="fm">' + packStatusLbl + '</span></span><i class="fa-solid fa-arrow-up-right-from-square dv-file__ext"></i></a></div>'
                                 : '<p class="atl-det-empty">No advancing pack generated yet.</p>');
                         }
                     } else if (window.notificationService) window.notificationService.showError(d.message || 'Could not load the advancing pack.');
@@ -411,6 +411,14 @@
             });
             if (moveFocus !== false) tabEl.focus();
             $('#dealViewDrawer .atl-drawer__body').scrollTop(0);
+            var bar = document.getElementById('dvTabs');
+            if (bar && bar.scrollWidth > bar.clientWidth) {
+                var bl = bar.getBoundingClientRect().left, bw = bar.clientWidth;
+                var tl = tabEl.getBoundingClientRect().left - bl, tw = tabEl.offsetWidth;
+                if (tl < 28) bar.scrollLeft += tl - 28;
+                else if (tl + tw > bw - 28) bar.scrollLeft += (tl + tw) - (bw - 28);
+            }
+            if (window._dvUpdateTabArrows) window._dvUpdateTabArrows();
 
             if (tabEl.id === 'dv-tab-timeline') {
                 var bookingId = $('#dealViewDrawer').data('bookingId');
@@ -462,6 +470,43 @@
             if ($row.length) { $row.attr('tabindex', '-1').trigger('focus'); }
             dealViewTriggerBookingId = null;
         });
+
+        // ═══ Deal View tab-bar chevrons ═══
+        (function initDvTabChevrons() {
+            var bar = document.getElementById('dvTabs');
+            if (!bar || bar.closest('.dv-tab-wrap')) return;
+            var wrap = document.createElement('div');
+            wrap.className = 'dv-tab-wrap';
+            bar.parentNode.insertBefore(wrap, bar);
+            wrap.appendChild(bar);
+
+            var arrowL = document.createElement('button');
+            arrowL.type = 'button';
+            arrowL.className = 'dv-tab-arrow dv-tab-arrow--l';
+            arrowL.setAttribute('aria-label', 'Scroll tabs left');
+            arrowL.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+            arrowL.addEventListener('click', function() { bar.scrollLeft -= bar.clientWidth * 0.6; });
+
+            var arrowR = document.createElement('button');
+            arrowR.type = 'button';
+            arrowR.className = 'dv-tab-arrow dv-tab-arrow--r';
+            arrowR.setAttribute('aria-label', 'Scroll tabs right');
+            arrowR.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+            arrowR.addEventListener('click', function() { bar.scrollLeft += bar.clientWidth * 0.6; });
+
+            wrap.appendChild(arrowL);
+            wrap.appendChild(arrowR);
+
+            function updateArrows() {
+                var sl = bar.scrollLeft, sw = bar.scrollWidth, cw = bar.clientWidth;
+                var overflow = sw > cw + 2;
+                arrowL.classList.toggle('is-visible', overflow && sl > 4);
+                arrowR.classList.toggle('is-visible', overflow && sl + cw < sw - 4);
+            }
+            bar.addEventListener('scroll', updateArrows, { passive: true });
+            window.addEventListener('resize', updateArrows);
+            window._dvUpdateTabArrows = updateArrows;
+        })();
 
         // ═══ Advancing Pack — actions bar ═══
         $(document).on('click', '.adv-save-btn', async function() {
@@ -699,6 +744,7 @@
 
                 window.openAtlDrawer('dealViewDrawer');
                 $drawer.find('.atl-drawer__close').trigger('focus');
+                setTimeout(function() { if (window._dvUpdateTabArrows) window._dvUpdateTabArrows(); }, 60);
             }
 
             // Venue autocomplete lives on the Overview panel — re-run every open (F5).
@@ -913,22 +959,22 @@
                     var cStatus = contract.contract.status === 'signed' ? 'Signed'
                                 : contract.contract.status === 'sent' ? 'Sent · awaiting signature'
                                 : 'Draft';
-                    qcChips.push('<a class="dv-file" href="/api/admin/bookings/' + bookingId + '/contract/download" target="_blank" rel="noopener"><span class="ico" style="background:color-mix(in srgb, var(--atl-purple) 14%, transparent);color:var(--atl-purple);"><i class="fa-solid fa-file-contract"></i></span><span><span class="fn">Contract</span><span class="fm">' + cStatus + '</span></span></a>');
+                    qcChips.push('<a class="dv-file dv-file--row" href="/api/admin/bookings/' + bookingId + '/contract/download" target="_blank" rel="noopener"><span class="ico" style="background:color-mix(in srgb, var(--atl-purple) 14%, transparent);color:var(--atl-purple);"><i class="fa-solid fa-file-contract"></i></span><span class="dv-file__info"><span class="fn">Contract</span><span class="fm">' + cStatus + '</span></span><i class="fa-solid fa-arrow-up-right-from-square dv-file__ext"></i></a>');
                 }
                 var activeQuote = history && history.length ? (history.find(function(q) { return !q.archived; }) || history[history.length - 1]) : null;
                 if (activeQuote && activeQuote.pdf_url) {
                     var qStatus = activeQuote.archived ? 'Superseded' : 'Active';
-                    qcChips.push('<a class="dv-file" href="' + activeQuote.pdf_url + '" target="_blank" rel="noopener"><span class="ico" style="background:rgba(var(--atl-amber-rgb), .14);color:var(--atl-amber-light);"><i class="fa-solid fa-file-invoice-dollar"></i></span><span><span class="fn">Quote v' + activeQuote.version + '</span><span class="fm">' + qStatus + '</span></span></a>');
+                    qcChips.push('<a class="dv-file dv-file--row" href="' + activeQuote.pdf_url + '" target="_blank" rel="noopener"><span class="ico" style="background:rgba(var(--atl-amber-rgb), .14);color:var(--atl-amber-light);"><i class="fa-solid fa-file-invoice-dollar"></i></span><span class="dv-file__info"><span class="fn">Quote v' + activeQuote.version + '</span><span class="fm">' + qStatus + '</span></span><i class="fa-solid fa-arrow-up-right-from-square dv-file__ext"></i></a>');
                 }
-                $('#atl-filedocs-qc-' + bookingId).html(qcChips.length ? '<div class="dv-filegrid">' + qcChips.join('') + '</div>' : '<p class="atl-det-empty">No quote or contract generated yet.</p>');
+                $('#atl-filedocs-qc-' + bookingId).html(qcChips.length ? '<div class="dv-filelist">' + qcChips.join('') + '</div>' : '<p class="atl-det-empty">No quote or contract generated yet.</p>');
 
                 var invChips = [];
                 if (row.invoice_number) {
                     var invRaw = row.invoice_status || 'DRAFT';
                     var invStatusLbl = invRaw.charAt(0).toUpperCase() + invRaw.slice(1).toLowerCase();
-                    invChips.push('<a class="dv-file" href="/api/admin/bookings/' + bookingId + '/invoice/download" target="_blank" rel="noopener"><span class="ico" style="background:rgba(var(--atl-blue-rgb), .14);color:var(--atl-blue);"><i class="fa-solid fa-file-invoice"></i></span><span><span class="fn">Invoice ' + row.invoice_number + '</span><span class="fm">' + invStatusLbl + '</span></span></a>');
+                    invChips.push('<a class="dv-file dv-file--row" href="/api/admin/bookings/' + bookingId + '/invoice/download" target="_blank" rel="noopener"><span class="ico" style="background:rgba(var(--atl-blue-rgb), .14);color:var(--atl-blue);"><i class="fa-solid fa-file-invoice"></i></span><span class="dv-file__info"><span class="fn">Invoice ' + row.invoice_number + '</span><span class="fm">' + invStatusLbl + '</span></span><i class="fa-solid fa-arrow-up-right-from-square dv-file__ext"></i></a>');
                 }
-                $('#atl-filedocs-inv-' + bookingId).html(invChips.length ? '<div class="dv-filegrid">' + invChips.join('') + '</div>' : '<p class="atl-det-empty">No invoice generated yet.</p>');
+                $('#atl-filedocs-inv-' + bookingId).html(invChips.length ? '<div class="dv-filelist">' + invChips.join('') + '</div>' : '<p class="atl-det-empty">No invoice generated yet.</p>');
             }).catch(function(err) {
                 console.error("Error loading lazy details: ", err);
                 if (window.notificationService) window.notificationService.showError("Could not load this booking's financial details.");

@@ -605,7 +605,7 @@
             }
 
             // Overdue first (needs attention now), then Pending (what's left), then Completed (confirms progress so far).
-            return renderGroup('overdue') + renderGroup('pending') + renderGroup('done') + buildProgressTagsCard(row);
+            return '<div class="atl-det-col">' + renderGroup('overdue') + renderGroup('pending') + renderGroup('done') + buildProgressTagsCard(row) + '</div>';
         }
 
         function buildOverviewPanel(row) {
@@ -1160,12 +1160,13 @@
             try {
                 const files = JSON.parse(row.attachment_files || '[]');
                 if (files && files.length) {
-                    attachmentsInner = '<div class="dv-filegrid">' + files.map(function(f) {
+                    attachmentsInner = '<div class="dv-filelist">' + files.map(function(f) {
                         var icon = attachmentIcon(f.mime_type);
                         var size = formatFileSize(f.size);
-                        return `<a class="dv-file" href="/api/admin/booking-attachments/${encodeURIComponent(f.filename)}" target="_blank" rel="noopener">`
+                        return `<a class="dv-file dv-file--row" href="/api/admin/booking-attachments/${encodeURIComponent(f.filename)}" target="_blank" rel="noopener">`
                              + `<span class="ico" style="background:rgba(var(--atl-sage-rgb), .12);color:var(--atl-sage);"><i class="fa-solid ${icon}"></i></span>`
-                             + `<span><span class="fn">${f.original_name}</span><span class="fm">${size || 'Client upload'}</span></span>`
+                             + `<span class="dv-file__info"><span class="fn">${f.original_name}</span><span class="fm">${size || 'Client upload'}</span></span>`
+                             + `<i class="fa-solid fa-arrow-up-right-from-square dv-file__ext"></i>`
                              + `</a>`;
                     }).join('') + '</div>';
                 }

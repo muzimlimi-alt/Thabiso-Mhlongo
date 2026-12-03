@@ -233,11 +233,24 @@ body.admin-body .dv-title { font-family: 'Cormorant Garamond', Georgia, serif !i
 
 /* Files tab */
 .dv-filegrid { display: grid; grid-template-columns: repeat(auto-fill,minmax(170px,1fr)); gap: 10px; }
+.dv-filelist { display: flex; flex-direction: column; gap: 8px; }
 .dv-file { display: flex; align-items: center; gap: 10px; background: var(--atl-surface2); border: 1px solid var(--atl-line); border-radius: var(--atl-r-sm); padding: 11px; text-decoration: none; transition: all .2s ease; }
+.dv-file--row { padding: 12px 14px; border-radius: var(--atl-r-md); }
 .dv-file:hover { border-color: var(--atl-amber-border); background: var(--atl-input-bg); }
 .dv-file .ico { width: 32px; height: 32px; border-radius: 7px; display: grid; place-items: center; font-size: 12px; flex-shrink: 0; background: var(--atl-amber-dim); color: var(--atl-amber); font-family: 'JetBrains Mono', monospace; font-weight: 600; }
-.dv-file .fn { font-size: 11.5px; color: var(--atl-ink-dim); font-weight: 500; word-break: break-word; line-height: 1.3; }
-.dv-file .fm { font-size: 10.5px; color: var(--atl-muted-dim); margin-top: 2px; }
+.dv-file__info { flex: 1; min-width: 0; }
+.dv-file .fn { font-size: 12.5px; color: var(--atl-ink-dim); font-weight: 500; word-break: break-word; line-height: 1.3; display: block; }
+.dv-file .fm { font-size: 11px; color: var(--atl-muted-dim); margin-top: 2px; display: block; }
+.dv-file__ext { font-size: 10px; color: var(--atl-muted); margin-left: auto; flex-shrink: 0; opacity: 0; transition: opacity .15s; }
+.dv-file:hover .dv-file__ext { opacity: 1; }
+
+/* Deal View tab-bar chevrons */
+.dv-tab-wrap { position: relative; }
+.dv-tab-arrow { display: none; position: absolute; top: 0; bottom: 0; width: 28px; z-index: 2; border: none; cursor: pointer; align-items: center; justify-content: center; font-size: 11px; color: var(--atl-muted); padding: 0; transition: color .15s; }
+.dv-tab-arrow--l { left: 0; background: linear-gradient(90deg, var(--atl-card) 55%, transparent); }
+.dv-tab-arrow--r { right: 0; background: linear-gradient(270deg, var(--atl-card) 55%, transparent); }
+.dv-tab-arrow.is-visible { display: flex; }
+.dv-tab-arrow:active { color: var(--atl-amber); }
 
 @media (max-width: 640px) {
     .dv-subhead { padding: 14px 16px 0; }
