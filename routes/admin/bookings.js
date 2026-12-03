@@ -328,30 +328,44 @@ router.get('/api/admin/bookings/:id/details', requireAdmin, requirePermission('b
         const servicesItems = servicesRaw ? withStoredDescriptions(servicesRaw, eL ? [] : storedLines) : servicesRaw;
 
         getCancellationDetailForBooking(id, (e3, cancellation) => {
-            const sendResponse = (items, txs) => {
+            const sendResponse = (items, txs, extra) => {
                 res.json({
                     line_items: items || [],
                     transactions: txs || [],
-                    cancellation: cancellation || null
+                    cancellation: cancellation || null,
+                    ...(extra || {})
                 });
             };
 
+            // Invoice line items: the Deal View's Invoice card reads quote_details JSON,
+            // but that can be null (test bookings, legacy data). Sending the actual invoice
+            // line items lets the client fall back to them for the Invoice card display.
+            const invoicePromise = new Promise(resolve => {
+                db.get(`SELECT id, invoice_number, status, subtotal, tax, total, due_date, sent_at
+                        FROM invoices WHERE booking_id = ? AND UPPER(status) != 'VOID'
+                        ORDER BY created_at DESC LIMIT 1`, [id], (ie, inv) => {
+                    if (ie || !inv) return resolve(null);
+                    db.all(`SELECT description, quantity, unit_price FROM invoice_line_items
+                            WHERE invoice_id = ? ORDER BY id`, [inv.id], (ile, lines) => {
+                        resolve({ ...inv, items: lines || [] });
+                    });
+                });
+            });
+
             if (servicesItems && servicesItems.length > 0) {
-                // A line whose service is priced individually and carries no agreed amount yet is "to be quoted",
-                // not a R0 fee — the Deal View says so instead of printing R0.00 (rate card 2026).
                 const priced = servicesItems.map(it => ({
                     ...it,
                     ...describePrice(it),
                     unpriced: needsIndividualQuote(it) && !(parseFloat(it.unit_price) > 0)
                 }));
-                getTransactionsForBooking(id, (e2, transactions) => {
-                    sendResponse(priced, transactions);
+                getTransactionsForBooking(id, async (e2, transactions) => {
+                    sendResponse(priced, transactions, { invoice: await invoicePromise });
                 });
             } else {
                 // Legacy fallback
                 db.all("SELECT bli.*, s.name as service_name FROM booking_line_items bli LEFT JOIN services s ON bli.service_id = s.id WHERE bli.booking_id = ?", [id], (e1, lineItems) => {
-                    getTransactionsForBooking(id, (e2, transactions) => {
-                        sendResponse(lineItems, transactions);
+                    getTransactionsForBooking(id, async (e2, transactions) => {
+                        sendResponse(lineItems, transactions, { invoice: await invoicePromise });
                     });
                 });
             }

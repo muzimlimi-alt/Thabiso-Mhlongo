@@ -236,6 +236,47 @@
                 + '</div>';
         }
 
+        window.formatInvoiceFromLazyData = function(inv, bookingId) {
+            if (!inv || !inv.items || !inv.items.length) {
+                return '<p class="atl-det-empty">No line items on record.</p>'
+                    + (inv ? invoiceActionButtons(bookingId, inv.id, inv.sent_at) : '');
+            }
+            var subtotal = 0;
+            var rows = inv.items.map(function(item) {
+                var qty  = item.quantity || 1;
+                var unit = parseFloat(item.unit_price || 0);
+                var tot  = qty * unit;
+                subtotal += tot;
+                return '<tr>'
+                    + '<td data-label="Description">' + (item.description || '-') + '</td>'
+                    + '<td data-label="Qty" class="right atl-det-tabular">' + qty + '</td>'
+                    + '<td data-label="Unit" class="right atl-det-tabular">R ' + unit.toFixed(2) + '</td>'
+                    + '<td data-label="Total" class="right atl-det-tabular" style="font-weight:700;">R ' + tot.toFixed(2) + '</td>'
+                    + '</tr>';
+            }).join('');
+            var tax = parseFloat(inv.tax || 0);
+            var total = parseFloat(inv.total || 0) || (subtotal + tax);
+            var statusClass = (inv.status || '').toUpperCase() === 'PAID' ? 'bkm-val--green' : 'bkm-val--orange';
+            var tfoot = '<tr><td colspan="3" class="right" style="color:var(--atl-muted);padding-top:8px;">Subtotal</td>'
+                + '<td class="right atl-det-tabular" style="padding-top:8px;">R ' + parseFloat(inv.subtotal || subtotal).toFixed(2) + '</td></tr>';
+            if (tax > 0) {
+                tfoot += '<tr><td colspan="3" class="right" style="color:var(--atl-muted);">VAT</td>'
+                    + '<td class="right atl-det-tabular">R ' + tax.toFixed(2) + '</td></tr>';
+            }
+            tfoot += '<tr><td colspan="3" class="right" style="padding-top:6px;font-weight:700;">Total</td>'
+                + '<td class="right atl-det-tabular" style="font-weight:700;font-size:14px;color:var(--atl-amber);">R ' + total.toFixed(2) + '</td></tr>';
+            tfoot += '<tr><td colspan="3" class="right" style="color:var(--atl-muted);padding-top:8px;">Invoice Number</td>'
+                + '<td class="right bkm-val bkm-val--gold" style="padding-top:8px;font-weight:700;">' + inv.invoice_number + '</td></tr>';
+            tfoot += '<tr><td colspan="3" class="right" style="color:var(--atl-muted);">Status</td>'
+                + '<td class="right ' + statusClass + '" style="font-weight:700;">' + (inv.status || 'N/A').toUpperCase() + '</td></tr>';
+            var html = '<div class="atl-det-table-wrap"><table class="atl-det-table atl-det-table-responsive">'
+                + '<thead><tr><th>Description</th><th class="right">Qty</th><th class="right">Unit</th><th class="right">Total</th></tr></thead>'
+                + '<tbody>' + rows + '</tbody>'
+                + '<tfoot>' + tfoot + '</tfoot></table></div>';
+            html += invoiceActionButtons(bookingId, inv.id, inv.sent_at);
+            return html;
+        };
+
         function formatInvoiceDetailsAtelier(json, totalAmount, invoiceNumber, invoiceStatus, bookingId, invoiceId, invoiceSentAt, bookingPaymentStatus) {
             var fallbackButtons = invoiceActionButtons(bookingId, invoiceId, invoiceSentAt);
             if (!json) return '<p class="atl-det-empty">No line items on record.</p>' + fallbackButtons;
@@ -989,17 +1030,12 @@
             return `
       <div class="atl-det-col">
           <!-- Invoice Card -->
-          <div class="atl-det-card">
+          <div class="atl-det-card" id="atl-invoice-${row.id}">
             <h5 class="atl-det-title"><i class="fa-solid fa-file-invoice-dollar"></i>Invoice</h5>
             ${row.invoice_number
               ? `<div class="atl-det-table-wrap">${formatInvoiceDetailsAtelier(row.quote_details, row.total_amount, row.invoice_number, row.invoice_status, row.id, row.invoice_id, row.invoice_sent_at, row.payment_status)}</div>`
-              : row.status === 'CONFIRMED'
-                ? `<p class="atl-det-empty" style="margin-bottom:10px;">No invoice prepared yet.</p>
-                   <div class="atl-doc-actions-row">
-                     <button type="button" class="atl-btn atl-btn--ghost bk-action-gen-invoice" data-id="${row.id}">
-                       <i class="fa-solid fa-file-circle-plus" style="margin-right:6px;"></i>Generate Invoice
-                     </button>
-                   </div>`
+              : row.status === 'CONFIRMED' || row.status === 'ACCEPTED'
+                ? `<div class="atl-det-loading"><span class="atl-spinner" aria-hidden="true"></span><span>Loading…</span></div>`
                 : `<p class="atl-det-empty">No invoice prepared yet.</p>`}
           </div>
 

@@ -969,6 +969,20 @@
                 // "Generate Contract" with no PDF (same unwrap as the post-generate path below).
                 renderInlineContractPanel(bookingId, contract && contract.contract);
 
+                // 4b. Invoice card — populate from actual invoice line items when
+                // quote_details was null (the synchronous render showed a spinner).
+                var $invCard = $('#atl-invoice-' + bookingId);
+                if ($invCard.length && d.invoice) {
+                    var $invBody = $invCard.find('.dk-card__body');
+                    var $invTarget = $invBody.length ? $invBody : $invCard;
+                    if ($invTarget.find('.atl-det-loading').length || $invTarget.find('.atl-det-empty').length) {
+                        $invTarget.html(window.formatInvoiceFromLazyData(d.invoice, bookingId));
+                    }
+                } else if ($invCard.length && !d.invoice && $invCard.find('.atl-det-loading').length) {
+                    var $invBody2 = $invCard.find('.dk-card__body');
+                    ($invBody2.length ? $invBody2 : $invCard).html('<p class="atl-det-empty">No invoice prepared yet.</p>');
+                }
+
                 // 5. Cancellation panel
                 if (s === 'CANCELLED') {
                     renderInlineCancellationPanel(bookingId, d);
@@ -1031,10 +1045,11 @@
                 $('#atl-filedocs-qc-' + bookingId).html(qcChips.length ? '<div class="dv-filelist">' + qcChips.join('') + '</div>' : '<p class="atl-det-empty">No quote or contract generated yet.</p>');
 
                 var invChips = [];
-                if (row.invoice_number) {
-                    var invRaw = row.invoice_status || 'DRAFT';
-                    var invStatusLbl = invRaw.charAt(0).toUpperCase() + invRaw.slice(1).toLowerCase();
-                    invChips.push('<a class="dv-file dv-file--row" href="/api/admin/bookings/' + bookingId + '/invoice/download" target="_blank" rel="noopener"><span class="ico" style="background:rgba(var(--atl-blue-rgb), .14);color:var(--atl-blue);"><i class="fa-solid fa-file-invoice"></i></span><span class="dv-file__info"><span class="fn">Invoice ' + row.invoice_number + '</span><span class="fm">' + invStatusLbl + '</span></span><i class="fa-solid fa-arrow-up-right-from-square dv-file__ext"></i></a>');
+                var invNum = row.invoice_number || (d.invoice && d.invoice.invoice_number);
+                var invStatus = row.invoice_status || (d.invoice && d.invoice.status) || 'DRAFT';
+                if (invNum) {
+                    var invStatusLbl = invStatus.charAt(0).toUpperCase() + invStatus.slice(1).toLowerCase();
+                    invChips.push('<a class="dv-file dv-file--row" href="/api/admin/bookings/' + bookingId + '/invoice/download" target="_blank" rel="noopener"><span class="ico" style="background:rgba(var(--atl-blue-rgb), .14);color:var(--atl-blue);"><i class="fa-solid fa-file-invoice"></i></span><span class="dv-file__info"><span class="fn">Invoice ' + invNum + '</span><span class="fm">' + invStatusLbl + '</span></span><i class="fa-solid fa-arrow-up-right-from-square dv-file__ext"></i></a>');
                 }
                 $('#atl-filedocs-inv-' + bookingId).html(invChips.length ? '<div class="dv-filelist">' + invChips.join('') + '</div>' : '<p class="atl-det-empty">No invoice generated yet.</p>');
                 if (window._dvUpgradeCards) window._dvUpgradeCards();
