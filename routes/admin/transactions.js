@@ -184,7 +184,7 @@ router.post('/api/admin/transactions/manual', requireAdmin, requirePermission('p
                             });
                     });
                 } else if (transaction_type === 'adjustment') {
-                    getBookingById(booking_id, (bookErr, row) => {
+                    getBookingById(booking_id, async (bookErr, row) => {
                         if (bookErr || !row) {
                             console.error(`[Manual Transaction] Booking #${booking_id} not found:`, bookErr?.message);
                             return res.json({ success: true, transaction_id: txId, message: 'Transaction logged but booking not found.' });
@@ -194,23 +194,8 @@ router.post('/api/admin/transactions/manual', requireAdmin, requirePermission('p
                         const paid = parseFloat(row.amount_paid) || 0;
                         const outstanding = Math.max(0, newTotal - paid);
 
-                        // Determine correct payment status
-                        const isFullyPaid = newTotal > 0 ? paid >= newTotal : false;
-                        let payment_status = row.payment_status;
-                        if (isFullyPaid) {
-                            payment_status = 'PAID';
-                        } else if (newTotal > 0) {
-                            const depositThreshold = newTotal * 0.5;
-                            if (paid >= depositThreshold) {
-                                payment_status = 'DEPOSIT_PAID';
-                            } else if (paid > 0) {
-                                payment_status = 'PARTIALLY_PAID';
-                            } else {
-                                payment_status = 'UNPAID';
-                            }
-                        }
+                        const payment_status = await deriveManualPaymentStatus(booking_id, newTotal, paid);
 
-                        // A deposit confirms, same as every other payment path.
                         const newStatus = deriveBookingStatusAfterPayment(row.status, payment_status);
 
                         updateBookingLedgerAfterAdjustment(
