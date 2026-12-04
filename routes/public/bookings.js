@@ -659,7 +659,7 @@ router.post('/api/public/bookings/:id/review', mutateRateLimiter, ipRateLimiter,
                         severity: 'info',
                         leadFact: `<strong style="color:#FAFAFA;">${emailComponents.esc(clientName)}</strong> has submitted a <strong style="color:#D4AF37;">${ratingNum}/5</strong> review for Booking <strong style="color:#FAFAFA;">#${req.params.id}</strong>.`,
                         bodyHtml:
-                            (review_text ? `<blockquote style="border-left:3px solid #D4AF37; padding:10px 16px; margin:0 0 12px; color:#E6E6E6; background:#1A1A1A;">${review_text}</blockquote>` : '') +
+                            (review_text ? `<blockquote style="border-left:3px solid #D4AF37; padding:10px 16px; margin:0 0 12px; color:#E6E6E6; background:#1A1A1A;">${emailComponents.esc(review_text)}</blockquote>` : '') +
                             `<p style="margin:0; color:#B0B0B0;">Log in to the admin panel to approve or manage reviews.</p>`
                     }),
                     preWrapped: true,
@@ -872,7 +872,7 @@ router.post('/api/public/bookings/:id/pay', ipRateLimiter, mutateRateLimiter, re
 
             getPaymentSchedulesForPayfastInit(
                 row.id,
-                (schedErr, schedules) => {
+                async (schedErr, schedules) => {
                     let amt = baseAmt;
                     let milestoneDesc = 'Full Payment';
                     const paidSoFar = parseFloat(row.amount_paid) || 0;
@@ -890,8 +890,9 @@ router.post('/api/public/bookings/:id/pay', ipRateLimiter, mutateRateLimiter, re
                         amt = parseFloat(schedules[0].expected_amount);   // DEPOSIT: the first milestone (only allowed while UNPAID)
                         milestoneDesc = schedules[0].description;
                     } else {
-                        amt = baseAmt / 2;
-                        milestoneDesc = 'Deposit';
+                        const depositPct = await getDepositPercentage();
+                        amt = Math.round((baseAmt * depositPct / 100) * 100) / 100;
+                        milestoneDesc = `${depositPct}% Deposit`;
                     }
                     if (!(amt > 0)) return res.status(400).json({ success: false, message: 'Nothing outstanding to pay.' });
 
@@ -930,7 +931,10 @@ function buildAndSendOzowData(row, amt, milestoneDesc, mPaymentId, req, res) {
             optional1:  `Booking ${row.id} - ${plain(row.event_name) || plain(row.event_type) || 'Event'} - ${milestoneDesc}`
         });
 
-        insertPaymentIntent(row.id, ozowRef, amount, mPaymentId.split('_')[1] === 'FULL' ? 'FULL' : (mPaymentId.split('_')[1] || 'FULL').startsWith('SCHED') ? 'SCHED' : mPaymentId.split('_')[1] || 'FULL', null)
+        const _ozowRawType = mPaymentId.split('_')[1] || 'FULL';
+        const _ozowIntentType = _ozowRawType.startsWith('SCHED') ? 'SCHED' : _ozowRawType;
+        const _ozowIntentScheduleId = _ozowIntentType === 'SCHED' ? parseInt(_ozowRawType.replace('SCHED', ''), 10) : null;
+        insertPaymentIntent(row.id, ozowRef, amount, _ozowIntentType, _ozowIntentScheduleId)
             .catch(e => console.error(`[Ozow] Failed to record payment intent for booking #${row.id}:`, e.message));
 
         console.log(`[Ozow] Payment initiated: Booking #${row.id}, ref: ${ozowRef}, Amount: R${amount.toFixed(2)}`);
@@ -1023,7 +1027,7 @@ router.post('/api/public/bookings/:id/pay-ozow', ipRateLimiter, mutateRateLimite
                 return res.status(400).json({ success: false, message: 'Invalid quote amount. Please contact management.' });
             }
 
-            getPaymentSchedulesForPayfastInit(row.id, (schedErr, schedules) => {
+            getPaymentSchedulesForPayfastInit(row.id, async (schedErr, schedules) => {
                 let amt = baseAmt;
                 let milestoneDesc = 'Full Payment';
                 const paidSoFar = parseFloat(row.amount_paid) || 0;
@@ -1037,8 +1041,9 @@ router.post('/api/public/bookings/:id/pay-ozow', ipRateLimiter, mutateRateLimite
                     amt = parseFloat(schedules[0].expected_amount);
                     milestoneDesc = schedules[0].description;
                 } else {
-                    amt = baseAmt / 2;
-                    milestoneDesc = 'Deposit';
+                    const depositPct = await getDepositPercentage();
+                    amt = Math.round((baseAmt * depositPct / 100) * 100) / 100;
+                    milestoneDesc = `${depositPct}% Deposit`;
                 }
                 if (!(amt > 0)) return res.status(400).json({ success: false, message: 'Nothing outstanding to pay.' });
 
@@ -2196,7 +2201,7 @@ router.post('/api/public/bookings', ipRateLimiter, bookingRateLimiter, async (re
             state: venue_state, postalCode: venue_postal_code, latitude: venue_latitude, longitude: venue_longitude
         });
 
-        let initialQuoteAmountStr = `R ${calculatedBaseScope.toFixed(2)}`;
+        let initialQuoteAmountStr = calculatedBaseScope.toFixed(2);
         let initialTotalAmount = calculatedBaseScope;
         let paymentStatus = 'UNPAID';
 
