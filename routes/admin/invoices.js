@@ -7,7 +7,7 @@ const { resolveDocsPath } = require('../../lib/runtime-paths');
 const { sendInvoiceEmail } = require('../../lib/invoice-email');
 const objectStorage = require('../../lib/object-storage');
 const {
-    markInvoiceSent, markInvoiceSentAndPublished, getInvoiceById, voidInvoiceWithReason, markInvoicePaidById
+    markInvoiceSentAndPublished, getInvoiceById, voidInvoiceWithReason, markInvoicePaidById
 } = require('../../database/repositories/invoices-quotations.repository');
 const router = express.Router();
 
@@ -55,7 +55,7 @@ router.post('/api/admin/invoices/bulk-send-unsent', requireAdmin, requirePermiss
                 try {
                     const bookingObj = { id: inv.booking_id, name: inv.name, email: inv.email, event_name: inv.event_name, event_type: inv.event_type, date: inv.date };
                     await sendInvoiceEmail(bookingObj, invoiceFilePath);
-                    markInvoiceSent(inv.id, () => {});
+                    markInvoiceSentAndPublished(inv.id, () => {});
                     sent++;
                 } catch(e) { failed++; errors.push(inv.invoice_number + ': ' + e.message); }
             }
@@ -112,6 +112,26 @@ router.post('/api/admin/invoices/:id/mark-paid', requireAdmin, requirePermission
             req.params.id,
             function(e2) {
                 if (e2) return res.status(500).json({ success: false, error: e2.message });
+
+                // Sync the booking's payment ledger so it stays consistent with the invoice.
+                // Every other paid-marking path (PayFast ITN, Ozow, manual payment, reconcile,
+                // auto-complete) updates the booking row; this route was the only one that didn't.
+                if (inv.booking_id) {
+                    const invoiceTotal = parseFloat(inv.total_amount || 0);
+                    db.run(
+                        `UPDATE bookings SET
+                            payment_status = 'PAID',
+                            amount_paid = COALESCE(total_amount, ?),
+                            amount_outstanding = 0,
+                            last_payment_date = CURRENT_TIMESTAMP
+                         WHERE id = ? AND UPPER(COALESCE(payment_status,'UNPAID')) != 'PAID'`,
+                        [invoiceTotal, inv.booking_id],
+                        (bookingErr) => {
+                            if (bookingErr) console.error(`[mark-paid] Failed to sync booking #${inv.booking_id} payment_status:`, bookingErr.message);
+                        }
+                    );
+                }
+
                 // Audit log
                 db.run(
                     `INSERT INTO audit_log (table_name, record_id, action, changed_by, changes_json)
