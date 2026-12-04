@@ -241,7 +241,7 @@ function insertAutoCreatedEvent(eventTitle, eventDatetime, venueName, venueId, b
 
 // ── Availability checks ──
 function getUpcomingStandaloneEventOnDate(dateStr, callback) {
-    db.all("SELECT event_datetime FROM events WHERE date(event_datetime) = ? AND booking_id IS NULL", [dateStr], callback);
+    db.all("SELECT event_datetime, event_end_time FROM events WHERE date(event_datetime) = ? AND booking_id IS NULL", [dateStr], callback);
 }
 // Month-view twin of getUpcomingStandaloneEventOnDate() above: the datetimes of standalone events in
 // a month, so the caller can find the untimed ones (which occupy their whole date).
