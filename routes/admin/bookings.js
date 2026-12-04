@@ -68,7 +68,7 @@ const {
     setBookingPaymentStatus, getActiveDuplicateBookingForEmailDate, getActiveDuplicateBookingForEmailDateAsync,
     insertAdminBooking, updateBookingBuffer, setBookingPublicWithNewEvent, setBookingPublicTicketLink,
     clearBookingPublicWithEvent, clearBookingPublicTicketLink, getBookingDisposition, updateBookingDisposition,
-    updateBookingLedgerFromReconcile, getBookingTotalAmount, deleteBookingById, markBookingPendingAfterRespond
+    getBookingTotalAmount, deleteBookingById, markBookingPendingAfterRespond
 } = require('../../database/repositories/bookings.repository');
 const {
     getQuoteHistoryForBooking, getQuoteForBookingFinancials, getInvoiceForBookingFinancials,
@@ -83,8 +83,8 @@ const {
     supersedePaymentSchedulesForRequote,
     getRecentPayfastTransactionForBooking, insertCancellationForAdminCancel, cancelPendingPaymentSchedulesAsync,
     getCancellationForRefund, getAlreadyRefundedAmount, updateCancellationRefund, insertRefundTransaction,
-    getTransactionsPaidSumForReconcile, getActivePaymentSchedules, supersedeLivePaymentSchedules,
-    insertAdminPaymentScheduleRow, prepareUpdatePaymentScheduleAmount
+    getActivePaymentSchedules, supersedeLivePaymentSchedules,
+    insertAdminPaymentScheduleRow
 } = require('../../database/repositories/finance.repository');
 const {
     unlinkEventVenue, updateEventVenueLegacyLink, updateEventVenueGoogleLink, updateEventVenueFreeText,
@@ -475,30 +475,55 @@ router.get('/api/admin/bookings/:id/cancellation-preview', requireAdmin, require
     });
 });
 
-// P2.0 — Reopen an EXPIRED booking — resets to PENDING so admin can issue a new quote
-router.post('/api/admin/bookings/:id/reopen', requireAdmin, requirePermission('bookings.manage'), (req, res) => {
+// P2.0 — Reopen an EXPIRED booking — resets to PENDING so admin can issue a new quote.
+// Wrapped in a transaction to prevent a TOCTOU race where a concurrent action changes
+// the status between the EXPIRED check and the update.
+router.post('/api/admin/bookings/:id/reopen', requireAdmin, requirePermission('bookings.manage'), async (req, res) => {
     const bookingId = parseInt(req.params.id, 10);
-    getBookingStatusNameEmail(bookingId, (err, booking) => {
-        if (err || !booking) return res.status(404).json({ success: false, message: 'Booking not found.' });
-        if ((booking.status || '').toUpperCase() !== 'EXPIRED') {
-            return res.status(400).json({ success: false, message: `Only EXPIRED bookings can be reopened. Current status: ${booking.status}.` });
-        }
-        reopenBooking(
-            bookingId,
-            function(upErr) {
-                if (upErr) return res.status(500).json({ success: false, message: upErr.message });
-                db.run(
+    try {
+        const outcome = await withDbTransaction(async () => {
+            try {
+                await dbRun("BEGIN IMMEDIATE");
+            } catch (beginErr) {
+                console.error('[Reopen] BEGIN IMMEDIATE failed:', beginErr.message);
+                return { status: 500, body: { success: false, message: 'Database busy. Please retry.' } };
+            }
+            try {
+                const booking = await dbGet('SELECT status FROM bookings WHERE id = ?', [bookingId]);
+                if (!booking) {
+                    await dbRun("ROLLBACK").catch(() => {});
+                    return { status: 404, body: { success: false, message: 'Booking not found.' } };
+                }
+                if ((booking.status || '').toUpperCase() !== 'EXPIRED') {
+                    await dbRun("ROLLBACK").catch(() => {});
+                    return { status: 400, body: { success: false, message: `Only EXPIRED bookings can be reopened. Current status: ${booking.status}.` } };
+                }
+                await dbRun(
+                    `UPDATE bookings SET status = 'PENDING', quote_amount = NULL, quote_details = NULL,
+                            quote_expiry_date = NULL, quoted_at = NULL, modified_on = CURRENT_TIMESTAMP WHERE id = ?`,
+                    [bookingId]);
+                await dbRun(
                     `INSERT INTO audit_log (table_name, record_id, action, old_values, new_values, changed_by, change_timestamp)
                      VALUES ('bookings', ?, 'REOPEN', ?, ?, ?, CURRENT_TIMESTAMP)`,
                     [bookingId,
                      JSON.stringify({ status: 'EXPIRED' }),
                      JSON.stringify({ status: 'PENDING', note: 'Reopened by admin, previous quote cleared' }),
-                     req.session.adminId || 'admin']
-                );
-                res.json({ success: true, message: 'Booking reopened and returned to PENDING.' });
+                     req.session.adminId || 'admin']);
+                await dbRun("COMMIT");
+                return { ok: true };
+            } catch (txErr) {
+                await dbRun("ROLLBACK").catch(() => {});
+                console.error('[Reopen] Failed — rolled back:', txErr.message);
+                return { status: 500, body: { success: false, message: txErr.message } };
             }
-        );
-    });
+        });
+
+        if (!outcome.ok) return res.status(outcome.status).json(outcome.body);
+        res.json({ success: true, message: 'Booking reopened and returned to PENDING.' });
+    } catch (e) {
+        console.error('[Reopen] Unexpected error:', e.message);
+        res.status(500).json({ success: false, message: 'Server error reopening booking.' });
+    }
 });
 
 // 2. Ledger reconciliation — compares booking's denormalised ledger against transaction sum.
@@ -2570,67 +2595,80 @@ router.post('/api/admin/bookings/:id/invoice/generate', requireAdmin, requirePer
     }
 });
 
-// 2.5 Ledger reconciliation sync — force aligns bookings totals to transactions
-router.post('/api/admin/bookings/:id/reconcile/sync', requireAdmin, requirePermission('payments.view'), (req, res) => {
+// 2.5 Ledger reconciliation sync — force aligns bookings totals to transactions.
+// Wrapped in withDbTransaction so a concurrent PayFast ITN cannot land between the
+// transaction-sum read and the booking ledger write, which previously caused immediate drift.
+router.post('/api/admin/bookings/:id/reconcile/sync', requireAdmin, requirePermission('payments.view'), async (req, res) => {
     const bookingId = req.params.id;
-    getTransactionsPaidSumForReconcile(
-        bookingId,
-        (err, row) => {
-            if (err) return res.status(500).json({ success: false, message: 'Database error counting transactions: ' + err.message });
-            
-            const txPaid = parseFloat(row.tx_paid) || 0;
-            
-            getBookingById(bookingId, async (bookErr, booking) => {
-                if (bookErr || !booking) return res.status(404).json({ success: false, message: 'Booking not found.' });
-                
+    const adminUser = req.session.username || 'system';
+
+    try {
+        const outcome = await withDbTransaction(async () => {
+            try {
+                await dbRun("BEGIN IMMEDIATE");
+            } catch (beginErr) {
+                console.error('[Reconcile] BEGIN IMMEDIATE failed:', beginErr.message);
+                return { status: 500, body: { success: false, message: 'Database busy. Please retry.' } };
+            }
+            try {
+                const row = await dbGet(
+                    `SELECT COALESCE(SUM(CASE WHEN (t.source != 'payfast' OR t.is_verified = 1)
+                        AND COALESCE(t.is_duplicate, 0) = 0 AND t.status = 'completed'
+                        THEN (CASE WHEN t.transaction_type = 'refund' THEN -t.amount
+                              WHEN t.transaction_type = 'adjustment' THEN 0
+                              ELSE t.amount END) ELSE 0 END), 0) AS tx_paid
+                     FROM transactions t WHERE t.booking_id = ?`, [bookingId]);
+                const txPaid = parseFloat(row.tx_paid) || 0;
+
+                const booking = await dbGet('SELECT total_amount, status, payment_status FROM bookings WHERE id = ?', [bookingId]);
+                if (!booking) {
+                    await dbRun("ROLLBACK").catch(() => {});
+                    return { status: 404, body: { success: false, message: 'Booking not found.' } };
+                }
+
                 const total = parseFloat(booking.total_amount) || 0;
                 const outstanding = Math.max(0, total - txPaid);
-                
-                // Covers the first live schedule row, not a flat 50% of total — correct for a
-                // client-selected 3-way plan too. total<=0 keeps the booking's existing status,
-                // same as the original threshold block being skipped entirely in that case.
                 const payment_status = total > 0 ? await deriveManualPaymentStatus(bookingId, total, txPaid) : booking.payment_status;
-                
-                // A deposit confirms, same as every other payment path.
                 const newStatus = deriveBookingStatusAfterPayment(booking.status, payment_status);
 
-                const adminUser = req.session.username || 'system';
-                
-                updateBookingLedgerFromReconcile(
-                    txPaid, outstanding, payment_status, newStatus, bookingId,
-                    (upErr) => {
-                        if (upErr) return res.status(500).json({ success: false, message: 'Failed to update booking: ' + upErr.message });
-                        
-                        db.run(
-                            `INSERT INTO audit_log (table_name, record_id, action, new_values, changed_by, change_timestamp)
-                             VALUES ('bookings', ?, 'RECONCILE_SYNC', ?, ?, CURRENT_TIMESTAMP)`,
-                            [bookingId, JSON.stringify({ amount_paid: txPaid, amount_outstanding: outstanding, payment_status }), adminUser],
-                            () => {}
-                        );
-                        db.run(
-                            `INSERT INTO financial_audit_log (event_type, entity_type, entity_id, amount, changed_by, notes)
-                             VALUES ('LEDGER_SYNC', 'booking', ?, ?, ?, ?)`,
-                            [bookingId, txPaid, adminUser, `Synced ledger paid to match transaction ledger. Outstanding: R${outstanding.toFixed(2)}`],
-                            () => {}
-                        );
-                        
-                        (async () => {
-                            await syncBookingToCalendar(bookingId);
-                            alignMilestonePayments(bookingId, txPaid, (psErr) => {
-                                if (psErr) console.error('[Ledger Sync] Milestone alignment failed:', psErr.message);
-                            });
-                            
-                            if (payment_status === 'PAID') {
-                                markInvoicePaidIfOpen(bookingId);
-                            }
-                        })();
-                        
-                        res.json({ success: true, message: 'Ledger aligned and booking synced successfully.', amount_paid: txPaid, amount_outstanding: outstanding, payment_status });
-                    }
-                );
-            });
+                await dbRun(
+                    `UPDATE bookings SET amount_paid = ?, amount_outstanding = ?, payment_status = ?, status = ? WHERE id = ?`,
+                    [txPaid, outstanding, payment_status, newStatus, bookingId]);
+
+                await dbRun(
+                    `INSERT INTO audit_log (table_name, record_id, action, new_values, changed_by, change_timestamp)
+                     VALUES ('bookings', ?, 'RECONCILE_SYNC', ?, ?, CURRENT_TIMESTAMP)`,
+                    [bookingId, JSON.stringify({ amount_paid: txPaid, amount_outstanding: outstanding, payment_status }), adminUser]);
+                await dbRun(
+                    `INSERT INTO financial_audit_log (event_type, entity_type, entity_id, amount, changed_by, notes)
+                     VALUES ('LEDGER_SYNC', 'booking', ?, ?, ?, ?)`,
+                    [bookingId, txPaid, adminUser, `Synced ledger paid to match transaction ledger. Outstanding: R${outstanding.toFixed(2)}`]);
+
+                await dbRun("COMMIT");
+                return { ok: true, txPaid, outstanding, payment_status };
+            } catch (txErr) {
+                await dbRun("ROLLBACK").catch(() => {});
+                console.error('[Reconcile] Sync failed — rolled back:', txErr.message);
+                return { status: 500, body: { success: false, message: 'Failed to sync ledger: ' + txErr.message } };
+            }
+        });
+
+        if (!outcome.ok) return res.status(outcome.status).json(outcome.body);
+
+        // Side effects after the commit
+        syncBookingToCalendar(bookingId).catch(e => console.error('[Ledger Sync] Calendar sync failed:', e.message));
+        alignMilestonePayments(bookingId, outcome.txPaid, (psErr) => {
+            if (psErr) console.error('[Ledger Sync] Milestone alignment failed:', psErr.message);
+        });
+        if (outcome.payment_status === 'PAID') {
+            markInvoicePaidIfOpen(bookingId);
         }
-    );
+
+        res.json({ success: true, message: 'Ledger aligned and booking synced successfully.', amount_paid: outcome.txPaid, amount_outstanding: outcome.outstanding, payment_status: outcome.payment_status });
+    } catch (e) {
+        console.error('[Reconcile] Unexpected error:', e.message);
+        res.status(500).json({ success: false, message: 'Server error during ledger sync.' });
+    }
 });
 
 // 3.6 Payment Schedules API (Admin)
@@ -2771,62 +2809,76 @@ router.post('/api/admin/bookings/:id/payment-schedules', requireAdmin, requirePe
 
 // POST — reconcile a booking's payment schedule to its total by proportionally rescaling the
 // PENDING milestones (paid milestones are preserved). Money only changes on this explicit action.
-router.post('/api/admin/bookings/:id/payment-schedules/rebalance', requireAdmin, requirePermission('payments.create'), (req, res) => {
+router.post('/api/admin/bookings/:id/payment-schedules/rebalance', requireAdmin, requirePermission('payments.create'), async (req, res) => {
     const bookingId = req.params.id;
-    getBookingTotalAmount(bookingId, (bErr, booking) => {
-        if (bErr || !booking) return res.status(404).json({ success: false, message: 'Booking not found.' });
+    try {
+        const booking = await dbGet('SELECT total_amount FROM bookings WHERE id = ?', [bookingId]);
+        if (!booking) return res.status(404).json({ success: false, message: 'Booking not found.' });
         const total = parseFloat(booking.total_amount) || 0;
         if (total <= 0) return res.status(400).json({ success: false, message: 'Set a booking total before rebalancing the schedule.' });
 
-        getActivePaymentSchedules(bookingId, (err, schedules) => {
-            if (err) return res.status(500).json({ success: false, message: err.message });
-            if (!schedules || schedules.length === 0) return res.status(400).json({ success: false, message: 'No payment schedule to rebalance. Set up milestones first.' });
+        const schedules = await dbAll(
+            "SELECT id, status, expected_amount FROM payment_schedules WHERE booking_id = ? AND LOWER(COALESCE(status,'pending')) NOT IN ('superseded','cancelled') ORDER BY sort_order, due_date",
+            [bookingId]);
+        if (!schedules || schedules.length === 0) return res.status(400).json({ success: false, message: 'No payment schedule to rebalance. Set up milestones first.' });
 
-            const isPaid = s => String(s.status).toLowerCase() === 'paid';
-            const paid = schedules.filter(isPaid);
-            const pending = schedules.filter(s => !isPaid(s));
-            const paidSum = paid.reduce((s, x) => s + (parseFloat(x.expected_amount) || 0), 0);
-            const remaining = Math.round((total - paidSum) * 100) / 100;
+        const isPaid = s => String(s.status).toLowerCase() === 'paid';
+        const paid = schedules.filter(isPaid);
+        const pending = schedules.filter(s => !isPaid(s));
+        const paidSum = paid.reduce((s, x) => s + (parseFloat(x.expected_amount) || 0), 0);
+        const remaining = Math.round((total - paidSum) * 100) / 100;
 
-            if (remaining < -0.01) {
-                return res.status(400).json({ success: false, message: `Paid milestones (R${paidSum.toFixed(2)}) already exceed the booking total (R${total.toFixed(2)}). Record a refund or adjust the total instead.` });
+        if (remaining < -0.01) {
+            return res.status(400).json({ success: false, message: `Paid milestones (R${paidSum.toFixed(2)}) already exceed the booking total (R${total.toFixed(2)}). Record a refund or adjust the total instead.` });
+        }
+        if (pending.length === 0) {
+            if (Math.abs(remaining) <= 0.01) return res.json({ success: true, message: 'Schedule already matches the booking total.' });
+            return res.status(400).json({ success: false, message: 'All milestones are already paid. Edit the booking total to reconcile.' });
+        }
+
+        const pendSum = pending.reduce((s, x) => s + (parseFloat(x.expected_amount) || 0), 0);
+        const rounded = pending.map(s => {
+            const prop = pendSum > 0 ? (parseFloat(s.expected_amount) || 0) / pendSum : 1 / pending.length;
+            return Math.round(remaining * prop * 100) / 100;
+        });
+        const drift = Math.round((remaining - rounded.reduce((a, b) => a + b, 0)) * 100) / 100;
+        rounded[rounded.length - 1] = Math.max(0, Math.round((rounded[rounded.length - 1] + drift) * 100) / 100);
+        const newAmounts = pending.map((s, i) => ({ id: s.id, amount: rounded[i] }));
+
+        const outcome = await withDbTransaction(async () => {
+            try {
+                await dbRun("BEGIN IMMEDIATE");
+            } catch (beginErr) {
+                console.error('[Rebalance] BEGIN IMMEDIATE failed:', beginErr.message);
+                return { status: 500, body: { success: false, message: 'Database busy. Please retry.' } };
             }
-            if (pending.length === 0) {
-                if (Math.abs(remaining) <= 0.01) return res.json({ success: true, message: 'Schedule already matches the booking total.' });
-                return res.status(400).json({ success: false, message: 'All milestones are already paid. Edit the booking total to reconcile.' });
+            try {
+                for (const u of newAmounts) {
+                    await dbRun("UPDATE payment_schedules SET expected_amount = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?", [u.amount, u.id]);
+                }
+                await dbRun(`INSERT INTO audit_log (table_name, record_id, action, changed_by, changes_json) VALUES ('payment_schedules', ?, 'REBALANCE_SCHEDULE', ?, ?)`,
+                    [bookingId, req.session.adminId || req.session.username || 'admin', JSON.stringify({ total, paidSum, remaining, milestones: newAmounts })]);
+                await dbRun("COMMIT");
+                return { ok: true };
+            } catch (txErr) {
+                await dbRun("ROLLBACK").catch(() => {});
+                console.error('[Rebalance] Failed — rolled back, previous amounts kept:', txErr.message);
+                return { status: 500, body: { success: false, message: txErr.message } };
             }
+        });
 
-            // Proportional split of the remaining amount across pending milestones; the last row
-            // absorbs the rounding drift so the sum is exact.
-            const pendSum = pending.reduce((s, x) => s + (parseFloat(x.expected_amount) || 0), 0);
-            const rounded = pending.map(s => {
-                const prop = pendSum > 0 ? (parseFloat(s.expected_amount) || 0) / pendSum : 1 / pending.length;
-                return Math.round(remaining * prop * 100) / 100;
-            });
-            const drift = Math.round((remaining - rounded.reduce((a, b) => a + b, 0)) * 100) / 100;
-            rounded[rounded.length - 1] = Math.max(0, Math.round((rounded[rounded.length - 1] + drift) * 100) / 100);
-            const newAmounts = pending.map((s, i) => ({ id: s.id, amount: rounded[i] }));
+        if (!outcome.ok) return res.status(outcome.status).json(outcome.body);
 
-            db.serialize(() => {
-                const stmt = prepareUpdatePaymentScheduleAmount();
-                let upErr = null;
-                newAmounts.forEach(u => stmt.run([u.amount, u.id], e => { if (e) upErr = e; }));
-                stmt.finalize((finErr) => {
-                    if (upErr || finErr) return res.status(500).json({ success: false, message: (upErr || finErr).message });
-
-                    db.run(`INSERT INTO audit_log (table_name, record_id, action, changed_by, changes_json) VALUES ('payment_schedules', ?, 'REBALANCE_SCHEDULE', ?, ?)`,
-                        [bookingId, req.session.adminId || req.session.username || 'admin', JSON.stringify({ total, paidSum, remaining, milestones: newAmounts })], () => {});
-
-                    updateBookingMilestones(bookingId, () => {
-                        getActivePaymentSchedules(bookingId, (e2, rows) => {
-                            const scheduled_total = (rows || []).reduce((s, x) => s + (parseFloat(x.expected_amount) || 0), 0);
-                            res.json({ success: true, message: 'Schedule rebalanced to the booking total.', schedules: rows || [], scheduled_total, total_amount: total });
-                        });
-                    });
-                });
+        updateBookingMilestones(bookingId, () => {
+            getActivePaymentSchedules(bookingId, (e2, rows) => {
+                const scheduled_total = (rows || []).reduce((s, x) => s + (parseFloat(x.expected_amount) || 0), 0);
+                res.json({ success: true, message: 'Schedule rebalanced to the booking total.', schedules: rows || [], scheduled_total, total_amount: total });
             });
         });
-    });
+    } catch (e) {
+        console.error('[Rebalance] Unexpected error:', e.message);
+        res.status(500).json({ success: false, message: 'Server error rebalancing schedule.' });
+    }
 });
 
 // Phase 5 (HOUSEKEEPING-NOTES.md): BOOKING_DELETE_PURGE/BOOKING_DELETE_UNLINK moved into
@@ -3137,10 +3189,11 @@ router.post('/api/admin/bookings/:id/cancel', requireAdmin, requirePermission('b
  * POST /api/admin/bookings/:id/complete
  * Mark a CONFIRMED booking as COMPLETED and notify the client.
  */
-router.post('/api/admin/bookings/:id/complete', requireAdmin, requirePermission('bookings.approve'), (req, res) => {
+router.post('/api/admin/bookings/:id/complete', requireAdmin, requirePermission('bookings.approve'), async (req, res) => {
     const bookingId = req.params.id;
-    getBookingById(bookingId, (err, booking) => {
-        if (err || !booking) return res.status(404).json({ success: false, message: 'Booking not found.' });
+    try {
+        const booking = await getBookingByIdAsync(bookingId);
+        if (!booking) return res.status(404).json({ success: false, message: 'Booking not found.' });
         if (booking.status !== 'CONFIRMED') {
             return res.status(400).json({ success: false, message: `Only CONFIRMED bookings can be marked complete (current: ${booking.status}).` });
         }
@@ -3153,35 +3206,57 @@ router.post('/api/admin/bookings/:id/complete', requireAdmin, requirePermission(
                 amount_outstanding: outstanding
             });
         }
-        markBookingCompletedManual(bookingId, async function(upErr) {
-            if (upErr) return res.status(500).json({ success: false, error: upErr.message });
-            db.run(
-                `INSERT INTO audit_log (table_name, record_id, action, old_values, new_values, changed_by, change_timestamp)
-                 VALUES ('bookings', ?, 'COMPLETE', ?, ?, ?, CURRENT_TIMESTAMP)`,
-                [bookingId,
-                 JSON.stringify({ status: booking.status }),
-                 JSON.stringify({ status: 'COMPLETED', forced: force || false }),
-                 req.session.adminId || 'admin'],
-                (aErr) => { if (aErr) console.error('[Audit] Completion log failed:', aErr.message); }
-            );
-            booking.name  = booking.client_name  || booking.name;
-            booking.email = booking.client_email || booking.email;
-            sendBookingCompletedEmail(booking).catch(e => console.error('Completed email failed:', e.message));
-            // Parity with applyStatusChange's COMPLETED branch and the S6 auto-complete sweep
-            // (lib/background-clerk.js) — this dedicated route was missing both, so a booking
-            // completed via the admin's "Mark Complete" button never had its invoice auto-marked
-            // paid, and the admin never got the completion summary email.
-            markInvoicePaidOnStatusComplete(bookingId);
-            sendAdminCompletionSummaryEmail(booking).catch(e => console.error('Admin completion summary failed:', e.message));
-            // Advance linked event to 'completed' status
-            if (booking.event_id) {
-                advanceEventToCompleted(booking.event_id,
-                    (evErr) => { if (evErr) console.error('[Complete] Event status advance failed:', evErr.message); }
-                );
+
+        const outcome = await withDbTransaction(async () => {
+            try {
+                await dbRun("BEGIN IMMEDIATE");
+            } catch (beginErr) {
+                console.error('[Complete] BEGIN IMMEDIATE failed:', beginErr.message);
+                return { status: 500, body: { success: false, message: 'Database busy. Please retry.' } };
             }
-            res.json({ success: true, message: 'Booking marked as completed and client notified.' });
+            try {
+                // Guard inside the lock: a concurrent action (auto-complete cron, cancel) could have
+                // changed the status between the read above and this write.
+                const fresh = await dbGet('SELECT status FROM bookings WHERE id = ?', [bookingId]);
+                if (!fresh || fresh.status !== 'CONFIRMED') {
+                    await dbRun("ROLLBACK").catch(() => {});
+                    return { status: 409, body: { success: false, message: 'Booking status changed concurrently. Please refresh and try again.' } };
+                }
+                await dbRun("UPDATE bookings SET status = 'COMPLETED', completed_at = CURRENT_TIMESTAMP WHERE id = ?", [bookingId]);
+                await dbRun(
+                    `INSERT INTO audit_log (table_name, record_id, action, old_values, new_values, changed_by, change_timestamp)
+                     VALUES ('bookings', ?, 'COMPLETE', ?, ?, ?, CURRENT_TIMESTAMP)`,
+                    [bookingId,
+                     JSON.stringify({ status: booking.status }),
+                     JSON.stringify({ status: 'COMPLETED', forced: force || false }),
+                     req.session.adminId || 'admin']);
+                await dbRun("COMMIT");
+                return { ok: true };
+            } catch (txErr) {
+                await dbRun("ROLLBACK").catch(() => {});
+                console.error('[Complete] Failed — rolled back:', txErr.message);
+                return { status: 500, body: { success: false, message: txErr.message } };
+            }
         });
-    });
+
+        if (!outcome.ok) return res.status(outcome.status).json(outcome.body);
+
+        // ---- Side effects, after the commit ----
+        booking.name  = booking.client_name  || booking.name;
+        booking.email = booking.client_email || booking.email;
+        sendBookingCompletedEmail(booking).catch(e => console.error('Completed email failed:', e.message));
+        markInvoicePaidOnStatusComplete(bookingId);
+        sendAdminCompletionSummaryEmail(booking).catch(e => console.error('Admin completion summary failed:', e.message));
+        if (booking.event_id) {
+            advanceEventToCompleted(booking.event_id,
+                (evErr) => { if (evErr) console.error('[Complete] Event status advance failed:', evErr.message); }
+            );
+        }
+        res.json({ success: true, message: 'Booking marked as completed and client notified.' });
+    } catch (e) {
+        console.error('[Complete] Unexpected error:', e.message);
+        res.status(500).json({ success: false, message: 'Server error completing booking.' });
+    }
 });
 
 /**
@@ -3241,6 +3316,9 @@ router.put('/api/admin/bookings/:id/refund', requireAdmin, requirePermission('pa
 
         // receivedAmountSql: payments minus refunds / chargebacks, and NO manual adjustments - an adjustment changes what is owed, not what
         // was paid, and counting it here inflated amount_paid after a cancellation refund.
+        // This recalculation MUST succeed: a silent failure leaves amount_paid/amount_outstanding
+        // stale while the refund transaction is already committed, creating a ledger drift the
+        // admin cannot see without running a manual reconcile.
         await dbRun(`UPDATE bookings SET
                 amount_paid = MAX(0, (
                     SELECT COALESCE(SUM(${receivedAmountSql('t')}), 0)
@@ -3252,8 +3330,7 @@ router.put('/api/admin/bookings/:id/refund', requireAdmin, requirePermission('pa
                     FROM transactions t WHERE t.booking_id = bookings.id
                       AND t.is_duplicate = 0 AND (t.status = 'completed' OR t.status IS NULL)
                 )))
-                WHERE id = ?`, [bookingId]
-        ).catch(bErr => console.error('[Refund] Ledger recalculation failed:', bErr.message));
+                WHERE id = ?`, [bookingId]);
 
         db.run(`INSERT OR IGNORE INTO audit_log (table_name, record_id, action, new_values) VALUES ('cancellations', ?, 'REFUND_ISSUED', ?)`,
             [bookingId, JSON.stringify({ refund_amount: amt, refund_reference, cumulative_refund: cumulativeRefund })]);
