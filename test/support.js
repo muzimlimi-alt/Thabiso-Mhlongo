@@ -130,11 +130,14 @@ async function start() {
         try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {}
     }
     // Fresh throwaway DB from the current schema+data.
+    // OneDrive can silently corrupt fs.copyFileSync when both source and destination are inside the
+    // synced folder (the copied file has the right size but is not a valid SQLite DB). A buffered
+    // read-then-write avoids the OneDrive filesystem hook that causes this.
     for (const suffix of ['', '-wal', '-shm']) {
         const src = path.join(ROOT, 'database.sqlite' + suffix);
         if (fs.existsSync(src)) {
             try {
-                fs.copyFileSync(src, TEST_DB + suffix);
+                fs.writeFileSync(TEST_DB + suffix, fs.readFileSync(src));
             } catch (e) {
                 if (suffix === '') throw e;
                 // Ignore lock failures on WAL/SHM helper files
