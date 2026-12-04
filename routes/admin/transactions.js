@@ -168,91 +168,123 @@ router.post('/api/admin/transactions/manual', requireAdmin, requirePermission('p
                         }
                     })();
                 } else if (transaction_type === 'refund') {
-                    getBookingById(booking_id, async (bookErr, row) => {
-                        if (bookErr || !row) {
-                            return res.json({ success: true, transaction_id: txId, message: 'Transaction logged but booking not found.' });
-                        }
-                        // FIN-4: recompute outstanding as (total - new paid), NOT additively — the old
-                        // `amount_outstanding + amt` could push outstanding above total_amount (e.g. a
-                        // refund larger than amount_paid) and never re-derived payment_status, leaving a
-                        // refunded booking still marked PAID.
-                        const total = parseFloat(row.total_amount) || parseFloat((row.quote_amount || '0').replace(/[^0-9.]/g, '')) || 0;
-                        const newPaid = Math.max(0, (parseFloat(row.amount_paid) || 0) - parseFloat(amt));
-                        const outstanding = Math.max(0, total - newPaid);
-                        // Covers the first live schedule row, not a flat 50% of total — correct
-                        // for a client-selected 3-way plan too.
-                        const payment_status = await deriveManualPaymentStatus(booking_id, total, newPaid);
-                        updateBookingLedgerAfterManualRefund(
-                            newPaid, outstanding, payment_status, booking_id, (upErr) => {
-                                if (upErr) {
-                                    console.error('[Manual Transaction] Refund booking update failed:', upErr.message);
-                                    return res.json({ success: true, transaction_id: txId, message: 'Transaction logged but booking update failed.' });
+                    (async () => {
+                        try {
+                            const outcome = await withDbTransaction(async () => {
+                                try { await dbRun('BEGIN IMMEDIATE'); } catch (e) { return { busy: true }; }
+                                try {
+                                    const row = await getBookingByIdAsync(booking_id);
+                                    if (!row) { await dbRun('ROLLBACK').catch(() => {}); return { notFound: true }; }
+
+                                    const total = parseFloat(row.total_amount) || parseFloat((row.quote_amount || '0').replace(/[^0-9.]/g, '')) || 0;
+                                    const newPaid = Math.max(0, (parseFloat(row.amount_paid) || 0) - parseFloat(amt));
+                                    const outstanding = Math.max(0, total - newPaid);
+                                    const payment_status = await deriveManualPaymentStatus(booking_id, total, newPaid);
+
+                                    await dbRun(
+                                        `UPDATE bookings SET amount_paid = ?, amount_outstanding = ?, payment_status = ? WHERE id = ?`,
+                                        [newPaid, outstanding, payment_status, booking_id]);
+
+                                    await dbRun('COMMIT');
+                                    return { ok: true, row, newPaid, outstanding, payment_status };
+                                } catch (e) {
+                                    await dbRun('ROLLBACK').catch(() => {});
+                                    return { error: e };
                                 }
+                            });
+
+                            if (outcome.busy) return res.json({ success: true, transaction_id: txId, message: 'Transaction logged but database was busy — booking not updated.' });
+                            if (outcome.notFound) return res.json({ success: true, transaction_id: txId, message: 'Transaction logged but booking not found.' });
+                            if (outcome.error) {
+                                console.error('[Manual Transaction] Refund booking update failed:', outcome.error.message);
+                                return res.json({ success: true, transaction_id: txId, message: 'Transaction logged but booking update failed.' });
+                            }
+
+                            const { newPaid, outstanding, payment_status } = outcome;
+
+                            updateBookingMilestones(booking_id, (psErr) => {
+                                if (psErr) console.error('[Manual Transaction] Milestone update failed:', psErr.message);
+                            });
+                            db.run(`INSERT INTO audit_log (table_name, record_id, action, new_values, changed_by, change_timestamp)
+                                    VALUES ('bookings', ?, 'REFUND', ?, ?, CURRENT_TIMESTAMP)`,
+                                [booking_id, JSON.stringify({ amount_paid: newPaid, amount_outstanding: outstanding, payment_status }), adminUser],
+                                (aErr) => { if (aErr) console.error('[Audit] Manual refund log failed:', aErr.message); });
+                            res.json({ success: true, transaction_id: txId, message: 'Refund recorded and booking updated.' });
+                        } catch (e) {
+                            console.error('[Manual Transaction] Refund unexpected error:', e.message);
+                            res.json({ success: true, transaction_id: txId, message: 'Transaction logged but booking update failed.' });
+                        }
+                    })();
+                } else if (transaction_type === 'adjustment') {
+                    (async () => {
+                        try {
+                            const outcome = await withDbTransaction(async () => {
+                                try { await dbRun('BEGIN IMMEDIATE'); } catch (e) { return { busy: true }; }
+                                try {
+                                    const row = await getBookingByIdAsync(booking_id);
+                                    if (!row) { await dbRun('ROLLBACK').catch(() => {}); return { notFound: true }; }
+
+                                    const total = parseFloat(row.total_amount) || 0;
+                                    const newTotal = direction === 'credit' ? Math.max(0, total - parseFloat(amt)) : total + parseFloat(amt);
+                                    const paid = parseFloat(row.amount_paid) || 0;
+                                    const outstanding = Math.max(0, newTotal - paid);
+                                    const payment_status = await deriveManualPaymentStatus(booking_id, newTotal, paid);
+                                    const newStatus = deriveBookingStatusAfterPayment(row.status, payment_status);
+
+                                    await dbRun(
+                                        `UPDATE bookings SET
+                                            payment_status = ?, total_amount = ?, amount_outstanding = ?,
+                                            status = ?,
+                                            confirmed_at = CASE WHEN ? = 'PAID' AND confirmed_at IS NULL THEN CURRENT_TIMESTAMP ELSE confirmed_at END
+                                         WHERE id = ?`,
+                                        [payment_status, newTotal, outstanding, newStatus, payment_status, booking_id]);
+
+                                    await dbRun('COMMIT');
+                                    return { ok: true, row, total, newTotal, paid, outstanding, payment_status, newStatus };
+                                } catch (e) {
+                                    await dbRun('ROLLBACK').catch(() => {});
+                                    return { error: e };
+                                }
+                            });
+
+                            if (outcome.busy) return res.json({ success: true, transaction_id: txId, message: 'Transaction logged but database was busy — booking not updated.' });
+                            if (outcome.notFound) return res.json({ success: true, transaction_id: txId, message: 'Transaction logged but booking not found.' });
+                            if (outcome.error) {
+                                console.error('[Manual Transaction] Booking update failed:', outcome.error.message);
+                                return res.json({ success: true, transaction_id: txId, message: 'Transaction logged but booking update failed.' });
+                            }
+
+                            const { total, newTotal, outstanding, payment_status } = outcome;
+
+                            db.run(`INSERT INTO audit_log (table_name, record_id, action, new_values, changed_by, change_timestamp)
+                                    VALUES ('bookings', ?, 'ADJUSTMENT', ?, ?, CURRENT_TIMESTAMP)`,
+                                [booking_id, JSON.stringify({ total_amount: newTotal, payment_status, amount_outstanding: outstanding }), adminUser],
+                                (aErr) => { if (aErr) console.error('[Audit] Manual adjustment log failed:', aErr.message); });
+
+                            (async () => {
+                                await syncBookingToCalendar(booking_id);
+                                await rebalanceScheduleAfterAdjustment(booking_id, total, newTotal, adminUser);
                                 updateBookingMilestones(booking_id, (psErr) => {
                                     if (psErr) console.error('[Manual Transaction] Milestone update failed:', psErr.message);
                                 });
-                                db.run(`INSERT INTO audit_log (table_name, record_id, action, new_values, changed_by, change_timestamp)
-                                        VALUES ('bookings', ?, 'REFUND', ?, ?, CURRENT_TIMESTAMP)`,
-                                    [booking_id, JSON.stringify({ amount_paid: newPaid, amount_outstanding: outstanding, payment_status }), adminUser],
-                                    (aErr) => { if (aErr) console.error('[Audit] Manual refund log failed:', aErr.message); });
-                                res.json({ success: true, transaction_id: txId, message: 'Refund recorded and booking updated.' });
-                            });
-                    });
-                } else if (transaction_type === 'adjustment') {
-                    getBookingById(booking_id, async (bookErr, row) => {
-                        if (bookErr || !row) {
-                            console.error(`[Manual Transaction] Booking #${booking_id} not found:`, bookErr?.message);
-                            return res.json({ success: true, transaction_id: txId, message: 'Transaction logged but booking not found.' });
-                        }
-                        const total = parseFloat(row.total_amount) || 0;
-                        const newTotal = direction === 'credit' ? Math.max(0, total - parseFloat(amt)) : total + parseFloat(amt);
-                        const paid = parseFloat(row.amount_paid) || 0;
-                        const outstanding = Math.max(0, newTotal - paid);
 
-                        const payment_status = await deriveManualPaymentStatus(booking_id, newTotal, paid);
-
-                        const newStatus = deriveBookingStatusAfterPayment(row.status, payment_status);
-
-                        updateBookingLedgerAfterAdjustment(
-                            payment_status, newTotal, outstanding, newStatus, booking_id,
-                            (upErr) => {
-                                if (upErr) {
-                                    console.error('[Manual Transaction] Booking update failed:', upErr.message);
-                                    return res.json({ success: true, transaction_id: txId, message: 'Transaction logged but booking update failed.' });
-                                }
-
-                                // Log audit trails
-                                db.run(`INSERT INTO audit_log (table_name, record_id, action, new_values, changed_by, change_timestamp)
-                                        VALUES ('bookings', ?, 'ADJUSTMENT', ?, ?, CURRENT_TIMESTAMP)`,
-                                    [booking_id, JSON.stringify({ total_amount: newTotal, payment_status, amount_outstanding: outstanding }), adminUser],
-                                    (aErr) => { if (aErr) console.error('[Audit] Manual adjustment log failed:', aErr.message); });
-
-                                (async () => {
-                                    await syncBookingToCalendar(booking_id);
-                                    // The payment schedule follows the new total (only if it added up to the old one), BEFORE the milestones are
-                                    // re-aligned with what has been paid and before the invoice is rebuilt, so the invoice's schedule agrees with its total.
-                                    await rebalanceScheduleAfterAdjustment(booking_id, total, newTotal, adminUser);
-                                    updateBookingMilestones(booking_id, (psErr) => {
-                                        if (psErr) console.error('[Manual Transaction] Milestone update failed:', psErr.message);
-                                    });
-
-                                    // Void and regenerate invoice if one exists that is not paid/void. The rebuilt invoice carries this
-                                    // adjustment (and any logged since the quotation was issued) - lib/booking-adjustments.js.
-                                    getOpenInvoiceIdForAdjustmentRegen(booking_id, async (invErr, invRow) => {
-                                        if (!invErr && invRow) {
-                                            try {
-                                                await generateInvoice(booking_id);
-                                            } catch (e) {
-                                                console.error('[Manual Transaction] Auto-regeneration of invoice failed:', e.message);
-                                            }
+                                getOpenInvoiceIdForAdjustmentRegen(booking_id, async (invErr, invRow) => {
+                                    if (!invErr && invRow) {
+                                        try {
+                                            await generateInvoice(booking_id);
+                                        } catch (e) {
+                                            console.error('[Manual Transaction] Auto-regeneration of invoice failed:', e.message);
                                         }
-                                    });
-                                })();
+                                    }
+                                });
+                            })();
 
-                                res.json({ success: true, transaction_id: txId, message: 'Transaction logged and booking total adjusted.' });
-                            }
-                        );
-                    });
+                            res.json({ success: true, transaction_id: txId, message: 'Transaction logged and booking total adjusted.' });
+                        } catch (e) {
+                            console.error('[Manual Transaction] Adjustment unexpected error:', e.message);
+                            res.json({ success: true, transaction_id: txId, message: 'Transaction logged but booking update failed.' });
+                        }
+                    })();
                 } else {
                     res.json({ success: true, transaction_id: txId, message: 'Transaction logged.' });
                 }
