@@ -195,7 +195,7 @@ router.put('/api/admin/direct-emails/:id', requireAdmin, requireRoleForInquiryEm
 });
 
 // Delete draft or cancel scheduled email
-router.delete('/api/admin/direct-emails/:id', requireAdmin, (req, res) => {
+router.delete('/api/admin/direct-emails/:id', requireAdmin, requireRoleForInquiryEmail, (req, res) => {
     const { id } = req.params;
     const jobKey = `direct_${id}`;
     if (scheduledJobs[jobKey]) {
