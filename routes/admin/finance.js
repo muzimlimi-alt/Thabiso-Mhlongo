@@ -43,13 +43,14 @@ router.get('/api/admin/finance/export', exportRateLimiter, requireAdmin, require
         const headers = ["Booking ID", "Client Name", "Email", "Date", "Event Type", "Total Amount", "Amount Paid", "Outstanding", "Payment Status", "Invoice Number", "Amount Basis"];
         let csv = headers.join(",") + "\n";
 
+        const esc = (v) => '"' + String(v || '').replace(/"/g, '""') + '"';
         rows.forEach(row => {
             const rowData = [
                 row.booking_id,
-                `"${row.client_name}"`,
-                row.email,
+                esc(row.client_name),
+                esc(row.email),
                 row.date,
-                `"${row.event_type}"`,
+                esc(row.event_type),
                 row.total_amount || 0,
                 row.amount_paid || 0,
                 row.amount_outstanding || 0,
@@ -72,13 +73,11 @@ router.get('/api/admin/finance/export', exportRateLimiter, requireAdmin, require
 router.get('/api/admin/finance/pl', requireAdmin, requirePermission('finance.view'), (req, res) => {
     const { period = 'month', date_from, date_to } = req.query;
     const groupFormat = period === 'year' ? '%Y' : (period === 'week' ? '%Y-W%W' : '%Y-%m');
-    const fromFilter = date_from ? `AND date >= ${db.prepare ? '?' : JSON.stringify(date_from)}` : '';
-    const toFilter   = date_to   ? `AND date <= ${db.prepare ? '?' : JSON.stringify(date_to)}`   : '';
     const revenueParams = []; const expenseParams = [];
     // Revenue = money received MINUS refunds and chargebacks (they leave the account: the repository sums them with receivedAmountSql). Left out
     // altogether: a manual adjustment (a credit / debit changes what is owed, it is not money) and a payment flagged as a duplicate.
     let revWhere = `WHERE ${revenueRowsSql('t')} AND COALESCE(t.transaction_type, '') <> 'adjustment'`;
-    let expWhere = 'WHERE 1=1';
+    let expWhere = 'WHERE e.deleted_at IS NULL';
     if (date_from) { revWhere += ' AND t.transaction_date >= ?'; revenueParams.push(date_from); expWhere += ' AND e.expense_date >= ?'; expenseParams.push(date_from); }
     if (date_to)   { revWhere += ' AND t.transaction_date <= ?'; revenueParams.push(date_to);   expWhere += ' AND e.expense_date <= ?'; expenseParams.push(date_to);   }
 

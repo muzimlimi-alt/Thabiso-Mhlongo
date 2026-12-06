@@ -36,7 +36,7 @@ router.get('/api/admin/reconciliation', requireAdmin, requirePermission('payment
             CASE WHEN ${AGREED} THEN COALESCE(b.amount_outstanding, 0) ELSE 0 END AS outstanding,
             CASE WHEN ${AGREED} THEN 'quoted' ELSE 'none' END AS amount_basis,
 
-            -- Online gateway transactions (PayFast + Ozow, non-duplicate)
+            -- Online gateway transactions (PayFast + Ozow, non-duplicate); aliased payfast_total for frontend compat
             COALESCE(SUM(CASE WHEN t.source IN ('payfast','ozow') AND COALESCE(t.is_duplicate, 0) = 0 THEN (CASE WHEN t.transaction_type = 'refund' THEN -t.amount WHEN t.transaction_type = 'adjustment' THEN 0 ELSE t.amount END) ELSE 0 END), 0) AS payfast_total,
             -- Manual transactions (non-duplicate)
             COALESCE(SUM(CASE WHEN t.source = 'manual' AND COALESCE(t.is_duplicate, 0) = 0 THEN (CASE WHEN t.transaction_type = 'refund' THEN -t.amount WHEN t.transaction_type = 'adjustment' THEN 0 ELSE t.amount END) ELSE 0 END), 0) AS manual_total,
@@ -47,9 +47,9 @@ router.get('/api/admin/reconciliation', requireAdmin, requirePermission('payment
             COALESCE(SUM(CASE WHEN COALESCE(t.is_duplicate, 0) = 0 THEN (CASE WHEN t.transaction_type = 'refund' THEN -t.amount WHEN t.transaction_type = 'adjustment' THEN 0 ELSE t.amount END) ELSE 0 END), 0) AS effective_received,
 
             -- Warning flags
-            -- 'duplicate': both payfast and manual entries exist for same booking
+            -- 'duplicate': both gateway (payfast/ozow) and manual entries exist for same booking
             CASE
-                WHEN SUM(CASE WHEN t.source = 'payfast' THEN 1 ELSE 0 END) > 0
+                WHEN SUM(CASE WHEN t.source IN ('payfast','ozow') THEN 1 ELSE 0 END) > 0
                  AND SUM(CASE WHEN t.source = 'manual'  THEN 1 ELSE 0 END) > 0
                 THEN 1 ELSE 0
             END AS has_both_sources,
@@ -155,7 +155,7 @@ router.get('/api/admin/reconciliation/export/csv', requireAdmin, requirePermissi
             COALESCE(SUM(CASE WHEN COALESCE(t.is_duplicate,0)=0 THEN ${RECEIVED} ELSE 0 END),0) AS effective_received,
             CASE WHEN ${AGREED} THEN COALESCE(b.amount_outstanding,0) ELSE 0 END AS outstanding,
             CASE
-                WHEN SUM(CASE WHEN t.source='payfast' THEN 1 ELSE 0 END)>0
+                WHEN SUM(CASE WHEN t.source IN ('payfast','ozow') THEN 1 ELSE 0 END)>0
                  AND SUM(CASE WHEN t.source='manual'  THEN 1 ELSE 0 END)>0 THEN 'YES' ELSE 'NO'
             END AS dual_source_warning,
             CASE

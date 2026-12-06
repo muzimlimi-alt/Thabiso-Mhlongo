@@ -511,7 +511,7 @@ function countPaymentLogsForIds(bookingPh, bookingIds) {
 // the original inline `new Promise(resolve => ...)` exactly: never rejects, resolves [] on error.
 function getExpensesForBookingEmail(bookingId) {
     return new Promise(resolve => {
-        db.all("SELECT description, amount FROM expenses WHERE booking_id = ? ORDER BY created_at ASC",
+        db.all("SELECT description, amount FROM expenses WHERE booking_id = ? AND deleted_at IS NULL ORDER BY created_at ASC",
             [bookingId], (e, rows) => resolve(e ? [] : (rows || [])));
     });
 }
@@ -564,7 +564,7 @@ function getExpenseTrend(callback) {
         `
         SELECT strftime('%Y-%m', expense_date) AS month, SUM(amount) AS total_expenses
         FROM expenses
-        WHERE expense_date >= DATE('now', '-12 months')
+        WHERE deleted_at IS NULL AND expense_date >= DATE('now', '-12 months')
         GROUP BY month
         ORDER BY month ASC
     `,
