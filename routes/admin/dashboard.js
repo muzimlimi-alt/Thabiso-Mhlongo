@@ -2,6 +2,7 @@ const express = require('express');
 const db = require('../../database');
 const { requireAdmin } = require('../../middleware/auth');
 const { requirePermission } = require('../../middleware/rbac');
+const { getEffectivePermissions } = require('../../lib/rbac-engine');
 const { getSettingVal, upsertSetting } = require('../../database/repositories/settings.repository');
 const router = express.Router();
 
@@ -9,7 +10,7 @@ const router = express.Router();
 // getSettingVal(key) — helper to retrieve a setting value dynamically — now lives in
 // database/repositories/settings.repository.js (Phase 4, HOUSEKEEPING-NOTES.md).
 
-router.get('/api/admin/dashboard/social_kpis', requireAdmin, (req, res) => {
+router.get('/api/admin/dashboard/social_kpis', requireAdmin, requirePermission('dashboard.view'), (req, res) => {
     db.all("SELECT * FROM social_kpi_stats ORDER BY id ASC", [], async (err, rows) => {
         if (err) return res.status(500).json({ error: err.message });
         
@@ -121,19 +122,23 @@ router.get('/api/admin/dashboard/social_kpis', requireAdmin, (req, res) => {
             updatedRows.push(row);
         }
 
-        const credentials = {
-            youtube_api_key: await getSettingVal('youtube_api_key') || '',
-            youtube_channel_id: await getSettingVal('youtube_channel_id') || '',
-            facebook_page_access_token: await getSettingVal('facebook_page_access_token') || '',
-            facebook_page_id: await getSettingVal('facebook_page_id') || '',
-            instagram_access_token: await getSettingVal('instagram_access_token') || '',
-            instagram_user_id: await getSettingVal('instagram_user_id') || '',
-            twitter_bearer_token: await getSettingVal('twitter_bearer_token') || '',
-            twitter_username: await getSettingVal('twitter_username') || '',
-            tiktok_access_token: await getSettingVal('tiktok_access_token') || ''
-        };
+        const perms = await getEffectivePermissions(req.session.adminId, req.session.role);
+        let credentials = null;
+        if (perms.has('settings.manage')) {
+            credentials = {
+                youtube_api_key: await getSettingVal('youtube_api_key') || '',
+                youtube_channel_id: await getSettingVal('youtube_channel_id') || '',
+                facebook_page_access_token: await getSettingVal('facebook_page_access_token') || '',
+                facebook_page_id: await getSettingVal('facebook_page_id') || '',
+                instagram_access_token: await getSettingVal('instagram_access_token') || '',
+                instagram_user_id: await getSettingVal('instagram_user_id') || '',
+                twitter_bearer_token: await getSettingVal('twitter_bearer_token') || '',
+                twitter_username: await getSettingVal('twitter_username') || '',
+                tiktok_access_token: await getSettingVal('tiktok_access_token') || ''
+            };
+        }
 
-        res.json({ success: true, kpis: updatedRows, credentials: credentials });
+        res.json({ success: true, kpis: updatedRows, credentials });
     });
 });
 
