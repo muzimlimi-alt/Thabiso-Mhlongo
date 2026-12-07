@@ -1,6 +1,7 @@
 const express = require('express');
 const db = require('../../database');
 const { requireAdmin } = require('../../middleware/auth');
+const { requirePermission } = require('../../middleware/rbac');
 const { runPaymentReminderJob } = require('../../lib/payment-reminders');
 const router = express.Router();
 
@@ -8,7 +9,7 @@ const router = express.Router();
 // PAYMENT REMINDERS LOG ENDPOINTS
 // ========================================
 
-router.get('/api/admin/reminders', requireAdmin, (req, res) => {
+router.get('/api/admin/reminders', requireAdmin, requirePermission('finance.view'), (req, res) => {
     const limit = parseInt(req.query.limit) || 100;
     const booking_id = req.query.booking_id ? parseInt(req.query.booking_id) : null;
     let query = `
@@ -25,7 +26,7 @@ router.get('/api/admin/reminders', requireAdmin, (req, res) => {
     });
 });
 
-router.post('/api/admin/reminders/run', requireAdmin, async (req, res) => {
+router.post('/api/admin/reminders/run', requireAdmin, requirePermission('finance.manage'), async (req, res) => {
     try {
         const result = await runPaymentReminderJob();
         res.json({ success: true, sent: result.sent, skipped: result.skipped, errors: result.errors });

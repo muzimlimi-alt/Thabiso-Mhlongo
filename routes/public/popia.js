@@ -232,14 +232,27 @@ router.post('/api/public/compliance/request-forget', ipRateLimiter, mutateRateLi
     res.json({ success: true, message: 'Your data erasure request has been received and will be reviewed by our team.', reference_number: outcome.reference_number });
 });
 
-// 2. Data Portability (Export Request)
-router.post('/api/public/compliance/export-data', ipRateLimiter, (req, res) => {
-    const { email } = req.body;
-    if (!email) return res.status(400).json({ success: false, message: 'Email required.' });
+// 2. Data Portability (Export Request) — requires the same OTP verification as erasure
+// so an unauthenticated caller who merely knows an email cannot export someone else's data.
+router.post('/api/public/compliance/export-data', ipRateLimiter, mutateRateLimiter, async (req, res) => {
+    const email = typeof req.body?.email === 'string' ? req.body.email.trim() : '';
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        return res.status(400).json({ success: false, message: 'A valid email address is required.' });
+    }
+    const otpCode = typeof req.body?.otp_code === 'string' ? req.body.otp_code.trim() : '';
+    const verify = await verifyPopiaOtp(email, otpCode, { consume: true });
+    if (!verify.ok) return res.status(400).json({ success: false, message: verify.message });
 
     const dataExport = {};
     
-    db.all("SELECT * FROM bookings WHERE LOWER(email) = LOWER(?)", [email], (err, bookings) => {
+    db.all(`SELECT id, name, company, email, cell, event_name, date,
+                   event_start_time, performance_duration, event_location,
+                   venue_address, city, country, venue_type, event_type,
+                   audience_size, budget_range, message, status,
+                   created_at, payment_status, total_amount, amount_paid,
+                   amount_outstanding, quoted_at, accepted_at, confirmed_at,
+                   completed_at, cancelled_at
+            FROM bookings WHERE LOWER(email) = LOWER(?)`, [email], (err, bookings) => {
         if (err) console.error('[POPIA] export-data bookings query failed:', err.message);
         dataExport.bookings = bookings || [];
         getInquiriesForEmail(email, (err, inquiries) => {
