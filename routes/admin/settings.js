@@ -196,7 +196,7 @@ function normaliseMinInstallmentAmount(raw) {
     return String(Math.round(n * 100) / 100);
 }
 
-router.put('/api/admin/policies', requireAdmin, (req, res) => {
+router.put('/api/admin/policies', requireAdmin, requirePermission('settings.manage'), (req, res) => {
     const { policies } = req.body;
     if (!policies || typeof policies !== 'object') return res.status(400).json({ error: 'policies object required.' });
     // Copied so the per-key normalisation below never mutates the parsed request body.
