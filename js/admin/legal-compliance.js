@@ -50,6 +50,7 @@
                 case 'lcPanelPrivacy': lcInitEditor('privacy_policy'); break;
                 case 'lcPanelTerms': lcInitEditor('terms_of_use'); break;
                 case 'lcPanelCookie': lcInitEditor('cookie_policy'); break;
+                case 'lcPanelRefund': lcInitEditor('refund_policy'); break;
                 case 'lcPanelConsentAudit': loadConsentAudit(true); break;
                 case 'lcPanelContracts': loadLegalContracts(true); break;
                 case 'lcPanelVersionHistory': loadLegalVersionHistory(); break;
@@ -57,14 +58,11 @@
         });
 
         // ---- Document editors (Tabs 2/3/4) ----
-        // Legacy Quill editors for Privacy Policy and Cookie Policy (until they migrate to structured)
-        var LC_DOC = {
-            privacy_policy: { panel: 'lcPanelPrivacy', editor: 'legalPrivacyEditor', quill: 'lcPrivacyQuill', init: 'lcPrivacyQuillInit', status: 'lcPrivacyStatus', meta: 'lcPrivacyMeta', versions: 'lcPrivacyVersions', summary: 'lcPrivacyChangeSummary' },
-            cookie_policy:  { panel: 'lcPanelCookie',  editor: 'legalCookieEditor',  quill: 'lcCookieQuill',  init: 'lcCookieQuillInit',  status: 'lcCookieStatus',  meta: 'lcCookieMeta',  versions: 'lcCookieVersions',  summary: 'lcCookieChangeSummary' }
-        };
+        // Legacy Quill editors — empty now that all doc types use the structured workspace
+        var LC_DOC = {};
 
         // Structured document types use the new workspace
-        var SD_TYPES = { terms_of_use: true };
+        var SD_TYPES = { terms_of_use: true, privacy_policy: true, cookie_policy: true, refund_policy: true };
 
         function lcApplyEditorGating(cfg) {
             var admin = lcIsAdmin();
@@ -121,7 +119,32 @@
         }
 
         function sdPrefixFor(type) {
-            return type === 'terms_of_use' ? 'sdTerms' : 'sd' + type.replace(/_/g, '');
+            var map = { terms_of_use: 'sdTerms', privacy_policy: 'sdPrivacy', cookie_policy: 'sdCookie', refund_policy: 'sdRefund' };
+            return map[type] || 'sd' + type.replace(/_/g, '');
+        }
+        function sdStatusIdFor(type) {
+            var map = { terms_of_use: 'lcTermsStatus', privacy_policy: 'lcPrivacyStatus', cookie_policy: 'lcCookieStatus', refund_policy: 'lcRefundStatus' };
+            return map[type] || 'lcTermsStatus';
+        }
+        function sdMetaIdFor(type) {
+            var map = { terms_of_use: 'lcTermsMeta', privacy_policy: 'lcPrivacyMeta', cookie_policy: 'lcCookieMeta', refund_policy: 'lcRefundMeta' };
+            return map[type] || 'lcTermsMeta';
+        }
+        function sdVersionsIdFor(type) {
+            var map = { terms_of_use: 'lcTermsVersions', privacy_policy: 'lcPrivacyVersions', cookie_policy: 'lcCookieVersions', refund_policy: 'lcRefundVersions' };
+            return map[type] || 'lcTermsVersions';
+        }
+        function sdSummaryIdFor(type) {
+            var map = { terms_of_use: 'lcTermsChangeSummary', privacy_policy: 'lcPrivacyChangeSummary', cookie_policy: 'lcCookieChangeSummary', refund_policy: 'lcRefundChangeSummary' };
+            return map[type] || 'lcTermsChangeSummary';
+        }
+        function sdPanelIdFor(type) {
+            var map = { terms_of_use: 'lcPanelTerms', privacy_policy: 'lcPanelPrivacy', cookie_policy: 'lcPanelCookie', refund_policy: 'lcPanelRefund' };
+            return map[type] || 'lcPanelTerms';
+        }
+        function sdLabelFor(type) {
+            var map = { terms_of_use: 'Terms of Use', privacy_policy: 'Privacy Policy', cookie_policy: 'Cookie & Consent Policy', refund_policy: 'Refund & Cancellation Policy' };
+            return map[type] || type;
         }
 
         function sdRenderOutline(type) {
@@ -286,7 +309,8 @@
         window.sdSaveDraft = async function (type) {
             var st = sdGetState(type);
             sdSaveActiveToState(type);
-            var summary = (document.getElementById('lcTermsChangeSummary').value || '').substring(0, 500);
+            var summaryId = sdSummaryIdFor(type);
+            var summary = (document.getElementById(summaryId).value || '').substring(0, 500);
             try {
                 var r = await apiCall('/api/admin/legal/documents/' + type + '/draft', 'POST', {
                     sections_json: JSON.stringify(st.sections),
@@ -295,7 +319,7 @@
                 });
                 if (!r || !r.success) throw new Error((r && r.message) || 'save failed');
                 window.notificationService.showSuccess('Draft saved (version ' + r.version.version_number + ').');
-                document.getElementById('lcTermsChangeSummary').value = '';
+                document.getElementById(summaryId).value = '';
                 st.dirty = false;
                 sdLoadDocument(type);
             } catch (e) { window.notificationService.showError((e && e.message) || 'Could not save draft.'); }
@@ -324,7 +348,7 @@
             st.sections.forEach(function (s, i) {
                 html += sdRenderSectionPreview(s, String(i + 1));
             });
-            document.getElementById('lcPreviewModalTitle').textContent = 'Terms of Use — Preview';
+            document.getElementById('lcPreviewModalTitle').textContent = sdLabelFor(type) + ' — Preview';
             document.getElementById('lcPreviewModalBody').innerHTML = '<div class="sd-preview-body">' + html + '</div>';
             $('#lcPreviewModal').modal('show');
         };
@@ -394,14 +418,17 @@
                 var hint = document.getElementById(pfx + 'EmptyHint');
                 if (hint) hint.style.display = st.sections.length ? '' : '';
 
-                var statusEl = document.getElementById('lcTermsStatus');
+                var statusEl = document.getElementById(sdStatusIdFor(type));
                 var published = doc.status === 'published';
-                statusEl.textContent = published ? 'Published' : 'Draft';
-                statusEl.className = 'lc-doc-status ' + (published ? 'lc-doc-status--published' : 'lc-doc-status--draft');
-                document.getElementById('lcTermsMeta').textContent = 'Version ' + (doc.current_version_number || '-') +
+                if (statusEl) {
+                    statusEl.textContent = published ? 'Published' : 'Draft';
+                    statusEl.className = 'lc-doc-status ' + (published ? 'lc-doc-status--published' : 'lc-doc-status--draft');
+                }
+                var metaEl = document.getElementById(sdMetaIdFor(type));
+                if (metaEl) metaEl.textContent = 'Version ' + (doc.current_version_number || '-') +
                     (doc.last_published_by ? ' · by ' + doc.last_published_by : '') +
                     (doc.last_published_at ? ' · ' + formatDate(doc.last_published_at) : '');
-                lcRenderMiniVersions('lcTermsVersions', type, (doc.versions || []).slice(0, 5));
+                lcRenderMiniVersions(sdVersionsIdFor(type), type, (doc.versions || []).slice(0, 5));
                 sdRenderOutline(type);
 
                 if (st.sections.length) {
@@ -410,7 +437,7 @@
 
                 // RBAC gating
                 var admin = lcIsAdmin();
-                var panel = document.getElementById('lcPanelTerms');
+                var panel = document.getElementById(sdPanelIdFor(type));
                 if (panel) panel.querySelectorAll('button[onclick^="sdSaveDraft"], button[onclick^="sdPublishDocument"], button[onclick^="sdAddSection"], button[onclick^="sdAddChild"], button[onclick^="sdDeleteSection"]').forEach(function (b) { b.style.display = admin ? '' : 'none'; });
             } catch (e) { console.error('sdLoadDocument error:', e); window.notificationService.showError('Could not load document.'); }
         }

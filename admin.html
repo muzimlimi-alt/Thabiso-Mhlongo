@@ -4376,6 +4376,7 @@
                         <button class="atl-tab-btn" data-um-tab="lcPanelPrivacy" role="tab" aria-selected="false"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</button>
                         <button class="atl-tab-btn" data-um-tab="lcPanelTerms" role="tab" aria-selected="false"><i class="fa-solid fa-file-contract"></i> Terms of Use</button>
                         <button class="atl-tab-btn" data-um-tab="lcPanelCookie" role="tab" aria-selected="false"><i class="fa-solid fa-cookie-bite"></i> Cookie &amp; Consent</button>
+                        <button class="atl-tab-btn" data-um-tab="lcPanelRefund" role="tab" aria-selected="false"><i class="fa-solid fa-rotate-left"></i> Refund Policy</button>
                         <button class="atl-tab-btn" data-um-tab="lcPanelConsentAudit" role="tab" aria-selected="false"><i class="fa-solid fa-clipboard-check"></i> Consent Audit</button>
                         <button class="atl-tab-btn" data-um-tab="lcPanelBookingPolicies" role="tab" aria-selected="false"><i class="fa-solid fa-sliders"></i> Booking Policies</button>
                         <button class="atl-tab-btn" data-um-tab="lcPanelContracts" role="tab" aria-selected="false"><i class="fa-solid fa-file-signature"></i> Contract Registry</button>
@@ -4409,23 +4410,52 @@
                     <!-- Tab 2: Privacy Policy -->
                     <div id="lcPanelPrivacy" class="um-panel">
                         <div class="lc-panel-inner">
-                            <div class="lc-editor-grid">
-                                <div class="atl-card">
-                                    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
-                                        <div><h4 class="um-section-label" style="margin:0 0 4px 0;">Privacy Policy</h4><p class="um-section-desc" style="margin:0;" id="lcPrivacyMeta">-</p></div>
-                                        <span class="lc-doc-status lc-doc-status--draft" id="lcPrivacyStatus">-</span>
-                                    </div>
-                                    <div class="lc-quill-host"><div id="legalPrivacyEditor"></div></div>
-                                    <input type="text" id="lcPrivacyChangeSummary" class="atl-input" style="margin-top:14px;" placeholder="Brief description of changes…">
-                                    <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-                                        <button class="atl-btn atl-btn--ghost" onclick="saveLegalDraft('privacy_policy')"><i class="fa-solid fa-floppy-disk" style="margin-right:6px;"></i>Save as Draft</button>
-                                        <button class="atl-btn atl-btn--primary" onclick="publishLegalDocument('privacy_policy')"><i class="fa-solid fa-bullhorn" style="margin-right:6px;"></i>Publish Now</button>
-                                    </div>
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
+                                <div>
+                                    <h4 class="um-section-label" style="margin:0 0 4px 0;">Privacy Policy</h4>
+                                    <p class="um-section-desc" style="margin:0;" id="lcPrivacyMeta">-</p>
                                 </div>
-                                <div class="atl-card">
-                                    <h4 class="um-section-label" style="margin-bottom:12px;">Version History</h4>
-                                    <div id="lcPrivacyVersions"><p class="text-muted">Loading…</p></div>
-                                    <a href="#" onclick="lcActivateTab('lcPanelVersionHistory'); return false;" style="display:inline-block; margin-top:12px; color:var(--atl-amber); font-size:12px;">View Full History →</a>
+                                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                    <span class="lc-doc-status lc-doc-status--draft" id="lcPrivacyStatus">-</span>
+                                    <button class="atl-btn atl-btn--ghost" onclick="sdPreviewDocument('privacy_policy')"><i class="fa-solid fa-eye" style="margin-right:6px;"></i>Preview</button>
+                                    <button class="atl-btn atl-btn--ghost" onclick="sdSaveDraft('privacy_policy')"><i class="fa-solid fa-floppy-disk" style="margin-right:6px;"></i>Save Draft</button>
+                                    <button class="atl-btn atl-btn--primary" onclick="sdPublishDocument('privacy_policy')"><i class="fa-solid fa-bullhorn" style="margin-right:6px;"></i>Publish</button>
+                                </div>
+                            </div>
+                            <div class="sd-workspace">
+                                <div class="sd-outline atl-card">
+                                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                                        <h5 class="um-section-label" style="margin:0; font-size:12px;">Document Outline</h5>
+                                        <button class="um-btn um-btn--ghost um-btn--sm" onclick="sdAddSection('privacy_policy')" title="Add section"><i class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                    <div id="sdPrivacyOutline" class="sd-outline-tree"><p class="text-muted" style="font-size:12px;">Loading…</p></div>
+                                </div>
+                                <div class="sd-editor-area">
+                                    <div class="atl-card" id="sdPrivacySectionCard" style="display:none;">
+                                        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;">
+                                            <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                                                <span class="sd-section-number" id="sdPrivacySectionNum">1.</span>
+                                                <input type="text" id="sdPrivacySectionHeading" class="atl-input" placeholder="Section heading" maxlength="200" style="flex:1;">
+                                            </div>
+                                            <div style="display:flex; gap:6px; flex-shrink:0;">
+                                                <button class="um-btn um-btn--ghost um-btn--sm" onclick="sdAddChild('privacy_policy')" title="Add subsection"><i class="fa-solid fa-indent"></i></button>
+                                                <button class="um-btn um-btn--ghost um-btn--sm um-btn--danger" onclick="sdDeleteSection('privacy_policy')" title="Delete section"><i class="fa-solid fa-trash-can"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="lc-quill-host"><div id="sdPrivacySectionEditor"></div></div>
+                                    </div>
+                                    <div class="atl-card sd-empty-hint" id="sdPrivacyEmptyHint">
+                                        <div style="text-align:center; padding:40px 20px; color:var(--atl-muted);">
+                                            <i class="fa-solid fa-file-lines" style="font-size:28px; margin-bottom:12px; display:block; opacity:.4;"></i>
+                                            <p style="margin:0 0 6px; font-size:14px; color:var(--atl-ink-dim);">Select a section from the outline to begin editing.</p>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="lcPrivacyChangeSummary" class="atl-input" placeholder="Brief description of changes…" style="margin-top:4px;">
+                                    <div class="atl-card" style="margin-top:0;">
+                                        <h5 class="um-section-label" style="margin:0 0 8px 0; font-size:12px;">Recent Versions</h5>
+                                        <div id="lcPrivacyVersions"><p class="text-muted" style="font-size:12px;">Loading…</p></div>
+                                        <a href="#" onclick="lcActivateTab('lcPanelVersionHistory'); return false;" style="display:inline-block; margin-top:8px; color:var(--atl-amber); font-size:12px;">View Full History →</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -4498,27 +4528,109 @@
                     <!-- Tab 4: Cookie & Consent -->
                     <div id="lcPanelCookie" class="um-panel">
                         <div class="lc-panel-inner">
-                            <div class="lc-editor-grid">
-                                <div class="atl-card">
-                                    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
-                                        <div><h4 class="um-section-label" style="margin:0 0 4px 0;">Cookie &amp; Consent Wording</h4><p class="um-section-desc" style="margin:0;" id="lcCookieMeta">-</p></div>
-                                        <span class="lc-doc-status lc-doc-status--draft" id="lcCookieStatus">-</span>
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
+                                <div>
+                                    <h4 class="um-section-label" style="margin:0 0 4px 0;">Cookie &amp; Consent Policy</h4>
+                                    <p class="um-section-desc" style="margin:0;" id="lcCookieMeta">-</p>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                    <span class="lc-doc-status lc-doc-status--draft" id="lcCookieStatus">-</span>
+                                    <button class="atl-btn atl-btn--ghost" onclick="sdPreviewDocument('cookie_policy')"><i class="fa-solid fa-eye" style="margin-right:6px;"></i>Preview</button>
+                                    <button class="atl-btn atl-btn--ghost" onclick="sdSaveDraft('cookie_policy')"><i class="fa-solid fa-floppy-disk" style="margin-right:6px;"></i>Save Draft</button>
+                                    <button class="atl-btn atl-btn--primary" onclick="sdPublishDocument('cookie_policy')"><i class="fa-solid fa-bullhorn" style="margin-right:6px;"></i>Publish</button>
+                                </div>
+                            </div>
+                            <div class="um-security-tips" style="margin-bottom:14px;">
+                                <i class="fa-solid fa-globe"></i>
+                                <span>Publishing updates the live cookie banner on the next page load.</span>
+                            </div>
+                            <div class="sd-workspace">
+                                <div class="sd-outline atl-card">
+                                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                                        <h5 class="um-section-label" style="margin:0; font-size:12px;">Document Outline</h5>
+                                        <button class="um-btn um-btn--ghost um-btn--sm" onclick="sdAddSection('cookie_policy')" title="Add section"><i class="fa-solid fa-plus"></i></button>
                                     </div>
-                                    <div class="um-security-tips" style="margin-bottom:14px;">
-                                        <i class="fa-solid fa-globe"></i>
-                                        <span>This is the intro wording shown in the public cookie banner. Publishing updates the live site (<code>#cookieModal</code>) on the next page load.</span>
+                                    <div id="sdCookieOutline" class="sd-outline-tree"><p class="text-muted" style="font-size:12px;">Loading…</p></div>
+                                </div>
+                                <div class="sd-editor-area">
+                                    <div class="atl-card" id="sdCookieSectionCard" style="display:none;">
+                                        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;">
+                                            <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                                                <span class="sd-section-number" id="sdCookieSectionNum">1.</span>
+                                                <input type="text" id="sdCookieSectionHeading" class="atl-input" placeholder="Section heading" maxlength="200" style="flex:1;">
+                                            </div>
+                                            <div style="display:flex; gap:6px; flex-shrink:0;">
+                                                <button class="um-btn um-btn--ghost um-btn--sm" onclick="sdAddChild('cookie_policy')" title="Add subsection"><i class="fa-solid fa-indent"></i></button>
+                                                <button class="um-btn um-btn--ghost um-btn--sm um-btn--danger" onclick="sdDeleteSection('cookie_policy')" title="Delete section"><i class="fa-solid fa-trash-can"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="lc-quill-host"><div id="sdCookieSectionEditor"></div></div>
                                     </div>
-                                    <div class="lc-quill-host"><div id="legalCookieEditor"></div></div>
-                                    <input type="text" id="lcCookieChangeSummary" class="atl-input" style="margin-top:14px;" placeholder="Brief description of changes…">
-                                    <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-                                        <button class="atl-btn atl-btn--ghost" onclick="saveLegalDraft('cookie_policy')"><i class="fa-solid fa-floppy-disk" style="margin-right:6px;"></i>Save as Draft</button>
-                                        <button class="atl-btn atl-btn--primary" onclick="publishLegalDocument('cookie_policy')"><i class="fa-solid fa-bullhorn" style="margin-right:6px;"></i>Publish Now</button>
+                                    <div class="atl-card sd-empty-hint" id="sdCookieEmptyHint">
+                                        <div style="text-align:center; padding:40px 20px; color:var(--atl-muted);">
+                                            <i class="fa-solid fa-file-lines" style="font-size:28px; margin-bottom:12px; display:block; opacity:.4;"></i>
+                                            <p style="margin:0 0 6px; font-size:14px; color:var(--atl-ink-dim);">Select a section from the outline to begin editing.</p>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="lcCookieChangeSummary" class="atl-input" placeholder="Brief description of changes…" style="margin-top:4px;">
+                                    <div class="atl-card" style="margin-top:0;">
+                                        <h5 class="um-section-label" style="margin:0 0 8px 0; font-size:12px;">Recent Versions</h5>
+                                        <div id="lcCookieVersions"><p class="text-muted" style="font-size:12px;">Loading…</p></div>
+                                        <a href="#" onclick="lcActivateTab('lcPanelVersionHistory'); return false;" style="display:inline-block; margin-top:8px; color:var(--atl-amber); font-size:12px;">View Full History →</a>
                                     </div>
                                 </div>
-                                <div class="atl-card">
-                                    <h4 class="um-section-label" style="margin-bottom:12px;">Version History</h4>
-                                    <div id="lcCookieVersions"><p class="text-muted">Loading…</p></div>
-                                    <a href="#" onclick="lcActivateTab('lcPanelVersionHistory'); return false;" style="display:inline-block; margin-top:12px; color:var(--atl-amber); font-size:12px;">View Full History →</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="lcPanelRefund" class="um-panel">
+                        <div class="lc-panel-inner">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
+                                <div>
+                                    <h4 class="um-section-label" style="margin:0 0 4px 0;">Refund &amp; Cancellation Policy</h4>
+                                    <p class="um-section-desc" style="margin:0;" id="lcRefundMeta">-</p>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                    <span class="lc-doc-status lc-doc-status--draft" id="lcRefundStatus">-</span>
+                                    <button class="atl-btn atl-btn--ghost" onclick="sdPreviewDocument('refund_policy')"><i class="fa-solid fa-eye" style="margin-right:6px;"></i>Preview</button>
+                                    <button class="atl-btn atl-btn--ghost" onclick="sdSaveDraft('refund_policy')"><i class="fa-solid fa-floppy-disk" style="margin-right:6px;"></i>Save Draft</button>
+                                    <button class="atl-btn atl-btn--primary" onclick="sdPublishDocument('refund_policy')"><i class="fa-solid fa-bullhorn" style="margin-right:6px;"></i>Publish</button>
+                                </div>
+                            </div>
+                            <div class="sd-workspace">
+                                <div class="sd-outline atl-card">
+                                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                                        <h5 class="um-section-label" style="margin:0; font-size:12px;">Document Outline</h5>
+                                        <button class="um-btn um-btn--ghost um-btn--sm" onclick="sdAddSection('refund_policy')" title="Add section"><i class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                    <div id="sdRefundOutline" class="sd-outline-tree"><p class="text-muted" style="font-size:12px;">Loading…</p></div>
+                                </div>
+                                <div class="sd-editor-area">
+                                    <div class="atl-card" id="sdRefundSectionCard" style="display:none;">
+                                        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;">
+                                            <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                                                <span class="sd-section-number" id="sdRefundSectionNum">1.</span>
+                                                <input type="text" id="sdRefundSectionHeading" class="atl-input" placeholder="Section heading" maxlength="200" style="flex:1;">
+                                            </div>
+                                            <div style="display:flex; gap:6px; flex-shrink:0;">
+                                                <button class="um-btn um-btn--ghost um-btn--sm" onclick="sdAddChild('refund_policy')" title="Add subsection"><i class="fa-solid fa-indent"></i></button>
+                                                <button class="um-btn um-btn--ghost um-btn--sm um-btn--danger" onclick="sdDeleteSection('refund_policy')" title="Delete section"><i class="fa-solid fa-trash-can"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="lc-quill-host"><div id="sdRefundSectionEditor"></div></div>
+                                    </div>
+                                    <div class="atl-card sd-empty-hint" id="sdRefundEmptyHint">
+                                        <div style="text-align:center; padding:40px 20px; color:var(--atl-muted);">
+                                            <i class="fa-solid fa-file-lines" style="font-size:28px; margin-bottom:12px; display:block; opacity:.4;"></i>
+                                            <p style="margin:0 0 6px; font-size:14px; color:var(--atl-ink-dim);">Select a section from the outline to begin editing.</p>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="lcRefundChangeSummary" class="atl-input" placeholder="Brief description of changes…" style="margin-top:4px;">
+                                    <div class="atl-card" style="margin-top:0;">
+                                        <h5 class="um-section-label" style="margin:0 0 8px 0; font-size:12px;">Recent Versions</h5>
+                                        <div id="lcRefundVersions"><p class="text-muted" style="font-size:12px;">Loading…</p></div>
+                                        <a href="#" onclick="lcActivateTab('lcPanelVersionHistory'); return false;" style="display:inline-block; margin-top:8px; color:var(--atl-amber); font-size:12px;">View Full History →</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>

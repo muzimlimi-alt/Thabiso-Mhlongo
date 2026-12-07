@@ -70,8 +70,8 @@ module.exports = async function ({ check }) {
             { heading: 'Detail', body_html: '<p>world</p>', children: [] }
         ] }
     ]);
-    check('renderSectionsToHtml includes numbered heading', rendered.includes('<h5>1. Intro</h5>'));
-    check('renderSectionsToHtml includes sub heading', rendered.includes('<h5>1.1. Detail</h5>'));
+    check('renderSectionsToHtml includes numbered heading', rendered.includes('1. Intro</h5>') && rendered.includes('id="s-intro"'));
+    check('renderSectionsToHtml includes sub heading', rendered.includes('1.1. Detail</h5>') && rendered.includes('id="s-detail"'));
     check('renderSectionsToHtml includes body', rendered.includes('<p>hello</p>'));
 
     // --- renderForPublicPage ---

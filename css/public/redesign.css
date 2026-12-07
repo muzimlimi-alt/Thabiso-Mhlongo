@@ -4212,45 +4212,31 @@ select.tm-nl-input option{ background-color:#0c0c0c !important; color:#fff !impo
 .trk-schedule-section thead tr { background: #111; }
 .trk-schedule-section tbody tr:last-child td { border-bottom: none; }
 
-/* Other modals — #trackingDrawer dropped from every selector below: it is a drawer now
-   (css/public/drawer.css's .atl-drawer__* rules), not a .modal-content/.modal-header/etc.
-   structure. The remaining three (eventDetailsModal, privacyModal, termsModal) are still
-   real Bootstrap modals and are unchanged. */
-#eventDetailsModal .modal-content,
-#privacyModal .modal-content,
-#termsModal .modal-content{
+/* Other modals — privacyModal/termsModal/refundModal removed (content at /privacy, /terms, /refund-policy).
+   eventDetailsModal is the only remaining Bootstrap modal on the public site. */
+#eventDetailsModal .modal-content{
   background:var(--bg-surface)!important;
   border:1px solid var(--border-low)!important;
   border-radius:var(--r-lg)!important;
   color:var(--text-primary)!important;
   box-shadow:var(--sh-xl)!important;
 }
-#eventDetailsModal .modal-header,
-#privacyModal .modal-header,
-#termsModal .modal-header{
+#eventDetailsModal .modal-header{
   background:var(--bg-surface)!important;
   border-bottom:1px solid var(--border-low)!important;
   padding:22px 28px!important;
 }
-#eventDetailsModal .modal-title,
-#privacyModal .modal-title,
-#termsModal .modal-title{
+#eventDetailsModal .modal-title{
   color:var(--text-primary)!important;
   font-family:var(--f-display)!important;
   font-weight:500!important;
 }
-#eventDetailsModal .modal-body,
-#privacyModal .modal-body,
-#termsModal .modal-body{
+#eventDetailsModal .modal-body{
   background:var(--bg-surface)!important;
   color:var(--text-primary)!important;
 }
-#eventDetailsModal .modal-body p,
-#privacyModal .modal-body p,
-#termsModal .modal-body p{ color:var(--text-secondary); }
-#eventDetailsModal .close,
-#privacyModal .close,
-#termsModal .close{
+#eventDetailsModal .modal-body p{ color:var(--text-secondary); }
+#eventDetailsModal .close{
   text-shadow:none!important;
 }
 #eventDetailsModal .form-control{
@@ -4702,12 +4688,8 @@ select.tm-nl-input option{ background-color:#0c0c0c !important; color:#fff !impo
     border-radius: 0 !important;
     border: 0 !important;
   }
-  #privacyModal .modal-content,
-  #termsModal .modal-content { border-radius: 0 !important; border: 0 !important; }
   .tm-modal .modal-body { flex: 1; }
-  .tm-modal .modal-header,
-  #privacyModal .modal-header,
-  #termsModal .modal-header { padding: 16px 16px 16px 20px !important; }
+  .tm-modal .modal-header { padding: 16px 16px 16px 20px !important; }
   .tm-modal .modal-title { font-size: 1.35rem !important; }
   .tm-modal .modal-title > i { width: 32px; height: 32px; }
   .tm-modal .modal-body { padding: 20px 16px !important; }

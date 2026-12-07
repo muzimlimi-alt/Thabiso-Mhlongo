@@ -5,13 +5,12 @@ const legal = require('../../lib/legal-pages');
 const router = express.Router();
 
 for (const key of Object.keys(legal.DOCS)) {
-    router.get(legal.DOCS[key].path, (req, res, next) => {
-        let page;
-        try { page = legal.pages()[key]; }
-        catch (e) { console.error('legal page failed:', e.message); return next(e); }
-        // Revalidate on every view (an edit to the policy shows at once) but let the browser answer from its copy with a 304 via the ETag.
-        res.set({ 'Cache-Control': 'no-cache', 'Content-Type': 'text/html; charset=utf-8' });
-        res.send(page);
+    router.get(legal.DOCS[key].path, async (req, res, next) => {
+        try {
+            const page = await legal.renderPage(key);
+            res.set({ 'Cache-Control': 'no-cache', 'Content-Type': 'text/html; charset=utf-8' });
+            res.send(page);
+        } catch (e) { console.error('legal page failed:', e.message); next(e); }
     });
 }
 

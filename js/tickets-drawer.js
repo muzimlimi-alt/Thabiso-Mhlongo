@@ -334,7 +334,7 @@
                 '<div id="tkNames" class="tk-names"' + (state.namesOpen ? '' : ' hidden') + '>' + names + '</div>' : '') +
             termsHtml(o.terms || (state.data && state.data.terms)) +
             '<div class="tk-field"><label class="bk-checkbox-label tk-consent"><input type="checkbox" id="tkPopia" class="bk-checkbox"' + (keep.popia ? ' checked' : '') + ' aria-describedby="tkPopiaErr">' +
-            '<span class="bk-checkbox-text">I accept the ticket terms and the <a href="/privacy" data-toggle="modal" data-target="#privacyModal">Privacy Policy</a>, and consent to my details being used to issue and deliver these tickets, in line with POPIA.</span></label>' +
+            '<span class="bk-checkbox-text">I accept the ticket terms and the <a href="/privacy" target="_blank">Privacy Policy</a>, and consent to my details being used to issue and deliver these tickets, in line with POPIA.</span></label>' +
             '<div class="bk-step-err" id="tkPopiaErr" role="alert"></div></div>' +
             '<p class="tk-fine">You will be taken to PayFast to pay. Your tickets are confirmed once PayFast confirms the payment.</p>' +
             '<div class="tk-actions"><button type="submit" class="btn-bk-nav btn-bk-next tk-pay"><i class="fa-solid fa-lock" aria-hidden="true"></i> Pay ' + zar(o.total_cents) + ' securely</button></div>' +
@@ -363,11 +363,6 @@
         $('#tkNames').prop('hidden', !state.namesOpen);
         $(this).attr('aria-expanded', state.namesOpen ? 'true' : 'false').html((state.namesOpen ? '− Hide ticket names' : '+ Add a name to each ticket') + ' <span class="tk-muted">(optional)</span>');
         if (state.namesOpen) focusFirst('#tkHolder0');
-    });
-
-    // the Privacy Policy opens in place (the site's existing pop-up, stacked above the drawer); without it the link goes to /privacy
-    $(document).on('click', '#' + DRAWER + ' a[data-target="#privacyModal"]', function (e) {
-        if ($('#privacyModal').length && $.fn.modal) { e.preventDefault(); $('#privacyModal').modal('show'); }
     });
 
     function showErrors(errors) {
