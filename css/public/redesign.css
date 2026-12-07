@@ -581,15 +581,18 @@ header .navbar {
 .tm-mobile-menu.is-open{ transform:translateY(0); }
 .tm-mobile-menu a{
   display:block;
-  font-family:var(--f-display);
-  font-size:1.6rem;
-  font-weight:400;
-  color:var(--text-primary);
+  font:400 .82rem/1 var(--f-body);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--text-secondary);
   padding:14px 0;
   border-bottom:1px solid var(--border-low);
+  text-decoration:none;
+  transition:color var(--t) var(--ease);
 }
 .tm-mobile-menu a:last-child{ border-bottom:none; }
-.tm-mobile-menu a em{ color:var(--y-base); font-style:italic; }
+.tm-mobile-menu a:hover{ color:var(--y-hover); text-decoration:none; }
+.tm-mobile-menu a em{ color:var(--y-base); font-style:normal; }
 
 /* ---------- BUTTONS (Unified System) ---------- */
 .btn, .tm-btn {

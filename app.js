@@ -280,7 +280,7 @@ const escapeHtml = (str) => str
 const RAW_HTML_BODY_FIELDS = [
     { path: /^\/api\/admin\/direct-emails(\/preview|\/\d+)?$/, keys: ['body'] },
     { path: /^\/api\/admin\/bookings\/\d+\/respond$/, keys: ['message'] },
-    { path: /^\/api\/admin\/legal\/documents\/[^/]+\/draft$/, keys: ['content_html'] },
+    { path: /^\/api\/admin\/legal\/documents\/[^/]+\/draft$/, keys: ['content_html', 'sections_json', 'preamble_html'] },
 ];
 const deepEscapeBody = (obj, rawKeys) => {
     if (!obj || typeof obj !== 'object') return;

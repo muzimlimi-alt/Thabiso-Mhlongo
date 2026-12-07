@@ -107,7 +107,7 @@
     <link rel="stylesheet" href="css/admin/15-services-catalogue.css?v=5">
     <!-- Admin Drawer Kit (.dk-*, opt in with .atl-drawer--dk): the shared inside of every converted drawer, built only from --atl-* tokens. -->
     <link rel="stylesheet" href="css/admin/drawer-kit.css?v=7">
-    <link rel="stylesheet" href="css/admin/legal-compliance.css">
+    <link rel="stylesheet" href="css/admin/legal-compliance.css?v=4">
     <link rel="stylesheet" href="css/admin/16-users-security-upload.css">
     <link rel="stylesheet" href="css/admin/about.css">
     <link rel="stylesheet" href="css/admin/17-shell-forms.css">
@@ -4424,10 +4424,12 @@
                             </div>
                             <div class="sd-workspace">
                                 <div class="sd-outline atl-card">
-                                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-                                        <h5 class="um-section-label" style="margin:0; font-size:12px;">Document Outline</h5>
-                                        <button class="um-btn um-btn--ghost um-btn--sm" onclick="sdAddSection('privacy_policy')" title="Add section"><i class="fa-solid fa-plus"></i></button>
+                                    <div class="sd-outline-hd" onclick="sdToggleOutline(this.querySelector('.sd-outline-chevron'))" style="display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:nowrap; cursor:pointer; user-select:none;">
+                                        <span class="sd-outline-icon" style="width:32px; height:32px; border-radius:6px; background:color-mix(in srgb, var(--atl-amber) 15%, transparent); color:var(--atl-amber); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; font-size:13px;"><i class="fa-solid fa-list-ul"></i></span>
+                                        <h5 class="um-section-label" style="margin:0; font-size:13px; font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:0;">Document Outline</h5>
+                                        <button class="sd-outline-chevron" onclick="event.stopPropagation(); sdToggleOutline(this)" title="Collapse outline" style="background:transparent; border:none; padding:6px; cursor:pointer; color:var(--atl-muted); font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="fa-solid fa-chevron-up"></i></button>
                                     </div>
+                                    <button class="um-btn um-btn--ghost um-btn--sm sd-outline-add" onclick="sdAddSection('privacy_policy')" title="Add section" style="width:100%; display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:10px;"><i class="fa-solid fa-plus"></i><span>Add section</span></button>
                                     <div id="sdPrivacyOutline" class="sd-outline-tree"><p class="text-muted" style="font-size:12px;">Loading…</p></div>
                                 </div>
                                 <div class="sd-editor-area">
@@ -4480,10 +4482,12 @@
                             <div class="sd-workspace">
                                 <!-- Left: Document Outline -->
                                 <div class="sd-outline atl-card">
-                                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-                                        <h5 class="um-section-label" style="margin:0; font-size:12px;">Document Outline</h5>
-                                        <button class="um-btn um-btn--ghost um-btn--sm" onclick="sdAddSection('terms_of_use')" title="Add section"><i class="fa-solid fa-plus"></i></button>
+                                    <div class="sd-outline-hd" onclick="sdToggleOutline(this.querySelector('.sd-outline-chevron'))" style="display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:nowrap; cursor:pointer; user-select:none;">
+                                        <span class="sd-outline-icon" style="width:32px; height:32px; border-radius:6px; background:color-mix(in srgb, var(--atl-amber) 15%, transparent); color:var(--atl-amber); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; font-size:13px;"><i class="fa-solid fa-list-ul"></i></span>
+                                        <h5 class="um-section-label" style="margin:0; font-size:13px; font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:0;">Document Outline</h5>
+                                        <button class="sd-outline-chevron" onclick="event.stopPropagation(); sdToggleOutline(this)" title="Collapse outline" style="background:transparent; border:none; padding:6px; cursor:pointer; color:var(--atl-muted); font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="fa-solid fa-chevron-up"></i></button>
                                     </div>
+                                    <button class="um-btn um-btn--ghost um-btn--sm sd-outline-add" onclick="sdAddSection('terms_of_use')" title="Add section" style="width:100%; display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:10px;"><i class="fa-solid fa-plus"></i><span>Add section</span></button>
                                     <div id="sdTermsOutline" class="sd-outline-tree">
                                         <p class="text-muted" style="font-size:12px;">Loading…</p>
                                     </div>
@@ -4546,10 +4550,12 @@
                             </div>
                             <div class="sd-workspace">
                                 <div class="sd-outline atl-card">
-                                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-                                        <h5 class="um-section-label" style="margin:0; font-size:12px;">Document Outline</h5>
-                                        <button class="um-btn um-btn--ghost um-btn--sm" onclick="sdAddSection('cookie_policy')" title="Add section"><i class="fa-solid fa-plus"></i></button>
+                                    <div class="sd-outline-hd" onclick="sdToggleOutline(this.querySelector('.sd-outline-chevron'))" style="display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:nowrap; cursor:pointer; user-select:none;">
+                                        <span class="sd-outline-icon" style="width:32px; height:32px; border-radius:6px; background:color-mix(in srgb, var(--atl-amber) 15%, transparent); color:var(--atl-amber); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; font-size:13px;"><i class="fa-solid fa-list-ul"></i></span>
+                                        <h5 class="um-section-label" style="margin:0; font-size:13px; font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:0;">Document Outline</h5>
+                                        <button class="sd-outline-chevron" onclick="event.stopPropagation(); sdToggleOutline(this)" title="Collapse outline" style="background:transparent; border:none; padding:6px; cursor:pointer; color:var(--atl-muted); font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="fa-solid fa-chevron-up"></i></button>
                                     </div>
+                                    <button class="um-btn um-btn--ghost um-btn--sm sd-outline-add" onclick="sdAddSection('cookie_policy')" title="Add section" style="width:100%; display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:10px;"><i class="fa-solid fa-plus"></i><span>Add section</span></button>
                                     <div id="sdCookieOutline" class="sd-outline-tree"><p class="text-muted" style="font-size:12px;">Loading…</p></div>
                                 </div>
                                 <div class="sd-editor-area">
@@ -4599,10 +4605,12 @@
                             </div>
                             <div class="sd-workspace">
                                 <div class="sd-outline atl-card">
-                                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
-                                        <h5 class="um-section-label" style="margin:0; font-size:12px;">Document Outline</h5>
-                                        <button class="um-btn um-btn--ghost um-btn--sm" onclick="sdAddSection('refund_policy')" title="Add section"><i class="fa-solid fa-plus"></i></button>
+                                    <div class="sd-outline-hd" onclick="sdToggleOutline(this.querySelector('.sd-outline-chevron'))" style="display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:nowrap; cursor:pointer; user-select:none;">
+                                        <span class="sd-outline-icon" style="width:32px; height:32px; border-radius:6px; background:color-mix(in srgb, var(--atl-amber) 15%, transparent); color:var(--atl-amber); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; font-size:13px;"><i class="fa-solid fa-list-ul"></i></span>
+                                        <h5 class="um-section-label" style="margin:0; font-size:13px; font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:0;">Document Outline</h5>
+                                        <button class="sd-outline-chevron" onclick="event.stopPropagation(); sdToggleOutline(this)" title="Collapse outline" style="background:transparent; border:none; padding:6px; cursor:pointer; color:var(--atl-muted); font-size:12px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="fa-solid fa-chevron-up"></i></button>
                                     </div>
+                                    <button class="um-btn um-btn--ghost um-btn--sm sd-outline-add" onclick="sdAddSection('refund_policy')" title="Add section" style="width:100%; display:flex; align-items:center; justify-content:center; gap:6px; margin-bottom:10px;"><i class="fa-solid fa-plus"></i><span>Add section</span></button>
                                     <div id="sdRefundOutline" class="sd-outline-tree"><p class="text-muted" style="font-size:12px;">Loading…</p></div>
                                 </div>
                                 <div class="sd-editor-area">

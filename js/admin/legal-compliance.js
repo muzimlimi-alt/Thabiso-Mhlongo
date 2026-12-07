@@ -147,6 +147,13 @@
             return map[type] || type;
         }
 
+        window.sdToggleOutline = function (btn) {
+            var card = btn.closest('.sd-outline');
+            if (!card) return;
+            card.classList.toggle('collapsed');
+            btn.title = card.classList.contains('collapsed') ? 'Expand outline' : 'Collapse outline';
+        };
+
         function sdRenderOutline(type) {
             var st = sdGetState(type), pfx = sdPrefixFor(type);
             var host = document.getElementById(pfx + 'Outline');
