@@ -68,6 +68,7 @@ const KNOWN_ANY_ADMIN = new Set([
     '/api/admin/legal/overview',
     '/api/admin/legal/documents',
     '/api/admin/legal/documents/:type/history',
+    '/api/admin/legal/documents/:type/diff',
     '/api/admin/legal/documents/:type',
     '/api/admin/legal/consent-audit',
     '/api/admin/legal/contracts',

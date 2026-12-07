@@ -349,7 +349,7 @@ router.get('/api/calendar/feed.ics', async (req, res) => {
 // --- Dynamic Sitemap ---
 router.get('/sitemap.xml', sitemapRateLimiter, (req, res) => {
     const baseUrl = 'https://www.thabisomhlongo.com';
-    const staticPages = ['', '#about', '#gallery', '#events', '#contact'];
+    const staticPages = ['', '#about', '#gallery', '#events', '#contact', 'terms', 'privacy', 'refund-policy'];
     
     getEventsForSitemap((err, events) => {
         let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';

@@ -57,13 +57,15 @@
         });
 
         // ---- Document editors (Tabs 2/3/4) ----
+        // Legacy Quill editors for Privacy Policy and Cookie Policy (until they migrate to structured)
         var LC_DOC = {
             privacy_policy: { panel: 'lcPanelPrivacy', editor: 'legalPrivacyEditor', quill: 'lcPrivacyQuill', init: 'lcPrivacyQuillInit', status: 'lcPrivacyStatus', meta: 'lcPrivacyMeta', versions: 'lcPrivacyVersions', summary: 'lcPrivacyChangeSummary' },
-            terms_of_use:   { panel: 'lcPanelTerms',   editor: 'legalTermsEditor',   quill: 'lcTermsQuill',   init: 'lcTermsQuillInit',   status: 'lcTermsStatus',   meta: 'lcTermsMeta',   versions: 'lcTermsVersions',   summary: 'lcTermsChangeSummary' },
             cookie_policy:  { panel: 'lcPanelCookie',  editor: 'legalCookieEditor',  quill: 'lcCookieQuill',  init: 'lcCookieQuillInit',  status: 'lcCookieStatus',  meta: 'lcCookieMeta',  versions: 'lcCookieVersions',  summary: 'lcCookieChangeSummary' }
         };
 
-        // Hide the write controls + lock the editor for non-administrators (legal writes are admin-only on the backend).
+        // Structured document types use the new workspace
+        var SD_TYPES = { terms_of_use: true };
+
         function lcApplyEditorGating(cfg) {
             var admin = lcIsAdmin();
             if (window[cfg.quill]) window[cfg.quill].enable(admin);
@@ -84,13 +86,300 @@
                 }
             } else if (admin && existing) { existing.remove(); }
         }
-        var legalDocToolbar = [[{ header: [1, 2, 3, false] }], ['bold', 'italic', 'underline'], [{ list: 'ordered' }, { list: 'bullet' }], ['link', 'blockquote'], ['clean']];
+        var legalDocToolbar = [['bold', 'italic', 'underline'], [{ list: 'ordered' }, { list: 'bullet' }], ['link', 'blockquote'], ['clean']];
+        var legacyDocToolbar = [[{ header: [1, 2, 3, false] }], ['bold', 'italic', 'underline'], [{ list: 'ordered' }, { list: 'bullet' }], ['link', 'blockquote'], ['clean']];
+
+        // ---- Structured Document state (Terms of Use) ----
+        var _sdState = {};
+
+        function sdGetState(type) {
+            if (!_sdState[type]) _sdState[type] = { sections: [], preamble_html: '', activeId: null, preambleQuill: null, sectionQuill: null, dirty: false };
+            return _sdState[type];
+        }
+
+        function sdComputeNumbering(sections, prefix) {
+            var result = [];
+            sections.forEach(function (s, i) {
+                var num = prefix ? prefix + '.' + (i + 1) : String(i + 1);
+                result.push({ id: s.id, number: num, heading: s.heading, depth: prefix ? (prefix.split('.').length) : 0 });
+                if (s.children && s.children.length) {
+                    result = result.concat(sdComputeNumbering(s.children, num));
+                }
+            });
+            return result;
+        }
+
+        function sdFindSection(sections, id) {
+            for (var i = 0; i < sections.length; i++) {
+                if (sections[i].id === id) return { parent: sections, index: i, section: sections[i] };
+                if (sections[i].children) {
+                    var found = sdFindSection(sections[i].children, id);
+                    if (found) return found;
+                }
+            }
+            return null;
+        }
+
+        function sdPrefixFor(type) {
+            return type === 'terms_of_use' ? 'sdTerms' : 'sd' + type.replace(/_/g, '');
+        }
+
+        function sdRenderOutline(type) {
+            var st = sdGetState(type), pfx = sdPrefixFor(type);
+            var host = document.getElementById(pfx + 'Outline');
+            if (!host) return;
+            var numbered = sdComputeNumbering(st.sections, '');
+            if (!numbered.length) {
+                host.innerHTML = '<p class="text-muted" style="font-size:12px;">No sections yet. Click + to add one.</p>';
+                return;
+            }
+            host.innerHTML = numbered.map(function (n) {
+                var cls = 'sd-outline-item' + (st.activeId === n.id ? ' active' : '');
+                return '<div class="' + cls + '" data-id="' + n.id + '" data-depth="' + n.depth + '" onclick="sdSelectSection(\'' + type + '\',\'' + n.id + '\')">' +
+                    '<span class="sd-drag" title="Drag to reorder"><i class="fa-solid fa-grip-vertical"></i></span>' +
+                    '<span class="sd-num">' + esc(n.number) + '</span>' +
+                    '<span class="sd-heading">' + esc(n.heading || '(untitled)') + '</span></div>';
+            }).join('');
+            sdInitOutlineDrag(type);
+        }
+
+        function sdInitOutlineDrag(type) {
+            var pfx = sdPrefixFor(type);
+            var host = document.getElementById(pfx + 'Outline');
+            if (!host) return;
+            var items = host.querySelectorAll('.sd-outline-item');
+            var dragged = null;
+            items.forEach(function (el) {
+                var grip = el.querySelector('.sd-drag');
+                if (!grip) return;
+                grip.addEventListener('mousedown', function (e) { e.stopPropagation(); });
+                el.setAttribute('draggable', 'true');
+                el.addEventListener('dragstart', function (e) {
+                    dragged = el;
+                    el.style.opacity = '0.4';
+                    e.dataTransfer.effectAllowed = 'move';
+                });
+                el.addEventListener('dragend', function () {
+                    el.style.opacity = '';
+                    dragged = null;
+                    host.querySelectorAll('.sd-outline-item').forEach(function (x) { x.style.borderTop = ''; });
+                });
+                el.addEventListener('dragover', function (e) {
+                    e.preventDefault();
+                    if (dragged && dragged !== el) el.style.borderTop = '2px solid var(--atl-amber)';
+                });
+                el.addEventListener('dragleave', function () { el.style.borderTop = ''; });
+                el.addEventListener('drop', function (e) {
+                    e.preventDefault();
+                    el.style.borderTop = '';
+                    if (!dragged || dragged === el) return;
+                    var fromId = dragged.getAttribute('data-id');
+                    var toId = el.getAttribute('data-id');
+                    sdMoveSection(type, fromId, toId);
+                });
+            });
+        }
+
+        function sdMoveSection(type, fromId, toId) {
+            var st = sdGetState(type);
+            var from = sdFindSection(st.sections, fromId);
+            var to = sdFindSection(st.sections, toId);
+            if (!from || !to || from.parent !== to.parent) return;
+            var item = from.parent.splice(from.index, 1)[0];
+            var newTo = sdFindSection(st.sections, toId);
+            if (!newTo) { from.parent.splice(from.index, 0, item); return; }
+            newTo.parent.splice(newTo.index, 0, item);
+            st.dirty = true;
+            sdRenderOutline(type);
+        }
+
+        window.sdSelectSection = function (type, sectionId) {
+            var st = sdGetState(type), pfx = sdPrefixFor(type);
+            sdSaveActiveToState(type);
+            st.activeId = sectionId;
+            var found = sdFindSection(st.sections, sectionId);
+            if (!found) return;
+            var card = document.getElementById(pfx + 'SectionCard');
+            card.style.display = '';
+            var numbered = sdComputeNumbering(st.sections, '');
+            var numInfo = numbered.find(function (n) { return n.id === sectionId; });
+            document.getElementById(pfx + 'SectionNum').textContent = (numInfo ? numInfo.number : '') + '.';
+            document.getElementById(pfx + 'SectionHeading').value = found.section.heading || '';
+            if (!st.sectionQuill) {
+                st.sectionQuill = new Quill('#' + pfx + 'SectionEditor', { theme: 'snow', modules: { toolbar: legalDocToolbar } });
+                st.sectionQuill.on('text-change', function () { st.dirty = true; });
+            }
+            st.sectionQuill.root.innerHTML = found.section.body_html || '';
+            st.sectionQuill.enable(lcIsAdmin());
+            sdRenderOutline(type);
+        };
+
+        function sdSaveActiveToState(type) {
+            var st = sdGetState(type), pfx = sdPrefixFor(type);
+            if (st.preambleQuill) st.preamble_html = st.preambleQuill.root.innerHTML;
+            if (!st.activeId) return;
+            var found = sdFindSection(st.sections, st.activeId);
+            if (!found) return;
+            var headingInput = document.getElementById(pfx + 'SectionHeading');
+            if (headingInput) found.section.heading = headingInput.value.substring(0, 200);
+            if (st.sectionQuill) found.section.body_html = st.sectionQuill.root.innerHTML;
+        }
+
+        window.sdAddSection = function (type) {
+            var st = sdGetState(type);
+            sdSaveActiveToState(type);
+            var id = Date.now().toString(36) + Math.random().toString(36).substr(2, 6);
+            st.sections.push({ id: id, heading: '', body_html: '', children: [] });
+            st.dirty = true;
+            sdRenderOutline(type);
+            sdSelectSection(type, id);
+        };
+
+        window.sdAddChild = function (type) {
+            var st = sdGetState(type);
+            if (!st.activeId) return;
+            sdSaveActiveToState(type);
+            var found = sdFindSection(st.sections, st.activeId);
+            if (!found) return;
+            if (!found.section.children) found.section.children = [];
+            if (found.section.children.length >= 10) { window.notificationService.showError('Maximum 10 subsections per section.'); return; }
+            var numbered = sdComputeNumbering(st.sections, '');
+            var depth = (numbered.find(function (n) { return n.id === st.activeId; }) || {}).depth || 0;
+            if (depth >= 2) { window.notificationService.showError('Maximum nesting depth reached (3 levels).'); return; }
+            var id = Date.now().toString(36) + Math.random().toString(36).substr(2, 6);
+            found.section.children.push({ id: id, heading: '', body_html: '', children: [] });
+            st.dirty = true;
+            sdRenderOutline(type);
+            sdSelectSection(type, id);
+        };
+
+        window.sdDeleteSection = async function (type) {
+            var st = sdGetState(type);
+            if (!st.activeId) return;
+            var found = sdFindSection(st.sections, st.activeId);
+            if (!found) return;
+            var hasChildren = found.section.children && found.section.children.length;
+            var msg = hasChildren ? 'Delete this section and its ' + found.section.children.length + ' subsection(s)?' : 'Delete this section?';
+            if (!(await window.notificationService.showConfirm({ message: msg, isDestructive: true }))) return;
+            found.parent.splice(found.index, 1);
+            st.activeId = null;
+            st.dirty = true;
+            var pfx = sdPrefixFor(type);
+            document.getElementById(pfx + 'SectionCard').style.display = 'none';
+            sdRenderOutline(type);
+        };
+
+        window.sdSaveDraft = async function (type) {
+            var st = sdGetState(type);
+            sdSaveActiveToState(type);
+            var summary = (document.getElementById('lcTermsChangeSummary').value || '').substring(0, 500);
+            try {
+                var r = await apiCall('/api/admin/legal/documents/' + type + '/draft', 'POST', {
+                    sections_json: JSON.stringify(st.sections),
+                    preamble_html: st.preamble_html || '',
+                    change_summary: summary
+                });
+                if (!r || !r.success) throw new Error((r && r.message) || 'save failed');
+                window.notificationService.showSuccess('Draft saved (version ' + r.version.version_number + ').');
+                document.getElementById('lcTermsChangeSummary').value = '';
+                st.dirty = false;
+                sdLoadDocument(type);
+            } catch (e) { window.notificationService.showError((e && e.message) || 'Could not save draft.'); }
+        };
+
+        window.sdPublishDocument = async function (type) {
+            sdSaveActiveToState(type);
+            var st = sdGetState(type);
+            if (st.dirty) {
+                if (!(await window.notificationService.showConfirm({ message: 'You have unsaved changes. Save as draft first, then publish?', isDestructive: false }))) return;
+                await sdSaveDraft(type);
+            }
+            if (!(await window.notificationService.showConfirm({ message: 'Publish the latest version? It becomes the live public document immediately.', isDestructive: false }))) return;
+            try {
+                var r = await apiCall('/api/admin/legal/documents/' + type + '/publish', 'POST', {});
+                if (!r || !r.success) throw new Error('publish failed');
+                window.notificationService.showSuccess('Published version ' + r.version_number + '.');
+                sdLoadDocument(type);
+            } catch (e) { window.notificationService.showError('Could not publish document.'); }
+        };
+
+        window.sdPreviewDocument = function (type) {
+            var st = sdGetState(type);
+            sdSaveActiveToState(type);
+            var html = '';
+            if (st.preamble_html && st.preamble_html.replace(/<[^>]*>/g, '').trim()) html += st.preamble_html;
+            st.sections.forEach(function (s, i) {
+                html += sdRenderSectionPreview(s, String(i + 1));
+            });
+            document.getElementById('lcPreviewModalTitle').textContent = 'Terms of Use — Preview';
+            document.getElementById('lcPreviewModalBody').innerHTML = '<div class="sd-preview-body">' + html + '</div>';
+            $('#lcPreviewModal').modal('show');
+        };
+
+        function sdRenderSectionPreview(section, num) {
+            var html = '<h5>' + esc(num) + '. ' + esc(section.heading || '(untitled)') + '</h5>';
+            if (section.body_html) html += section.body_html;
+            (section.children || []).forEach(function (c, j) {
+                html += sdRenderSectionPreview(c, num + '.' + (j + 1));
+            });
+            return html;
+        }
+
+        async function sdLoadDocument(type) {
+            var st = sdGetState(type), pfx = sdPrefixFor(type);
+            try {
+                var r = await apiCall('/api/admin/legal/documents/' + type);
+                if (!r || !r.success) throw new Error('load failed');
+                var doc = r.document;
+
+                if (doc.current_sections_json) {
+                    try {
+                        var data = JSON.parse(doc.current_sections_json);
+                        st.sections = data.sections || [];
+                        st.preamble_html = data.preamble_html || '';
+                    } catch (e) {
+                        st.sections = [];
+                        st.preamble_html = doc.current_content_html || '';
+                    }
+                } else {
+                    st.sections = [];
+                    st.preamble_html = doc.current_content_html || '';
+                }
+
+                st.activeId = null;
+                st.dirty = false;
+                document.getElementById(pfx + 'SectionCard').style.display = 'none';
+
+                if (!st.preambleQuill) {
+                    st.preambleQuill = new Quill('#' + pfx + 'PreambleEditor', { theme: 'snow', modules: { toolbar: legalDocToolbar } });
+                    st.preambleQuill.on('text-change', function () { st.dirty = true; });
+                }
+                st.preambleQuill.root.innerHTML = st.preamble_html;
+                st.preambleQuill.enable(lcIsAdmin());
+
+                var statusEl = document.getElementById('lcTermsStatus');
+                var published = doc.status === 'published';
+                statusEl.textContent = published ? 'Published' : 'Draft';
+                statusEl.className = 'lc-doc-status ' + (published ? 'lc-doc-status--published' : 'lc-doc-status--draft');
+                document.getElementById('lcTermsMeta').textContent = 'Version ' + (doc.current_version_number || '-') +
+                    (doc.last_published_by ? ' · by ' + doc.last_published_by : '') +
+                    (doc.last_published_at ? ' · ' + formatDate(doc.last_published_at) : '');
+                lcRenderMiniVersions('lcTermsVersions', type, (doc.versions || []).slice(0, 5));
+                sdRenderOutline(type);
+
+                // RBAC gating
+                var admin = lcIsAdmin();
+                var panel = document.getElementById('lcPanelTerms');
+                if (panel) panel.querySelectorAll('button[onclick^="sdSaveDraft"], button[onclick^="sdPublishDocument"], button[onclick^="sdAddSection"], button[onclick^="sdAddChild"], button[onclick^="sdDeleteSection"]').forEach(function (b) { b.style.display = admin ? '' : 'none'; });
+            } catch (e) { window.notificationService.showError('Could not load document.'); }
+        }
 
         window.lcInitEditor = function (type) {
+            if (SD_TYPES[type]) { sdLoadDocument(type); return; }
             var cfg = LC_DOC[type]; if (!cfg) return;
             if (!window[cfg.init]) {
                 if (typeof Quill === 'undefined') { window.notificationService.showError('Editor library unavailable.'); return; }
-                window[cfg.quill] = new Quill('#' + cfg.editor, { theme: 'snow', modules: { toolbar: legalDocToolbar } });
+                window[cfg.quill] = new Quill('#' + cfg.editor, { theme: 'snow', modules: { toolbar: legacyDocToolbar } });
                 window[cfg.init] = true;
             }
             loadLegalDocument(type);
@@ -111,6 +400,7 @@
         }
 
         window.loadLegalDocument = async function (type) {
+            if (SD_TYPES[type]) { sdLoadDocument(type); return; }
             var cfg = LC_DOC[type]; if (!cfg) return;
             try {
                 var r = await apiCall('/api/admin/legal/documents/' + type);
@@ -130,6 +420,7 @@
         };
 
         window.saveLegalDraft = async function (type) {
+            if (SD_TYPES[type]) { sdSaveDraft(type); return; }
             var cfg = LC_DOC[type]; if (!cfg || !window[cfg.quill]) return;
             var content = window[cfg.quill].root.innerHTML;
             if (!content || !window[cfg.quill].getText().trim()) { window.notificationService.showError('Content cannot be empty.'); return; }
@@ -144,6 +435,7 @@
         };
 
         window.publishLegalDocument = async function (type) {
+            if (SD_TYPES[type]) { sdPublishDocument(type); return; }
             if (!(await window.notificationService.showConfirm({ message: 'Publish the latest version of this document? It becomes the live version.', isDestructive: false }))) return;
             try {
                 var r = await apiCall('/api/admin/legal/documents/' + type + '/publish', 'POST', {});

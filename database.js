@@ -3313,6 +3313,49 @@ function initializeDatabase() {
         db.run("ALTER TABLE clients ADD COLUMN company_reg_number TEXT", (err) => { if (err && !err.message.includes('duplicate column name')) console.log('Note:', err.message); });
         db.run("INSERT OR IGNORE INTO schema_migrations (version, name) VALUES (127, 'client_customer_type')");
 
+        // Migration 128: structured legal document sections
+        db.run("ALTER TABLE legal_document_versions ADD COLUMN sections_json TEXT", (err) => { if (err && !err.message.includes('duplicate column name')) console.log('Note:', err.message); });
+        db.run("ALTER TABLE legal_document_versions ADD COLUMN schema_version INTEGER DEFAULT 1", (err) => { if (err && !err.message.includes('duplicate column name')) console.log('Note:', err.message); });
+        db.get('SELECT 1 FROM schema_migrations WHERE version = 128', [], (err, row) => {
+            if (row) return;
+            const { parseHtmlToSections } = require('./lib/legal-sections');
+            db.all("SELECT id, content_html FROM legal_document_versions WHERE sections_json IS NULL AND content_html IS NOT NULL AND content_html != ''", [], (e2, rows) => {
+                if (e2 || !rows || !rows.length) {
+                    db.run("INSERT OR IGNORE INTO schema_migrations (version, name) VALUES (128, 'legal_structured_sections')");
+                    console.log('[migration 128] Structured sections columns added (no rows to backfill).');
+                    return;
+                }
+                let done = 0;
+                rows.forEach(r => {
+                    const parsed = parseHtmlToSections(r.content_html);
+                    if (parsed.sections.length === 0) { done++; if (done === rows.length) { db.run("INSERT OR IGNORE INTO schema_migrations (version, name) VALUES (128, 'legal_structured_sections')"); console.log('[migration 128] Backfilled ' + rows.length + ' version(s).'); } return; }
+                    const data = JSON.stringify({ schema: 1, preamble_html: parsed.preamble_html, sections: parsed.sections });
+                    db.run("UPDATE legal_document_versions SET sections_json = ?, schema_version = 1 WHERE id = ?", [data, r.id], () => {
+                        done++;
+                        if (done === rows.length) {
+                            db.run("INSERT OR IGNORE INTO schema_migrations (version, name) VALUES (128, 'legal_structured_sections')");
+                            console.log('[migration 128] Backfilled ' + rows.length + ' version(s).');
+                        }
+                    });
+                });
+            });
+        });
+
+        // Migration 129: seed refund_policy document type
+        db.get('SELECT 1 FROM schema_migrations WHERE version = 129', [], (err, row) => {
+            if (row) return;
+            db.run(`INSERT OR IGNORE INTO legal_documents (document_type, title, status) VALUES ('refund_policy', 'Refund & Cancellation Policy', 'published')`, function (e2) {
+                if (e2) { console.log('[migration 129] Note:', e2.message); }
+                db.run("INSERT OR IGNORE INTO schema_migrations (version, name) VALUES (129, 'legal_refund_policy_seed')");
+                console.log('[migration 129] refund_policy document type seeded.');
+            });
+        });
+
+        // Migration 130: consent policy version linkage
+        db.run("ALTER TABLE analytics_consent_choices ADD COLUMN policy_version TEXT", (err) => { if (err && !err.message.includes('duplicate column name')) console.log('Note:', err.message); });
+        db.run("ALTER TABLE analytics_consent_choices ADD COLUMN cookie_doc_version_id INTEGER", (err) => { if (err && !err.message.includes('duplicate column name')) console.log('Note:', err.message); });
+        db.run("INSERT OR IGNORE INTO schema_migrations (version, name) VALUES (130, 'consent_policy_version_linkage')");
+
         console.log('Database tables initialized successfully.');
     });
 }

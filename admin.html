@@ -4434,23 +4434,58 @@
                     <!-- Tab 3: Terms of Use -->
                     <div id="lcPanelTerms" class="um-panel">
                         <div class="lc-panel-inner">
-                            <div class="lc-editor-grid">
-                                <div class="atl-card">
-                                    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;">
-                                        <div><h4 class="um-section-label" style="margin:0 0 4px 0;">Terms of Use</h4><p class="um-section-desc" style="margin:0;" id="lcTermsMeta">-</p></div>
-                                        <span class="lc-doc-status lc-doc-status--draft" id="lcTermsStatus">-</span>
+                            <!-- Structured Document Workspace -->
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px;">
+                                <div>
+                                    <h4 class="um-section-label" style="margin:0 0 4px 0;">Terms of Use</h4>
+                                    <p class="um-section-desc" style="margin:0;" id="lcTermsMeta">-</p>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                                    <span class="lc-doc-status lc-doc-status--draft" id="lcTermsStatus">-</span>
+                                    <button class="atl-btn atl-btn--ghost" onclick="sdPreviewDocument('terms_of_use')"><i class="fa-solid fa-eye" style="margin-right:6px;"></i>Preview</button>
+                                    <button class="atl-btn atl-btn--ghost" onclick="sdSaveDraft('terms_of_use')"><i class="fa-solid fa-floppy-disk" style="margin-right:6px;"></i>Save Draft</button>
+                                    <button class="atl-btn atl-btn--primary" onclick="sdPublishDocument('terms_of_use')"><i class="fa-solid fa-bullhorn" style="margin-right:6px;"></i>Publish</button>
+                                </div>
+                            </div>
+                            <div class="sd-workspace">
+                                <!-- Left: Document Outline -->
+                                <div class="sd-outline atl-card">
+                                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+                                        <h5 class="um-section-label" style="margin:0; font-size:12px;">Document Outline</h5>
+                                        <button class="um-btn um-btn--ghost um-btn--sm" onclick="sdAddSection('terms_of_use')" title="Add section"><i class="fa-solid fa-plus"></i></button>
                                     </div>
-                                    <div class="lc-quill-host"><div id="legalTermsEditor"></div></div>
-                                    <input type="text" id="lcTermsChangeSummary" class="atl-input" style="margin-top:14px;" placeholder="Brief description of changes…">
-                                    <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
-                                        <button class="atl-btn atl-btn--ghost" onclick="saveLegalDraft('terms_of_use')"><i class="fa-solid fa-floppy-disk" style="margin-right:6px;"></i>Save as Draft</button>
-                                        <button class="atl-btn atl-btn--primary" onclick="publishLegalDocument('terms_of_use')"><i class="fa-solid fa-bullhorn" style="margin-right:6px;"></i>Publish Now</button>
+                                    <div id="sdTermsOutline" class="sd-outline-tree">
+                                        <p class="text-muted" style="font-size:12px;">Loading…</p>
                                     </div>
                                 </div>
-                                <div class="atl-card">
-                                    <h4 class="um-section-label" style="margin-bottom:12px;">Version History</h4>
-                                    <div id="lcTermsVersions"><p class="text-muted">Loading…</p></div>
-                                    <a href="#" onclick="lcActivateTab('lcPanelVersionHistory'); return false;" style="display:inline-block; margin-top:12px; color:var(--atl-amber); font-size:12px;">View Full History →</a>
+                                <!-- Right: Section Editor -->
+                                <div class="sd-editor-area">
+                                    <!-- Preamble card -->
+                                    <div class="atl-card sd-preamble-card" id="sdTermsPreambleCard">
+                                        <h5 class="um-section-label" style="margin:0 0 8px 0; font-size:12px;">Preamble <span style="font-weight:400; color:var(--atl-muted); font-size:11px;">(optional introductory text, not numbered)</span></h5>
+                                        <div class="lc-quill-host"><div id="sdTermsPreambleEditor"></div></div>
+                                    </div>
+                                    <!-- Active section editor -->
+                                    <div class="atl-card" id="sdTermsSectionCard" style="display:none;">
+                                        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;">
+                                            <div style="display:flex; align-items:center; gap:10px; flex:1; min-width:0;">
+                                                <span class="sd-section-number" id="sdTermsSectionNum">1.</span>
+                                                <input type="text" id="sdTermsSectionHeading" class="atl-input" placeholder="Section heading" maxlength="200" style="flex:1;">
+                                            </div>
+                                            <div style="display:flex; gap:6px; flex-shrink:0;">
+                                                <button class="um-btn um-btn--ghost um-btn--sm" onclick="sdAddChild('terms_of_use')" title="Add subsection"><i class="fa-solid fa-indent"></i></button>
+                                                <button class="um-btn um-btn--ghost um-btn--sm um-btn--danger" onclick="sdDeleteSection('terms_of_use')" title="Delete section"><i class="fa-solid fa-trash-can"></i></button>
+                                            </div>
+                                        </div>
+                                        <div class="lc-quill-host"><div id="sdTermsSectionEditor"></div></div>
+                                    </div>
+                                    <!-- Change summary + mini version history -->
+                                    <div class="atl-card" style="margin-top:0;">
+                                        <input type="text" id="lcTermsChangeSummary" class="atl-input" placeholder="Brief description of changes…" style="margin-bottom:10px;">
+                                        <h5 class="um-section-label" style="margin:0 0 8px 0; font-size:12px;">Recent Versions</h5>
+                                        <div id="lcTermsVersions"><p class="text-muted" style="font-size:12px;">Loading…</p></div>
+                                        <a href="#" onclick="lcActivateTab('lcPanelVersionHistory'); return false;" style="display:inline-block; margin-top:8px; color:var(--atl-amber); font-size:12px;">View Full History →</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
