@@ -19,7 +19,8 @@ module.exports = async function ({ check }) {
     check('validate rejects non-array', validateSectionTree('not an array') !== null);
     check('validate accepts empty array', validateSectionTree([]) === null);
     check('validate rejects section without id', validateSectionTree([{ heading: 'A', body_html: '' }]) !== null);
-    check('validate rejects section without heading', validateSectionTree([{ id: 'x', body_html: '' }]) !== null);
+    check('validate rejects section with non-string heading', validateSectionTree([{ id: 'x', heading: 123, body_html: '' }]) !== null);
+    check('validate accepts section with empty heading', validateSectionTree([{ id: 'x', heading: '', body_html: '' }]) === null);
     check('validate rejects heading over 200 chars', validateSectionTree([{ id: 'x', heading: 'a'.repeat(201), body_html: '' }]) !== null);
     check('validate rejects section without body_html', validateSectionTree([{ id: 'x', heading: 'A' }]) !== null);
     check('validate accepts valid section', validateSectionTree([{ id: 'x', heading: 'A', body_html: '<p>text</p>' }]) === null);

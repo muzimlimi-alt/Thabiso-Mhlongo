@@ -216,7 +216,6 @@
 
         function sdSaveActiveToState(type) {
             var st = sdGetState(type), pfx = sdPrefixFor(type);
-            if (st.preambleQuill) st.preamble_html = st.preambleQuill.root.innerHTML;
             if (!st.activeId) return;
             var found = sdFindSection(st.sections, st.activeId);
             if (!found) return;
@@ -307,7 +306,6 @@
             var st = sdGetState(type);
             sdSaveActiveToState(type);
             var html = '';
-            if (st.preamble_html && st.preamble_html.replace(/<[^>]*>/g, '').trim()) html += st.preamble_html;
             st.sections.forEach(function (s, i) {
                 html += sdRenderSectionPreview(s, String(i + 1));
             });
@@ -325,6 +323,32 @@
             return html;
         }
 
+        function sdParseHtmlToSections(html) {
+            if (!html) return [];
+            var tmp = document.createElement('div');
+            tmp.innerHTML = html;
+            var headings = tmp.querySelectorAll('h1,h2,h3,h4,h5,h6');
+            if (!headings.length) return [];
+            var sections = [];
+            headings.forEach(function (h) {
+                var rawHeading = (h.textContent || '').trim().replace(/^\d+(\.\d+)*\.?\s*/, '');
+                if (!rawHeading) rawHeading = (h.textContent || '').trim();
+                var body = '';
+                var el = h.nextElementSibling;
+                while (el && !el.matches('h1,h2,h3,h4,h5,h6')) {
+                    body += el.outerHTML;
+                    el = el.nextElementSibling;
+                }
+                sections.push({
+                    id: Date.now().toString(36) + Math.random().toString(36).substr(2, 6) + sections.length,
+                    heading: rawHeading,
+                    body_html: body,
+                    children: []
+                });
+            });
+            return sections;
+        }
+
         async function sdLoadDocument(type) {
             var st = sdGetState(type), pfx = sdPrefixFor(type);
             try {
@@ -338,24 +362,26 @@
                         st.sections = data.sections || [];
                         st.preamble_html = data.preamble_html || '';
                     } catch (e) {
-                        st.sections = [];
-                        st.preamble_html = doc.current_content_html || '';
+                        st.sections = sdParseHtmlToSections(doc.current_content_html);
+                        st.preamble_html = '';
                     }
+                } else if (doc.current_content_html) {
+                    st.sections = sdParseHtmlToSections(doc.current_content_html);
+                    st.preamble_html = '';
                 } else {
                     st.sections = [];
-                    st.preamble_html = doc.current_content_html || '';
+                    st.preamble_html = '';
                 }
 
                 st.activeId = null;
                 st.dirty = false;
                 document.getElementById(pfx + 'SectionCard').style.display = 'none';
 
-                if (!st.preambleQuill) {
-                    st.preambleQuill = new Quill('#' + pfx + 'PreambleEditor', { theme: 'snow', modules: { toolbar: legalDocToolbar } });
-                    st.preambleQuill.on('text-change', function () { st.dirty = true; });
+                var preambleCard = document.getElementById(pfx + 'PreambleEditor');
+                if (preambleCard) {
+                    var pCard = preambleCard.closest('.sd-preamble-card');
+                    if (pCard) pCard.style.display = 'none';
                 }
-                st.preambleQuill.root.innerHTML = st.preamble_html;
-                st.preambleQuill.enable(lcIsAdmin());
 
                 var statusEl = document.getElementById('lcTermsStatus');
                 var published = doc.status === 'published';
@@ -371,7 +397,7 @@
                 var admin = lcIsAdmin();
                 var panel = document.getElementById('lcPanelTerms');
                 if (panel) panel.querySelectorAll('button[onclick^="sdSaveDraft"], button[onclick^="sdPublishDocument"], button[onclick^="sdAddSection"], button[onclick^="sdAddChild"], button[onclick^="sdDeleteSection"]').forEach(function (b) { b.style.display = admin ? '' : 'none'; });
-            } catch (e) { window.notificationService.showError('Could not load document.'); }
+            } catch (e) { console.error('sdLoadDocument error:', e); window.notificationService.showError('Could not load document.'); }
         }
 
         window.lcInitEditor = function (type) {
