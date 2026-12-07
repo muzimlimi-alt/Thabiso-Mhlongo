@@ -2100,6 +2100,8 @@ function initializeDatabase() {
         db.run(`CREATE INDEX IF NOT EXISTS idx_bookings_email ON bookings(email)`);
         db.run(`CREATE INDEX IF NOT EXISTS idx_bookings_payment_status ON bookings(payment_status)`);
         db.run(`CREATE INDEX IF NOT EXISTS idx_invoices_booking ON invoices(booking_id)`);
+        db.run(`CREATE INDEX IF NOT EXISTS idx_quotations_booking ON quotations(booking_id)`);
+        db.run(`CREATE INDEX IF NOT EXISTS idx_contracts_booking ON contracts(booking_id)`);
         db.run(`CREATE UNIQUE INDEX IF NOT EXISTS idx_services_name ON services(name)`);
         db.run(`CREATE INDEX IF NOT EXISTS idx_transactions_reference ON transactions(reference)`);
         db.run(`CREATE INDEX IF NOT EXISTS idx_transactions_source ON transactions(source)`);
