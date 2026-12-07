@@ -23,6 +23,20 @@ const { calculateCancellationRefund } = require('../../lib/cancellation-refund')
 const { escapeEmailFields } = require('../../lib/email-escape');
 const { getEmailFooterContext } = require('../../lib/email-context');
 const { findOrCreateClient, findOrCreateVenueFromPlace } = require('../../lib/client-venue');
+
+const _resendCooldowns = new Map();
+const RESEND_COOLDOWN_MS = 60_000;
+function checkResendCooldown(bookingId, action) {
+    const key = `${bookingId}:${action}`;
+    const last = _resendCooldowns.get(key);
+    if (last && Date.now() - last < RESEND_COOLDOWN_MS) return false;
+    _resendCooldowns.set(key, Date.now());
+    if (_resendCooldowns.size > 500) {
+        const cutoff = Date.now() - RESEND_COOLDOWN_MS;
+        for (const [k, v] of _resendCooldowns) { if (v < cutoff) _resendCooldowns.delete(k); }
+    }
+    return true;
+}
 const { resolveLineTaxClasses, getVatRate, computeDocumentTotals } = require('../../lib/document-totals');
 const businessProfile = require('../../lib/business-profile');
 const { normaliseClientVat, CLIENT_VAT_MESSAGE, PATTERNS } = require('../../lib/business-profile-core');
@@ -1002,6 +1016,7 @@ router.post('/api/admin/bookings/bulk-remind', requireAdmin, requirePermission('
 
 // --- Booking Email Actions ---
 router.post('/api/admin/bookings/:id/resend-quote', requireAdmin, requirePermission('bookings.manage'), async (req, res) => {
+    if (!checkResendCooldown(req.params.id, 'quote')) return res.status(429).json({ success: false, message: 'This email was already sent moments ago. Please wait before resending.' });
     db.get(`SELECT b.*, COALESCE(c.full_name, b.name) as client_name, COALESCE(c.email, b.email) as client_email
             FROM bookings b LEFT JOIN clients c ON b.client_id = c.id WHERE b.id = ?`,
         [req.params.id], async (err, b) => {
@@ -1019,6 +1034,7 @@ router.post('/api/admin/bookings/:id/resend-quote', requireAdmin, requirePermiss
 });
 
 router.post('/api/admin/bookings/:id/resend-confirmation', requireAdmin, requirePermission('bookings.manage'), async (req, res) => {
+    if (!checkResendCooldown(req.params.id, 'confirmation')) return res.status(429).json({ success: false, message: 'This email was already sent moments ago. Please wait before resending.' });
     db.get(`SELECT b.*, COALESCE(c.full_name, b.name) as client_name, COALESCE(c.email, b.email) as client_email
             FROM bookings b LEFT JOIN clients c ON b.client_id = c.id WHERE b.id = ?`,
         [req.params.id], async (err, b) => {
@@ -1033,6 +1049,7 @@ router.post('/api/admin/bookings/:id/resend-confirmation', requireAdmin, require
 });
 
 router.post('/api/admin/bookings/:id/review-request', requireAdmin, requirePermission('bookings.manage'), (req, res) => {
+    if (!checkResendCooldown(req.params.id, 'review')) return res.status(429).json({ success: false, message: 'This email was already sent moments ago. Please wait before resending.' });
     db.get(`SELECT b.*, COALESCE(c.full_name, b.name) as name, COALESCE(c.email, b.email) as email
             FROM bookings b LEFT JOIN clients c ON b.client_id = c.id WHERE b.id = ?`,
         [req.params.id], async (err, b) => {
@@ -3276,89 +3293,70 @@ router.put('/api/admin/bookings/:id/refund', requireAdmin, requirePermission('pa
     }
 
     try {
-        const row = await getCancellationForRefund(bookingId);
-        if (!row) return res.status(404).json({ success: false, message: 'No cancellation record found for this booking.' });
+        const result = await withDbTransaction(async () => {
+            const row = await getCancellationForRefund(bookingId);
+            if (!row) return { status: 404, message: 'No cancellation record found for this booking.' };
 
-        // Validate against what has ACTUALLY been refunded so far (the transactions ledger — the
-        // same source of truth the amount_paid recalculation below reads from), not just the single
-        // amount submitted in this call. Comparing `amt` alone against total_paid_to_date let two
-        // separate calls each pass the check individually and refund more than the client ever paid.
-        const refRow = await getAlreadyRefundedAmount(bookingId);
-        const alreadyRefunded = parseFloat(refRow && refRow.already_refunded) || 0;
-        const remaining = row.total_paid_to_date - alreadyRefunded;
+            const refRow = await getAlreadyRefundedAmount(bookingId);
+            const alreadyRefunded = parseFloat(refRow && refRow.already_refunded) || 0;
+            const remaining = row.total_paid_to_date - alreadyRefunded;
 
-        if (amt > remaining) {
-            return res.status(400).json({
-                success: false,
-                message: alreadyRefunded > 0
-                    ? `Refund amount (R${amt.toFixed(2)}) exceeds the remaining refundable balance (R${remaining.toFixed(2)}). R${alreadyRefunded.toFixed(2)} of R${row.total_paid_to_date.toFixed(2)} paid has already been refunded.`
-                    : `Refund amount (R${amt.toFixed(2)}) exceeds total paid (R${row.total_paid_to_date.toFixed(2)}).`
-            });
+            if (amt > remaining) {
+                return {
+                    status: 400,
+                    message: alreadyRefunded > 0
+                        ? `Refund amount (R${amt.toFixed(2)}) exceeds the remaining refundable balance (R${remaining.toFixed(2)}). R${alreadyRefunded.toFixed(2)} of R${row.total_paid_to_date.toFixed(2)} paid has already been refunded.`
+                        : `Refund amount (R${amt.toFixed(2)}) exceeds total paid (R${row.total_paid_to_date.toFixed(2)}).`
+                };
+            }
+
+            const cumulativeRefund = alreadyRefunded + amt;
+            const cumulativeReference = refund_reference
+                ? (row.refund_reference ? `${row.refund_reference}; ${refund_reference}` : refund_reference)
+                : row.refund_reference || null;
+            const cumulativeNotes = notes
+                ? (row.refund_notes ? `${row.refund_notes}\n${notes}` : notes)
+                : row.refund_notes || null;
+
+            await updateCancellationRefund(cumulativeRefund, cumulativeReference, cumulativeNotes, bookingId);
+
+            await insertRefundTransaction(bookingId, amt, refund_reference || null, notes || `Refund for cancellation of Booking #${bookingId}`);
+
+            await dbRun(`UPDATE bookings SET
+                    amount_paid = MAX(0, (
+                        SELECT COALESCE(SUM(${receivedAmountSql('t')}), 0)
+                        FROM transactions t WHERE t.booking_id = bookings.id
+                          AND t.is_duplicate = 0 AND (t.status = 'completed' OR t.status IS NULL)
+                    )),
+                    amount_outstanding = MAX(0, COALESCE(total_amount, 0) - MAX(0, (
+                        SELECT COALESCE(SUM(${receivedAmountSql('t')}), 0)
+                        FROM transactions t WHERE t.booking_id = bookings.id
+                          AND t.is_duplicate = 0 AND (t.status = 'completed' OR t.status IS NULL)
+                    )))
+                    WHERE id = ?`, [bookingId]);
+
+            return { success: true, cumulativeRefund };
+        });
+
+        if (result.status) {
+            return res.status(result.status).json({ success: false, message: result.message });
         }
 
-        // refund_amount/reference/notes reflect the running total across possibly multiple partial
-        // refunds — overwriting them on each call erased the previous bank reference and understated
-        // the total refunded on the client's public tracking page.
-        const cumulativeRefund = alreadyRefunded + amt;
-        const cumulativeReference = refund_reference
-            ? (row.refund_reference ? `${row.refund_reference}; ${refund_reference}` : refund_reference)
-            : row.refund_reference || null;
-        const cumulativeNotes = notes
-            ? (row.refund_notes ? `${row.refund_notes}\n${notes}` : notes)
-            : row.refund_notes || null;
-
-        await updateCancellationRefund(cumulativeRefund, cumulativeReference, cumulativeNotes, bookingId);
-
-        // P2-11: Record refund transaction first, then recalculate amount_paid from
-        // SUM(transactions) to avoid ledger drift from arithmetic operations.
-        await insertRefundTransaction(bookingId, amt, refund_reference || null, notes || `Refund for cancellation of Booking #${bookingId}`)
-            .catch(tErr => console.error('[Refund] Transaction log failed:', tErr.message));
-
-        // receivedAmountSql: payments minus refunds / chargebacks, and NO manual adjustments - an adjustment changes what is owed, not what
-        // was paid, and counting it here inflated amount_paid after a cancellation refund.
-        // This recalculation MUST succeed: a silent failure leaves amount_paid/amount_outstanding
-        // stale while the refund transaction is already committed, creating a ledger drift the
-        // admin cannot see without running a manual reconcile.
-        await dbRun(`UPDATE bookings SET
-                amount_paid = MAX(0, (
-                    SELECT COALESCE(SUM(${receivedAmountSql('t')}), 0)
-                    FROM transactions t WHERE t.booking_id = bookings.id
-                      AND t.is_duplicate = 0 AND (t.status = 'completed' OR t.status IS NULL)
-                )),
-                amount_outstanding = MAX(0, COALESCE(total_amount, 0) - MAX(0, (
-                    SELECT COALESCE(SUM(${receivedAmountSql('t')}), 0)
-                    FROM transactions t WHERE t.booking_id = bookings.id
-                      AND t.is_duplicate = 0 AND (t.status = 'completed' OR t.status IS NULL)
-                )))
-                WHERE id = ?`, [bookingId]);
-
         db.run(`INSERT OR IGNORE INTO audit_log (table_name, record_id, action, new_values) VALUES ('cancellations', ?, 'REFUND_ISSUED', ?)`,
-            [bookingId, JSON.stringify({ refund_amount: amt, refund_reference, cumulative_refund: cumulativeRefund })]);
-        require('../../lib/notify').emit('finance.refund_recorded', { bookingId, amount: amt, reference: refund_reference || null }, { req });   // Activity Log (docs-internal/notifications.md)
+            [bookingId, JSON.stringify({ refund_amount: amt, refund_reference, cumulative_refund: result.cumulativeRefund })]);
+        require('../../lib/notify').emit('finance.refund_recorded', { bookingId, amount: amt, reference: refund_reference || null }, { req });
 
-        // Re-derive payment_status from the recomputed ledger. This route recomputed
-        // amount_paid/amount_outstanding but left payment_status stale, so a fully
-        // refunded booking stayed marked PAID. Same derivation the /transactions/manual
-        // refund branch uses. (trg_auto_payment_status only ever forces PAID when
-        // outstanding hits 0, so it cannot demote a refunded booking on its own.)
         const bRow = await getBookingByIdAsync(bookingId);
         if (!bRow) {
             return res.json({ success: true, message: `Refund of R${amt.toFixed(2)} recorded and transaction logged.` });
         }
         const total = parseFloat(bRow.total_amount) || 0;
         const newPaid = parseFloat(bRow.amount_paid) || 0;
-        // Covers the first live schedule row, not a flat 50% of total — correct for a
-        // client-selected 3-way plan too.
         const payment_status = await deriveManualPaymentStatus(bookingId, total, newPaid);
-        // Awaited so the response never goes out ahead of the write — a caller (or test) that reads
-        // the booking straight after this returns must see the re-derived status. A failed write is
-        // still only logged, as before; it never fails the refund.
         await new Promise(resolve => setBookingPaymentStatus(payment_status, bookingId, (psErr) => {
             if (psErr) console.error('[Refund] payment_status re-derivation failed:', psErr.message);
             resolve();
         }));
-        // amount_paid dropped — re-run the milestone waterfall so covered rows
-        // that are no longer covered fall back to pending.
         alignMilestonePayments(bookingId, newPaid, () => {});
 
         sendRefundProcessedEmail(bRow, amt, refund_reference)

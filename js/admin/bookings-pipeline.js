@@ -2102,14 +2102,6 @@
             $('#abName').text(booking.name); $('#abCompany').text(booking.company || '');
             $('#abEmail').text(booking.email); $('#abCell').text(booking.cell);
 
-            // Auto-update status NEW → Reviewed
-            if (booking.status && booking.status.toLowerCase() === 'new') {
-                apiCall('/api/admin/bookings/' + booking.id, 'PUT', { status: 'Reviewed' }).then(() => {
-                    booking.status = 'Reviewed';
-                    $('#bookingStatusFilter').trigger('change');
-                });
-            }
-
             openAtlDrawer('bookingInfoDrawer');
         });
 
@@ -2359,7 +2351,6 @@
                     $btn.prop('disabled', false).html(origHtml);
                 } else {
                     window.notificationService.showSuccess('Email dispatched successfully.');
-                    booking.status = 'Responded';
                     setTimeout(() => {
                         closeAtlDrawer('bookingEmailDrawer');
                         $('#bookingStatusFilter').trigger('change');

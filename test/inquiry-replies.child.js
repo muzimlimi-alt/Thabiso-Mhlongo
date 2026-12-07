@@ -3,7 +3,7 @@
 // The question every scenario answers: is an inquiry reported as replied / a reply reported as delivered ONLY when Microsoft 365 really took it?
 //   S1 happy path          S2 recipient refused -> retries exhausted     S3 "Send again" on the failed reply
 //   S4 outage, then recovery with no user action      S5 24-hour expiry      S6 overlapping reconciles act once
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';          // exactly what app.js does process-wide: the transport must still verify
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';          // simulates dev-machine opt-in (UNSAFE_TLS_SKIP_VERIFY): the transport must still verify
 
 const fs = require('fs');
 const { startFakeSmtp } = require('./fake-smtp');

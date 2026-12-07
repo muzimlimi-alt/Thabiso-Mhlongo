@@ -160,8 +160,13 @@ const helmet = require('helmet');
 // middleware/auth.js still builds requireAdmin from adminRateLimiter via its own independent import
 // of that module — unaffected by removing this one.
 
-// Bypass local antivirus/proxy self-signed certificates
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+// TLS certificate verification is ON by default. SMTP, OAuth, and payment gateway
+// connections each set rejectUnauthorized explicitly per-connection.  Dev machines
+// behind a TLS-intercepting proxy (antivirus/corporate) can opt in to the old
+// behaviour with UNSAFE_TLS_SKIP_VERIFY=1 in .env — never set this in production.
+if (process.env.UNSAFE_TLS_SKIP_VERIFY === '1') {
+    process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+}
 
 // Phase 5 (HOUSEKEEPING-NOTES.md): sanitizeEmailInput (lib/validation.js) has no remaining caller
 // here — its last call site, /send-email, moved to routes/public/misc.js, which imports it
@@ -252,7 +257,10 @@ app.use((req, res, next) => {
 });
 
 // Middleware performance and security layering
-app.use(cors());
+app.use(cors(process.env.CORS_ORIGIN ? {
+    origin: process.env.CORS_ORIGIN.split(',').map(s => s.trim()),
+    credentials: true
+} : undefined));
 app.use(express.json({ limit: '50kb' }));
 app.use(express.urlencoded({ extended: true, limit: '50kb' }));
 

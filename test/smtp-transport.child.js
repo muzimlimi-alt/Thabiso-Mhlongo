@@ -3,7 +3,7 @@
 // "CHECK:{...}" line per assertion. DB_PATH points at a throwaway file the parent deletes.
 // MODE=trusted   : NODE_EXTRA_CA_CERTS trusts the fake server's certificate (the happy paths run here)
 // MODE=untrusted : it does not, so STARTTLS must be refused - proves the mail server's certificate is really verified.
-process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';          // exactly what app.js does process-wide: the transport must still verify
+process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';          // simulates dev-machine opt-in (UNSAFE_TLS_SKIP_VERIFY): the transport must still verify
 
 const fs = require('fs');
 const { startFakeSmtp } = require('./fake-smtp');
