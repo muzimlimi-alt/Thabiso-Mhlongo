@@ -4460,10 +4460,6 @@
                                 </div>
                                 <!-- Right: Section Editor -->
                                 <div class="sd-editor-area">
-                                    <!-- Preamble card (hidden — structured docs use sections only) -->
-                                    <div class="atl-card sd-preamble-card" id="sdTermsPreambleCard" style="display:none;">
-                                        <div class="lc-quill-host"><div id="sdTermsPreambleEditor"></div></div>
-                                    </div>
                                     <!-- Active section editor -->
                                     <div class="atl-card" id="sdTermsSectionCard" style="display:none;">
                                         <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px;">
@@ -4478,9 +4474,18 @@
                                         </div>
                                         <div class="lc-quill-host"><div id="sdTermsSectionEditor"></div></div>
                                     </div>
-                                    <!-- Change summary + mini version history -->
+                                    <!-- Empty state hint -->
+                                    <div class="atl-card sd-empty-hint" id="sdTermsEmptyHint">
+                                        <div style="text-align:center; padding:40px 20px; color:var(--atl-muted);">
+                                            <i class="fa-solid fa-file-lines" style="font-size:28px; margin-bottom:12px; display:block; opacity:.4;"></i>
+                                            <p style="margin:0 0 6px; font-size:14px; color:var(--atl-ink-dim);">Select a section from the outline to begin editing.</p>
+                                            <p style="margin:0; font-size:12px;">Click any section heading on the left, or add a new section with the <strong>+</strong> button.</p>
+                                        </div>
+                                    </div>
+                                    <!-- Change summary -->
+                                    <input type="text" id="lcTermsChangeSummary" class="atl-input" placeholder="Brief description of changes…" style="margin-top:4px;">
+                                    <!-- Mini version history -->
                                     <div class="atl-card" style="margin-top:0;">
-                                        <input type="text" id="lcTermsChangeSummary" class="atl-input" placeholder="Brief description of changes…" style="margin-bottom:10px;">
                                         <h5 class="um-section-label" style="margin:0 0 8px 0; font-size:12px;">Recent Versions</h5>
                                         <div id="lcTermsVersions"><p class="text-muted" style="font-size:12px;">Loading…</p></div>
                                         <a href="#" onclick="lcActivateTab('lcPanelVersionHistory'); return false;" style="display:inline-block; margin-top:8px; color:var(--atl-amber); font-size:12px;">View Full History →</a>

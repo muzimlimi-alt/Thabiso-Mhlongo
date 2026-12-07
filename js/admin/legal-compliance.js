@@ -201,10 +201,23 @@
             if (!found) return;
             var card = document.getElementById(pfx + 'SectionCard');
             card.style.display = '';
+            var hint = document.getElementById(pfx + 'EmptyHint');
+            if (hint) hint.style.display = 'none';
             var numbered = sdComputeNumbering(st.sections, '');
             var numInfo = numbered.find(function (n) { return n.id === sectionId; });
             document.getElementById(pfx + 'SectionNum').textContent = (numInfo ? numInfo.number : '') + '.';
-            document.getElementById(pfx + 'SectionHeading').value = found.section.heading || '';
+            var headingInput = document.getElementById(pfx + 'SectionHeading');
+            headingInput.value = found.section.heading || '';
+            if (!st._headingBound) {
+                st._headingBound = true;
+                headingInput.addEventListener('input', function () {
+                    st.dirty = true;
+                    if (st.activeId) {
+                        var f = sdFindSection(st.sections, st.activeId);
+                        if (f) { f.section.heading = headingInput.value.substring(0, 200); sdRenderOutline(type); }
+                    }
+                });
+            }
             if (!st.sectionQuill) {
                 st.sectionQuill = new Quill('#' + pfx + 'SectionEditor', { theme: 'snow', modules: { toolbar: legalDocToolbar } });
                 st.sectionQuill.on('text-change', function () { st.dirty = true; });
@@ -265,6 +278,8 @@
             st.dirty = true;
             var pfx = sdPrefixFor(type);
             document.getElementById(pfx + 'SectionCard').style.display = 'none';
+            var hint = document.getElementById(pfx + 'EmptyHint');
+            if (hint) hint.style.display = '';
             sdRenderOutline(type);
         };
 
@@ -376,12 +391,8 @@
                 st.activeId = null;
                 st.dirty = false;
                 document.getElementById(pfx + 'SectionCard').style.display = 'none';
-
-                var preambleCard = document.getElementById(pfx + 'PreambleEditor');
-                if (preambleCard) {
-                    var pCard = preambleCard.closest('.sd-preamble-card');
-                    if (pCard) pCard.style.display = 'none';
-                }
+                var hint = document.getElementById(pfx + 'EmptyHint');
+                if (hint) hint.style.display = st.sections.length ? '' : '';
 
                 var statusEl = document.getElementById('lcTermsStatus');
                 var published = doc.status === 'published';
@@ -392,6 +403,10 @@
                     (doc.last_published_at ? ' · ' + formatDate(doc.last_published_at) : '');
                 lcRenderMiniVersions('lcTermsVersions', type, (doc.versions || []).slice(0, 5));
                 sdRenderOutline(type);
+
+                if (st.sections.length) {
+                    sdSelectSection(type, st.sections[0].id);
+                }
 
                 // RBAC gating
                 var admin = lcIsAdmin();
